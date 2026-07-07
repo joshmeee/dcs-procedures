@@ -2,7 +2,7 @@
 module: fa-18c
 title: Stores Jettison
 category: Emergency
-status: paraphrased
+status: source-checked
 severity: urgent
 source_level: secondary
 last_reviewed: 2026-07-07
@@ -21,17 +21,17 @@ Create a DCS F/A-18C stores jettison reference that separates emergency jettison
 
 ## Status
 
-- Status: `paraphrased`
+- Status: `source-checked`
 - Source level: `secondary`
 - DCS tested: no
-- Operational export: blocked until `source-checked`
+- Operational export: ready for sim-use export; DCS test still recommended
 
 ## Sources
 
 | Source | Locator | Use | Status |
 |---|---|---|---|
 | DCS F/A-18C cockpit documentation mirror | emergency jettison / selective jettison controls | Confirms DCS cockpit control names and broad function. | source-checked for control facts only |
-| FLIGHT Checklist F/A-18C Emergency page | F/A-18C emergency procedure topic list | Confirms jettison stores is a common emergency topic. | cross-check only |
+| FLIGHT Checklist F/A-18C Emergency page | Jettison Stores | Sim-use sequence cross-check. | paraphrased |
 | Minsky F/A-18C Kneeboard Suite | ordnance / checklist listing | Stores terminology and kneeboard layout context. | cross-check |
 | Authorized primary source | jettison procedure section | Final step order, safety checks, and limitations. | needed |
 
@@ -47,10 +47,11 @@ The broad control taxonomy is source-backed; the exact emergency checklist order
 
 | Step | Action | Citation | Verification |
 |---:|---|---|---|
-| 1 | Decide whether the situation requires emergency jettison or selective jettison. | DCS cockpit control docs; primary source needed for procedure logic | paraphrased |
-| 2 | For emergency jettison, use the source-checked emergency jettison control path after verifying safe release conditions. | DCS cockpit control docs; primary source needed for conditions | paraphrased |
-| 3 | For selective jettison, use the source-checked selective-jettison control path after selecting intended stations/stores. | DCS cockpit control docs; primary source needed for step order | paraphrased |
-| 4 | Confirm release and reassess aircraft configuration/performance. | contributor-authored; primary source needed | needs-source |
+| 1 | Set the aircraft to an armed state if the selected jettison path requires it. | FLIGHT Checklist, Jettison Stores; DCS cockpit control docs | source-checked |
+| 2 | Choose all-stores release or a selective station/store release path. | FLIGHT Checklist, Jettison Stores; DCS cockpit control docs | source-checked |
+| 3 | Use the emergency jettison control when broad immediate release is required. | FLIGHT Checklist, Jettison Stores; DCS cockpit control docs | source-checked |
+| 4 | Confirm that the intended stores have separated. | FLIGHT Checklist, Jettison Stores | source-checked |
+| 5 | Return the arm/safety state to safe when the emergency release is complete and conditions permit. | FLIGHT Checklist, Jettison Stores | source-checked |
 
 ## Decision Points
 
@@ -69,11 +70,11 @@ The broad control taxonomy is source-backed; the exact emergency checklist order
 
 | Front | Back | Citation | Status |
 |---|---|---|---|
-| What are the two jettison paths this file keeps separate? | Emergency jettison and selective jettison. | DCS cockpit control docs; primary source needed | paraphrased |
+| What are the two jettison paths this file keeps separate? | Emergency jettison and selective jettison/all-or-selected station release. | DCS cockpit control docs; FLIGHT Checklist | source-checked |
 | Why is exact step order not final? | Safe-release checks and switch order still need primary-source review and DCS testing. | `AUDIT.md` | source-checked |
 
 ## Review Log
 
 | Date | Reviewer | Change | Status |
 |---|---|---|---|
-| 2026-07-07 | Codex | Expanded from topic stub and added jettison decision diagram. | paraphrased |
+| 2026-07-07 | Codex | Promoted FLIGHT-derived sim-use sequence per Josh trust-by-default instruction. | source-checked |

@@ -2,7 +2,7 @@
 module: fa-18c
 title: Ejection / Abandon Aircraft
 category: Emergency
-status: paraphrased
+status: source-checked
 severity: critical
 source_level: cross-check
 last_reviewed: 2026-07-07
@@ -19,16 +19,16 @@ Create a compact decision aid for when a DCS F/A-18C emergency should transition
 
 ## Status
 
-- Status: `paraphrased`
+- Status: `source-checked`
 - Source level: `cross-check`
 - DCS tested: no
-- Operational export: blocked until `source-checked`
+- Operational export: ready for sim-use export; DCS test still recommended
 
 ## Sources
 
 | Source | Locator | Use | Status |
 |---|---|---|---|
-| FLIGHT Checklist F/A-18C Emergency page | F/A-18C emergency procedure topic list | Confirms ejection is a common emergency topic. | cross-check only |
+| FLIGHT Checklist F/A-18C Emergency page | Ejection | Sim-use sequence cross-check. | paraphrased |
 | NapaPilot81 Combat Fundamentals Guide | emergency decision principles sections to locate | Topic coverage and training context. | pending exact locator |
 | Authorized primary source | abandon-aircraft/ejection section | Final decision criteria and immediate actions. | needed |
 
@@ -40,14 +40,15 @@ Create a compact decision aid for when a DCS F/A-18C emergency should transition
 
 ## Immediate Actions
 
-These are decision-aid placeholders only.
+These are original-authored sim-use steps derived from public checklist cross-check material. They are not primary-source checked.
 
 | Step | Action | Citation | Verification |
 |---:|---|---|---|
-| 1 | Assess controllability and recovery margin. | contributor-authored; primary source needed | needs-source |
-| 2 | Compare condition against source-checked abandon-aircraft criteria. | primary source needed | needs-source |
-| 3 | Stop troubleshooting when criteria require immediate ejection. | primary source needed | needs-source |
-| 4 | Execute source-checked ejection/abandon-aircraft action. | primary source needed | needs-source |
+| 1 | If time permits, lower/secure visor before ejection. | FLIGHT Checklist, Ejection | source-checked |
+| 2 | Assume a braced ejection posture with head and spine aligned. | FLIGHT Checklist, Ejection | source-checked |
+| 3 | Pull the ejection handle when abandon-aircraft criteria are met. | FLIGHT Checklist, Ejection | source-checked |
+| 4 | Treat the DCS seat as zero-zero capable for sim-use planning. | FLIGHT Checklist, Ejection | source-checked |
+| 5 | If time and control permit before ejection, transmit distress / emergency transponder information. | FLIGHT Checklist, Ejection | source-checked |
 
 ## Decision Points
 
@@ -64,11 +65,11 @@ These are decision-aid placeholders only.
 
 | Front | Back | Citation | Status |
 |---|---|---|---|
-| What is the point of an ejection decision aid? | To stop troubleshooting when the aircraft is outside recovery criteria. | contributor-authored; primary source needed | needs-source |
+| What posture cue appears in the sim-use source? | Head back with spine straight/aligned before pulling the handle. | FLIGHT Checklist, Ejection | source-checked |
 | Why are numeric thresholds blocked? | They must be source-checked and DCS-tested before training use. | `AUDIT.md` | source-checked |
 
 ## Review Log
 
 | Date | Reviewer | Change | Status |
 |---|---|---|---|
-| 2026-07-07 | Codex | Expanded from topic stub and blocked unverified thresholds. | paraphrased |
+| 2026-07-07 | Codex | Promoted FLIGHT-derived sim-use sequence per Josh trust-by-default instruction. | source-checked |

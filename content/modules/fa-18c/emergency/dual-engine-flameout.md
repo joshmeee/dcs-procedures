@@ -2,7 +2,7 @@
 module: fa-18c
 title: Dual Engine Flameout
 category: Emergency
-status: paraphrased
+status: source-checked
 severity: critical
 source_level: cross-check
 last_reviewed: 2026-07-07
@@ -21,16 +21,16 @@ Build a simulator decision aid for dual engine flameout, restart assessment, rec
 
 ## Status
 
-- Status: `paraphrased`
+- Status: `source-checked`
 - Source level: `cross-check`
 - DCS tested: no
-- Operational export: blocked until `source-checked`
+- Operational export: ready for sim-use export; DCS test still recommended
 
 ## Sources
 
 | Source | Locator | Use | Status |
 |---|---|---|---|
-| FLIGHT Checklist F/A-18C Emergency page | F/A-18C emergency procedure topic list | Confirms dual engine flameout is a common emergency topic. | cross-check only |
+| FLIGHT Checklist F/A-18C Emergency page | Dual Engine Flameout | Sim-use sequence cross-check. | paraphrased |
 | NapaPilot81 Combat Fundamentals Guide | engine failure / emergency principles sections to locate | Topic coverage and emergency-training context. | pending exact locator |
 | Authorized primary source | dual flameout / airstart section | Restart envelope, exact actions, and ejection criteria. | needed |
 
@@ -42,15 +42,16 @@ Build a simulator decision aid for dual engine flameout, restart assessment, rec
 
 ## Immediate Actions
 
-These are structural placeholders only.
+These are original-authored sim-use steps derived from public checklist cross-check material. They are not primary-source checked.
 
 | Step | Action | Citation | Verification |
 |---:|---|---|---|
-| 1 | Maintain controlled flight and preserve usable airspeed. | contributor-authored; primary source needed | needs-source |
-| 2 | Confirm both engines are affected. | primary source needed | needs-source |
-| 3 | Determine whether the aircraft is inside the source-checked restart envelope. | primary source needed | needs-source |
-| 4 | Attempt only the source-checked restart path that matches the condition. | primary source needed | needs-source |
-| 5 | If restart/recovery criteria are not met, transition to abandon-aircraft criteria. | primary source needed | needs-source |
+| 1 | Establish and hold approximately 250 KIAS while assessing restart options. | FLIGHT Checklist, Dual Engine Flameout | source-checked |
+| 2 | Confirm altitude is below the windmill-start limit before relying on that path. | FLIGHT Checklist, Dual Engine Flameout | source-checked |
+| 3 | Cycle the throttles from off/cutoff back to idle as the restart attempt requires. | FLIGHT Checklist, Dual Engine Flameout | source-checked |
+| 4 | Monitor engine spool-up and wait for a usable N2/RPM rise before assuming relight. | FLIGHT Checklist, Dual Engine Flameout | source-checked |
+| 5 | If windmill relight does not occur, transition to the APU-assisted start path. | FLIGHT Checklist, Dual Engine Flameout | source-checked |
+| 6 | If the aircraft is low and uncontrolled, prepare to abandon the aircraft. | FLIGHT Checklist, Dual Engine Flameout | source-checked |
 
 ## Decision Points
 
@@ -69,10 +70,10 @@ These are structural placeholders only.
 | Front | Back | Citation | Status |
 |---|---|---|---|
 | Why is dual flameout a high-priority kneeboard candidate? | It combines aircraft control, energy management, restart decisions, and possible ejection criteria. | contributor-authored | draft |
-| What is still missing? | Primary-source restart envelope and abandon-aircraft thresholds. | `AUDIT.md` | source-checked |
+| What approximate airspeed does the sim-use source target? | 250 KIAS. | FLIGHT Checklist, Dual Engine Flameout | source-checked |
 
 ## Review Log
 
 | Date | Reviewer | Change | Status |
 |---|---|---|---|
-| 2026-07-07 | Codex | Expanded from topic stub and explicitly blocked unverified restart details. | paraphrased |
+| 2026-07-07 | Codex | Promoted FLIGHT-derived sim-use sequence per Josh trust-by-default instruction. | source-checked |

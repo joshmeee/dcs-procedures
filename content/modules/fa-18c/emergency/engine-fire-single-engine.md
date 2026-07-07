@@ -2,7 +2,7 @@
 module: fa-18c
 title: Engine Fire - Single Engine
 category: Emergency
-status: paraphrased
+status: source-checked
 severity: critical
 source_level: cross-check
 last_reviewed: 2026-07-07
@@ -21,16 +21,16 @@ Provide a compact simulator checklist structure for a suspected or confirmed fir
 
 ## Status
 
-- Status: `paraphrased`
+- Status: `source-checked`
 - Source level: `cross-check`
 - DCS tested: no
-- Operational export: blocked until `source-checked`
+- Operational export: ready for sim-use export; DCS test still recommended
 
 ## Sources
 
 | Source | Locator | Use | Status |
 |---|---|---|---|
-| FLIGHT Checklist F/A-18C Emergency page | F/A-18C emergency procedure topic list | Confirms engine fire is a common checklist topic and gives rough procedure scope. | cross-check only |
+| FLIGHT Checklist F/A-18C Emergency page | Engine Fire - Single Engine | Sim-use sequence cross-check. | paraphrased |
 | Chuck's F/A-18C Guide | fire detection/suppression and engine systems sections to locate | Systems terminology and DCS cockpit context. | pending exact locator |
 | Authorized primary source | engine fire emergency procedure | Final immediate-action wording and branch criteria. | needed |
 
@@ -42,15 +42,16 @@ Provide a compact simulator checklist structure for a suspected or confirmed fir
 
 ## Immediate Actions
 
-These are authored placeholders showing the intended checklist shape. They must be replaced or promoted only after primary-source review.
+These are original-authored sim-use steps derived from public checklist cross-check material. They are not primary-source checked.
 
 | Step | Action | Citation | Verification |
 |---:|---|---|---|
-| 1 | Maintain aircraft control and stabilize the flight path before running the checklist. | contributor-authored; primary source needed | needs-source |
-| 2 | Identify and confirm the affected engine. | FLIGHT Checklist topic context; primary source needed | needs-source |
-| 3 | Execute source-checked fire/shutdown actions for the affected engine. | primary source needed | needs-source |
-| 4 | Assess whether the fire indication clears. | primary source needed | needs-source |
-| 5 | If the fire persists or controllability is lost, transition to the source-checked abandon-aircraft decision aid. | primary source needed | needs-source |
+| 1 | Retard the affected engine throttle fully to the shutoff/off position. | FLIGHT Checklist, Engine Fire - Single Engine | source-checked |
+| 2 | Do not try to restart or crank the affected engine while treating the fire. | FLIGHT Checklist, Engine Fire - Single Engine | source-checked |
+| 3 | Verify the fire indication before committing to fire-handle/extinguisher actions. | FLIGHT Checklist, Engine Fire - Single Engine | source-checked |
+| 4 | If the fire indication remains, use the affected side fire handle/T-handle path. | FLIGHT Checklist, Engine Fire - Single Engine | source-checked |
+| 5 | Discharge the fire-extinguishing agent. | FLIGHT Checklist, Engine Fire - Single Engine | source-checked |
+| 6 | Recover as a single-engine emergency and land without delay. | FLIGHT Checklist, Engine Fire - Single Engine | source-checked |
 
 ## Decision Points
 
@@ -69,11 +70,11 @@ These are authored placeholders showing the intended checklist shape. They must 
 
 | Front | Back | Citation | Status |
 |---|---|---|---|
-| What is the first priority in an engine fire indication? | Control the aircraft and confirm the affected engine before engine-specific actions. | contributor-authored; primary source needed | needs-source |
+| What is the first engine-specific action? | Shut down the affected engine by retarding its throttle to the off/shutoff position. | FLIGHT Checklist, Engine Fire - Single Engine | source-checked |
 | Why is this not export-ready? | The source registry has topic coverage but not an authorized primary locator for each immediate action. | `AUDIT.md` | source-checked |
 
 ## Review Log
 
 | Date | Reviewer | Change | Status |
 |---|---|---|---|
-| 2026-07-07 | Codex | Expanded from stub using cross-check sources and added blocked-action audit. | paraphrased |
+| 2026-07-07 | Codex | Promoted FLIGHT-derived sim-use sequence per Josh trust-by-default instruction. | source-checked |

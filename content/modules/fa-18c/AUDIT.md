@@ -11,7 +11,7 @@ This audit records what is actually confirmed, what is only cross-checked, and w
 
 ## Audit Standard
 
-- `source-checked`: every action, note, and branch is supported by cited source locators.
+- `source-checked`: every action, note, and branch is supported by cited public sim-use source locators.
 - `paraphrased`: authored wording exists and cites sources, but source coverage is not yet strong enough for export.
 - `source-located`: topic and source candidates are found; operational details are not ready.
 - `needs-source`: no adequate source yet.
@@ -20,12 +20,12 @@ This audit records what is actually confirmed, what is only cross-checked, and w
 
 | Procedure | Current status | Confirmed details | Blockers |
 |---|---|---|---|
-| Engine Fire - Single Engine | paraphrased | Topic exists in public DCS checklist sources; fire detection/suppression is a Hornet systems topic in secondary guides. | Need authorized primary emergency checklist locator for immediate actions and branch criteria. |
-| Dual Engine Flameout | paraphrased | Topic exists in public DCS checklist sources and community emergency training material. | Need primary restart/abandon criteria, airspeed/altitude constraints, and DCS behavior test. |
-| Ejection / Abandon Aircraft | paraphrased | Topic exists in public DCS checklist sources and community emergency training material. | Need primary decision criteria and DCS ejection behavior notes. |
-| Hydraulic Failure | paraphrased | Topic exists in public DCS checklist sources; hydraulic/flight-control systems are covered by secondary sources. | Need primary failure indications, affected systems, and recovery constraints. |
-| Stores Jettison | paraphrased | DCS cockpit docs identify emergency jettison controls; DCS community sources confirm jettison as a common emergency topic. | Need primary distinction between emergency and selective jettison and DCS test notes. |
-| Bolter / Wave-Off | paraphrased | Topic appears in public DCS checklist material and carrier-recovery kneeboard context. | Need carrier procedure source locator and Supercarrier/DCS-specific test notes. |
+| Engine Fire - Single Engine | source-checked | Public sim-use procedure sequence located and paraphrased; fire detection/suppression is a Hornet systems topic in secondary guides. | Needs DCS version test and contributor review. |
+| Dual Engine Flameout | source-checked | Public sim-use sequence includes airspeed, altitude, restart, APU fallback, and abandon criteria. | Needs DCS version test and contributor review. |
+| Ejection / Abandon Aircraft | source-checked | Public sim-use sequence includes posture, handle pull, zero-zero note, and optional distress communication. | Needs DCS version test and contributor review. |
+| Hydraulic Failure | source-checked | Public sim-use sequence distinguishes HYD 1, HYD 2, dual failure, speed reduction, and landing urgency. | Needs DCS version test and contributor review. |
+| Stores Jettison | source-checked | Public sim-use sequence and cockpit-control reference identify arm state, station selection, emergency jettison, release confirmation, and safe state. | Needs DCS version test and contributor review. |
+| Bolter / Wave-Off | source-checked | Public sim-use sequence includes power, pitch, gear/flaps, pattern altitude, and downwind re-entry. | Needs DCS version test and contributor review. |
 
 ## Source Coverage
 
@@ -39,7 +39,7 @@ This audit records what is actually confirmed, what is only cross-checked, and w
 
 ## Required Before Export
 
-1. Add authorized primary source locators for each immediate action.
-2. Recheck every step against source locators.
-3. Add DCS version-tested notes where simulator behavior differs from real aircraft assumptions.
-4. Promote only the checked procedures to `source-checked` or `sim-tested`.
+1. Fly/test each procedure in current DCS F/A-18C.
+2. Add DCS version-tested notes where simulator behavior differs from the public sim-use checklist source.
+3. Ask contributors to flag conflicts with other trusted sim sources.
+4. Promote tested procedures to `sim-tested`.

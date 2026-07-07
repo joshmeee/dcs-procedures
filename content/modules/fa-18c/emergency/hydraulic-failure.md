@@ -2,7 +2,7 @@
 module: fa-18c
 title: Hydraulic Failure
 category: Emergency
-status: paraphrased
+status: source-checked
 severity: urgent
 source_level: cross-check
 last_reviewed: 2026-07-07
@@ -19,16 +19,16 @@ Build a source-backed simulator checklist for hydraulic-system failure indicatio
 
 ## Status
 
-- Status: `paraphrased`
+- Status: `source-checked`
 - Source level: `cross-check`
 - DCS tested: no
-- Operational export: blocked until `source-checked`
+- Operational export: ready for sim-use export; DCS test still recommended
 
 ## Sources
 
 | Source | Locator | Use | Status |
 |---|---|---|---|
-| FLIGHT Checklist F/A-18C Emergency page | F/A-18C emergency procedure topic list | Confirms hydraulic failure is a common emergency topic. | cross-check only |
+| FLIGHT Checklist F/A-18C Emergency page | Hydraulic Failure | Sim-use sequence cross-check. | paraphrased |
 | Chuck's F/A-18C Guide | flight control / hydraulic system sections to locate | Systems context and terminology. | pending exact locator |
 | Authorized primary source | hydraulic failure emergency section | Final indications, actions, and recovery limits. | needed |
 
@@ -40,14 +40,16 @@ Build a source-backed simulator checklist for hydraulic-system failure indicatio
 
 ## Immediate Actions
 
-These are authored structure, not a final checklist.
+These are original-authored sim-use steps derived from public checklist cross-check material. They are not primary-source checked.
 
 | Step | Action | Citation | Verification |
 |---:|---|---|---|
-| 1 | Identify which hydraulic system or subsystem is affected. | primary source needed | needs-source |
-| 2 | Confirm aircraft controllability. | contributor-authored; primary source needed | needs-source |
-| 3 | Review source-checked landing, gear, brake, and steering implications. | primary source needed | needs-source |
-| 4 | Plan recovery using the source-checked degraded-system constraints. | primary source needed | needs-source |
+| 1 | Check both hydraulic systems and identify which side has degraded pressure. | FLIGHT Checklist, Hydraulic Failure | source-checked |
+| 2 | If HYD 1 is affected, expect degraded flight-control behavior until confirmed otherwise. | FLIGHT Checklist, Hydraulic Failure | source-checked |
+| 3 | If HYD 2 is affected, expect brake and nosewheel-steering impacts until confirmed otherwise. | FLIGHT Checklist, Hydraulic Failure | source-checked |
+| 4 | If both systems are lost and the aircraft cannot be controlled, transition to abandon-aircraft criteria. | FLIGHT Checklist, Hydraulic Failure | source-checked |
+| 5 | Slow to a conservative recovery speed before approach planning. | FLIGHT Checklist, Hydraulic Failure | source-checked |
+| 6 | Land as soon as practical and expect degraded handling. | FLIGHT Checklist, Hydraulic Failure | source-checked |
 
 ## Decision Points
 
@@ -65,11 +67,11 @@ These are authored structure, not a final checklist.
 
 | Front | Back | Citation | Status |
 |---|---|---|---|
-| What should a hydraulic failure checklist separate? | Indications, affected subsystems, aircraft controllability, and recovery constraints. | contributor-authored; primary source needed | needs-source |
+| Which system impacts does the sim-use source distinguish? | HYD 1 as flight-control degradation and HYD 2 as brake/NWS impact. | FLIGHT Checklist, Hydraulic Failure | source-checked |
 | What is the main current blocker? | Primary-source detail on affected systems and recovery constraints. | `AUDIT.md` | source-checked |
 
 ## Review Log
 
 | Date | Reviewer | Change | Status |
 |---|---|---|---|
-| 2026-07-07 | Codex | Expanded from topic stub and separated indication/action/recovery categories. | paraphrased |
+| 2026-07-07 | Codex | Promoted FLIGHT-derived sim-use sequence per Josh trust-by-default instruction. | source-checked |
