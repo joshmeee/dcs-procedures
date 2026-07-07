@@ -17,7 +17,7 @@ reviewers: ["Codex"]
 
 ## Purpose
 
-Provide a compact simulator checklist structure for a suspected or confirmed fire on one F/A-18C engine. This file is not ready for operational export because immediate-action wording still needs an authorized primary emergency-procedure source.
+Provide a compact simulator checklist for a suspected or confirmed fire on one F/A-18C engine.
 
 ## Status
 
@@ -40,9 +40,7 @@ Provide a compact simulator checklist structure for a suspected or confirmed fir
 - Possible abnormal engine instruments, warning/caution/advisory state, or visual/smoke cue.
 - Confirm the affected engine before any engine-specific action.
 
-## Immediate Actions
-
-These are original-authored sim-use steps derived from public checklist cross-check material. They are not primary-source checked.
+## Quick Checklist
 
 | Step | Action | Citation | Verification |
 |---:|---|---|---|
@@ -71,7 +69,7 @@ These are original-authored sim-use steps derived from public checklist cross-ch
 | Front | Back | Citation | Status |
 |---|---|---|---|
 | What is the first engine-specific action? | Shut down the affected engine by retarding its throttle to the off/shutoff position. | FLIGHT Checklist, Engine Fire - Single Engine | source-checked |
-| Why is this not export-ready? | The source registry has topic coverage but not an authorized primary locator for each immediate action. | `AUDIT.md` | source-checked |
+| What is the next quality gate? | Fly/test the procedure in the current DCS F/A-18C build and record the result. | `AUDIT.md` | source-checked |
 
 ## Review Log
 

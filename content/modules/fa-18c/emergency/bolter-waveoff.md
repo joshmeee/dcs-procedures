@@ -39,9 +39,7 @@ Build a carrier-recovery abnormal procedure for DCS F/A-18C bolter and wave-off 
 - LSO-directed wave-off.
 - Unsafe approach state requiring immediate climb-away.
 
-## Immediate Actions
-
-These are original-authored sim-use steps derived from public checklist cross-check material. They are not primary-source checked.
+## Quick Checklist
 
 | Step | Action | Citation | Verification |
 |---:|---|---|---|

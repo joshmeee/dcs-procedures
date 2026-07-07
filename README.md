@@ -19,6 +19,13 @@ Important: files have a `status`. Do not use `draft`, `needs-source`, or `source
 - FA-18C starter module: `content/modules/fa-18c/`
 - Source registry: `content/modules/fa-18c/sources.md`
 - Contribution rules: `CONTRIBUTING.md`
+- Deep research brief: `docs/deep-research-agent-brief.md`
+
+## Content Standard
+
+Procedure files should be checklist-first. Put the usable steps at the top, then recognition cues, decision points, DCS notes, sources, conflicts, flashcards, and review history.
+
+Use `content/templates/procedure-checklist-first.md` for new procedures.
 
 ## Run
 

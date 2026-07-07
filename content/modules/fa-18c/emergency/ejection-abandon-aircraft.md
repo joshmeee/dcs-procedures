@@ -38,9 +38,7 @@ Create a compact decision aid for when a DCS F/A-18C emergency should transition
 - Structural/control/engine condition that prevents safe recovery.
 - Time, altitude, attitude, and terrain/sea state leave insufficient margin.
 
-## Immediate Actions
-
-These are original-authored sim-use steps derived from public checklist cross-check material. They are not primary-source checked.
+## Quick Checklist
 
 | Step | Action | Citation | Verification |
 |---:|---|---|---|

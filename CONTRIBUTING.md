@@ -2,6 +2,18 @@
 
 This repository is Markdown-first. The web app should render the Markdown later; the Markdown files are the source of truth.
 
+Use the checklist-first template for new procedure work:
+
+```text
+content/templates/procedure-checklist-first.md
+```
+
+For ChatGPT Deep Research or another research agent, use:
+
+```text
+docs/deep-research-agent-brief.md
+```
+
 ## What To Contribute
 
 - New module source inventories
@@ -18,6 +30,8 @@ This repository is Markdown-first. The web app should render the Markdown later;
 4. Keep uncertain content marked `needs-source` or `source-located`.
 5. Use Reddit, forums, and YouTube as discovery/cross-check material, not final authority.
 6. Mark DCS-tested items with DCS version, map/mission context, and test result.
+7. If trusted sources conflict, record the conflict instead of silently picking one.
+8. Keep audit/source detail below the checklist so the file remains usable in-flight.
 
 ## Status Values
 
@@ -36,4 +50,3 @@ This repository is Markdown-first. The web app should render the Markdown later;
 - [ ] Every source has URL/path, author/publisher if known, license note, and retrieval date
 - [ ] Unsafe or incomplete steps remain below `source-checked`
 - [ ] `pnpm validate:content` passes
-

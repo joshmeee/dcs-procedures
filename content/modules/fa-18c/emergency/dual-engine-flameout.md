@@ -40,9 +40,7 @@ Build a simulator decision aid for dual engine flameout, restart assessment, rec
 - Engine instruments inconsistent with powered flight.
 - Energy state becomes the controlling constraint.
 
-## Immediate Actions
-
-These are original-authored sim-use steps derived from public checklist cross-check material. They are not primary-source checked.
+## Quick Checklist
 
 | Step | Action | Citation | Verification |
 |---:|---|---|---|

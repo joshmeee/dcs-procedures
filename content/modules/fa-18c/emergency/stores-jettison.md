@@ -41,7 +41,7 @@ Create a DCS F/A-18C stores jettison reference that separates emergency jettison
 - Need to remove external stores for emergency recovery or aircraft performance.
 - Need to distinguish urgent broad release from deliberate selective release.
 
-## Immediate Actions
+## Quick Checklist
 
 The broad control taxonomy is source-backed; the exact emergency checklist order is not.
 

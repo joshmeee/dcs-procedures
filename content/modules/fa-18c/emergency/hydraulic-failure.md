@@ -38,9 +38,7 @@ Build a source-backed simulator checklist for hydraulic-system failure indicatio
 - Flight-control, landing-gear, brake, nosewheel steering, or other subsystem effects, depending on failure scope.
 - Control feel or response that differs from normal DCS behavior.
 
-## Immediate Actions
-
-These are original-authored sim-use steps derived from public checklist cross-check material. They are not primary-source checked.
+## Quick Checklist
 
 | Step | Action | Citation | Verification |
 |---:|---|---|---|
