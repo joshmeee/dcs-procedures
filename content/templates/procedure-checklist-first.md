@@ -41,15 +41,16 @@ reviewers: []
 
 - None found.
 
-## Flashcards
+## Procedure Cards
 
-| Front | Back | Source | Status |
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Source | Status |
 |---|---|---|---|
-| Question | Answer | Source locator | source-checked |
+| Emergency trigger | Ordered action card / decision cue | Source locator | source-checked |
 
 ## Review Log
 
 | Date | Reviewer | Change | Status |
 |---|---|---|---|
 | YYYY-MM-DD | name | Created procedure. | source-checked |
-

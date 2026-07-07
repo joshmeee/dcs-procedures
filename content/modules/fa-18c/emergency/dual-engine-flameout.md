@@ -63,12 +63,14 @@ Build a simulator decision aid for dual engine flameout, restart assessment, rec
 - Do not invent airspeed, altitude, or time thresholds.
 - This procedure should not be promoted until a reviewer confirms restart logic against a primary source and then tests DCS behavior.
 
-## Flashcards
+## Procedure Cards
 
-| Front | Back | Citation | Status |
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Citation | Status |
 |---|---|---|---|
-| Why is dual flameout a high-priority kneeboard candidate? | It combines aircraft control, energy management, restart decisions, and possible ejection criteria. | contributor-authored | draft |
-| What approximate airspeed does the sim-use source target? | 250 KIAS. | FLIGHT Checklist, Dual Engine Flameout | source-checked |
+| Dual engine flameout | Hold 250 KIAS; confirm windmill-start altitude window; throttle off then idle; monitor N2/RPM; use APU start if no relight. | FLIGHT Checklist, Dual Engine Flameout | source-checked |
+| Low and uncontrolled | Prepare for ejection. | FLIGHT Checklist, Dual Engine Flameout | source-checked |
 
 ## Review Log
 

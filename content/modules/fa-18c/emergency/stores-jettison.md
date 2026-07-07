@@ -66,12 +66,14 @@ The broad control taxonomy is source-backed; the exact emergency checklist order
 - Community kneeboards are useful for layout, but the final switch sequence needs primary-source and DCS testing.
 - If the app later exports this as a kneeboard, it should show the decision split first.
 
-## Flashcards
+## Procedure Cards
 
-| Front | Back | Citation | Status |
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Citation | Status |
 |---|---|---|---|
-| What are the two jettison paths this file keeps separate? | Emergency jettison and selective jettison/all-or-selected station release. | DCS cockpit control docs; FLIGHT Checklist | source-checked |
-| Why is exact step order not final? | Safe-release checks and switch order still need primary-source review and DCS testing. | `AUDIT.md` | source-checked |
+| Emergency stores release | Arm as required; select all or selective; use emergency jettison for broad release; confirm release; return safe when able. | DCS cockpit control docs; FLIGHT Checklist | source-checked |
+| Selective release needed | Keep selective jettison separate from emergency jettison and verify intended stations/stores. | DCS cockpit control docs; FLIGHT Checklist | source-checked |
 
 ## Review Log
 

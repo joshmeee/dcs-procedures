@@ -32,6 +32,8 @@ docs/deep-research-agent-brief.md
 6. Mark DCS-tested items with DCS version, map/mission context, and test result.
 7. If trusted sources conflict, record the conflict instead of silently picking one.
 8. Keep audit/source detail below the checklist so the file remains usable in-flight.
+9. Treat procedure cards as executable quick-reference cards, not study flashcards.
+10. Add diagrams when a branch, cockpit control, or pattern is easier to understand visually.
 
 ## Status Values
 

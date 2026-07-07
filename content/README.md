@@ -12,7 +12,7 @@ The app should eventually render these Markdown files into:
 
 - interactive web checklists
 - PDF
-- flashcards
+- procedure cards
 - DCS kneeboard PNG pages
 
 The Markdown comes first. Code is a renderer.

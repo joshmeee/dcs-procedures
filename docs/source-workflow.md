@@ -12,8 +12,8 @@ This project is intended to scale across DCS modules. The source workflow is the
 ## Extraction Rules
 
 - Store authored checklist text, not copied manual paragraphs.
-- Keep citations at module, procedure, step, branch, note, and flashcard level.
-- A procedure cannot be `source-checked` unless every step, branch, note, and flashcard has citations.
+- Keep citations at module, procedure, step, branch, note, and procedure-card level.
+- A procedure cannot be `source-checked` unless every step, branch, note, and procedure card has citations.
 - Public exports should default to `source-checked` and `sim-tested`; lower statuses are authoring material.
 - Use forum/Reddit/YouTube sources to find omissions and DCS-specific control names, not to override primary references.
 - For videos, cite the URL and timestamp range. Do not transcribe long sequences.
@@ -24,9 +24,9 @@ This project is intended to scale across DCS modules. The source workflow is the
 2. Register sources in the module's `sources` array.
 3. Add draft procedure titles from source tables of contents and community demand signals.
 4. Convert each procedure to short authored steps.
-5. Attach citations and status to every step, branch, note, and flashcard.
+5. Attach citations and status to every step, branch, note, and procedure card.
 6. Run `pnpm build` and `pnpm test:smoke`.
-7. Only then export PDF/flashcards/kneeboard pages.
+7. Only then export PDF/procedure cards/kneeboard pages.
 
 ## Registry Fields
 

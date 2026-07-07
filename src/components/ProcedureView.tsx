@@ -1,6 +1,6 @@
 import { AlertTriangle, CheckCircle2, Download, FileText, Printer, RotateCcw } from "lucide-react";
 import type { Procedure } from "../lib/types";
-import { exportFlashcards, exportKneeboardPng, printPdf } from "../lib/exporters";
+import { exportKneeboardPng, exportProcedureCards, printPdf } from "../lib/exporters";
 
 type Props = {
   procedure: Procedure;
@@ -93,9 +93,9 @@ export const ProcedureView = ({ procedure, checked, allProcedures, onToggle, onR
           <Printer size={18} />
           Print / PDF
         </button>
-        <button type="button" onClick={() => exportFlashcards(allProcedures)}>
+        <button type="button" onClick={() => exportProcedureCards(allProcedures)}>
           <FileText size={18} />
-          Export flashcards
+          Export procedure cards
         </button>
         <button type="button" onClick={() => exportKneeboardPng(procedure)}>
           <Download size={18} />

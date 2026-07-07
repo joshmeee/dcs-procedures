@@ -13,6 +13,8 @@ reviewers: ["Codex"]
 
 > For DCS/simulation use only. Not for real-world aviation.
 
+![Ejection decision tree](../images/ejection-decision-tree.svg)
+
 ## Purpose
 
 Create a compact decision aid for when a DCS F/A-18C emergency should transition from recovery attempts to abandoning the aircraft. Exact decision criteria must come from an authorized primary source and DCS testing.
@@ -59,12 +61,14 @@ Create a compact decision aid for when a DCS F/A-18C emergency should transition
 - This procedure is particularly sensitive to invented thresholds. Do not add numbers without source locators.
 - Separate real-world ejection-seat procedure text from DCS keybind/control notes.
 
-## Flashcards
+## Procedure Cards
 
-| Front | Back | Citation | Status |
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Citation | Status |
 |---|---|---|---|
-| What posture cue appears in the sim-use source? | Head back with spine straight/aligned before pulling the handle. | FLIGHT Checklist, Ejection | source-checked |
-| Why are numeric thresholds blocked? | They must be source-checked and DCS-tested before training use. | `AUDIT.md` | source-checked |
+| Ejection is required | Visor down if time permits; head/spine aligned; pull ejection handle. | FLIGHT Checklist, Ejection | source-checked |
+| Low/no control margin | Stop troubleshooting and execute the ejection card. | `AUDIT.md` | source-checked |
 
 ## Review Log
 

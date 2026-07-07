@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-labelledby="title desc">
+  <title id="title">Ejection decision tree</title>
+  <desc id="desc">Decision tree for F/A-18C abandon-aircraft procedure cards.</desc>
+  <rect width="960" height="500" fill="#0b1014"/>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #eef6f8; }
+    .box { fill: #111b22; stroke: #2d4652; stroke-width: 2; rx: 8; }
+    .warn { fill: #241a0c; stroke: #ffb44c; }
+    .go { fill: #0b251d; stroke: #49d39b; }
+    .label { fill: #52d6ff; font-weight: 700; font-size: 15px; }
+    .body { font-size: 18px; }
+    .small { fill: #9fb0b8; font-size: 13px; }
+    .arrow { stroke: #6f8790; stroke-width: 3; marker-end: url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#6f8790"/>
+    </marker>
+  </defs>
+  <text x="40" y="42" class="label">EJECTION / ABANDON AIRCRAFT DECISION TREE</text>
+  <rect x="360" y="70" width="250" height="82" class="box warn"/>
+  <text x="382" y="104" class="body">Emergency condition</text>
+  <text x="382" y="130" class="small">Loss of control, fire, dual failure, damage</text>
+  <line x1="485" y1="152" x2="485" y2="210" class="arrow"/>
+  <rect x="335" y="215" width="300" height="82" class="box"/>
+  <text x="360" y="249" class="body">Aircraft controllable?</text>
+  <text x="360" y="275" class="small">Can you maintain attitude, flight path, and time?</text>
+  <line x1="335" y1="256" x2="220" y2="256" class="arrow"/>
+  <line x1="635" y1="256" x2="750" y2="256" class="arrow"/>
+  <rect x="40" y="215" width="180" height="82" class="box warn"/>
+  <text x="62" y="249" class="body">NO</text>
+  <text x="62" y="275" class="small">Eject now</text>
+  <rect x="750" y="215" width="170" height="82" class="box go"/>
+  <text x="772" y="249" class="body">YES</text>
+  <text x="772" y="275" class="small">Continue assessment</text>
+  <line x1="835" y1="297" x2="835" y2="350" class="arrow"/>
+  <rect x="710" y="355" width="230" height="82" class="box"/>
+  <text x="732" y="389" class="body">Recovery viable?</text>
+  <text x="732" y="415" class="small">Altitude, airspeed, field/carrier, damage</text>
+  <line x1="710" y1="396" x2="610" y2="396" class="arrow"/>
+  <rect x="380" y="355" width="230" height="82" class="box warn"/>
+  <text x="402" y="389" class="body">NO</text>
+  <text x="402" y="415" class="small">Prepare / execute ejection</text>
+</svg>

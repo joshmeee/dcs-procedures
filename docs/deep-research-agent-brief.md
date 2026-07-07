@@ -19,10 +19,22 @@ Every procedure file should use this order:
 7. `## DCS Notes`
 8. `## Sources`
 9. `## Conflicts / Open Questions`
-10. `## Flashcards`
+10. `## Procedure Cards`
 11. `## Review Log`
 
 Do not lead with caveats, methodology, or source discussion. Put those after the usable checklist.
+
+## Visual Requirements
+
+Add visuals where they make execution clearer:
+
+- Flow maps for branching procedures.
+- Decision trees for eject/divert/recover choices.
+- Cockpit-control locator diagrams when a procedure depends on a specific switch/button/handle.
+- State diagrams for systems failures.
+- Carrier pattern diagrams for bolter/wave-off procedures.
+
+Prefer simple SVG diagrams in the module's `images/` folder. The diagram should be readable in GitHub, printable PDF, and kneeboard export.
 
 ## Research Rules
 
@@ -31,7 +43,7 @@ Do not lead with caveats, methodology, or source discussion. Put those after the
 - If sources conflict, do not choose silently. Record the conflict in `## Conflicts / Open Questions`.
 - Write original concise checklist language. Do not paste long blocks from any source.
 - Preserve exact cockpit control names when useful.
-- Keep steps short enough for kneeboard export.
+- Keep steps short enough for kneeboard export and procedure cards.
 - Add source citations per step when possible.
 
 ## Status Guidance
@@ -54,3 +66,4 @@ Do not lead with caveats, methodology, or source discussion. Put those after the
 
 Return one complete Markdown file per procedure. If sources conflict, include both alternatives and a clear question for the maintainer.
 
+Procedure cards are not study flashcards. They are compact executable cards for emergency use: trigger, action sequence, decision branch, and critical note.

@@ -13,6 +13,8 @@ reviewers: ["Codex"]
 
 > For DCS/simulation use only. Not for real-world aviation.
 
+![Hydraulic failure impact map](../images/hydraulic-failure-map.svg)
+
 ## Purpose
 
 Build a source-backed simulator checklist for hydraulic-system failure indications, affected systems, flight-control implications, and recovery planning.
@@ -61,12 +63,14 @@ Build a source-backed simulator checklist for hydraulic-system failure indicatio
 - Separate real F/A-18C system design from DCS-modeled behavior when they differ.
 - Add a DCS version note after testing because damage modeling and systems depth can change.
 
-## Flashcards
+## Procedure Cards
 
-| Front | Back | Citation | Status |
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Citation | Status |
 |---|---|---|---|
-| Which system impacts does the sim-use source distinguish? | HYD 1 as flight-control degradation and HYD 2 as brake/NWS impact. | FLIGHT Checklist, Hydraulic Failure | source-checked |
-| What is the main current blocker? | Primary-source detail on affected systems and recovery constraints. | `AUDIT.md` | source-checked |
+| HYD pressure abnormal | Check both systems; identify affected side; plan degraded recovery. | FLIGHT Checklist, Hydraulic Failure | source-checked |
+| Dual failure / no control | Transition to ejection criteria. | FLIGHT Checklist, Hydraulic Failure | source-checked |
 
 ## Review Log
 

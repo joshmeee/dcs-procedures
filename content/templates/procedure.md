@@ -33,7 +33,7 @@ Short description of when this procedure applies.
 
 - Add authored cues here.
 
-## Immediate Actions
+## Quick Checklist
 
 | Step | Action | Citation | Verification |
 |---:|---|---|---|
@@ -43,19 +43,20 @@ Short description of when this procedure applies.
 
 - Add branch logic here.
 
-## Notes / Cautions
+## DCS Notes
 
 - Add authored cautions here.
 
-## Flashcards
+## Procedure Cards
 
-| Front | Back | Citation | Status |
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Citation | Status |
 |---|---|---|---|
-| Question | Answer | Source locator | needs-source |
+| Emergency trigger | Ordered action card / decision cue | Source locator | needs-source |
 
 ## Review Log
 
 | Date | Reviewer | Change | Status |
 |---|---|---|---|
 | YYYY-MM-DD | name | Created draft | needs-source |
-

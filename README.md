@@ -8,7 +8,7 @@ The repository is designed so contributors can build accurate source-backed Mark
 
 - Interactive clickable web checklist
 - Browser-printable PDF
-- Anki-compatible flashcard TSV
+- Procedure-card TSV for compact emergency reference
 - DCS kneeboard PNG pages
 
 Important: files have a `status`. Do not use `draft`, `needs-source`, or `source-located` procedures as operational checklists.
@@ -23,7 +23,9 @@ Important: files have a `status`. Do not use `draft`, `needs-source`, or `source
 
 ## Content Standard
 
-Procedure files should be checklist-first. Put the usable steps at the top, then recognition cues, decision points, DCS notes, sources, conflicts, flashcards, and review history.
+Procedure files should be checklist-first. Put the usable steps at the top, then recognition cues, decision points, DCS notes, sources, conflicts, procedure cards, and review history.
+
+Procedure cards are not for study. They are compact emergency-reference cards that can later feed Anki-style viewers, kneeboard cards, or quick-action UI panels.
 
 Use `content/templates/procedure-checklist-first.md` for new procedures.
 
@@ -54,8 +56,8 @@ With `pnpm dev` running:
 pnpm test:smoke
 ```
 
-The smoke test opens the app, clicks checklist/procedure controls, exports flashcards, exports a kneeboard PNG, and captures desktop/mobile screenshots.
+The smoke test opens the app, clicks checklist/procedure controls, exports procedure cards, exports a kneeboard PNG, and captures desktop/mobile screenshots.
 
 ## Data
 
-Edit `src/data/fa18c.ts`. Keep each procedure compact enough for kneeboard use. Use `decision` steps for branches, `warning`/`caution` notes for critical callouts, and `flashcards` for study prompts.
+Edit `src/data/fa18c.ts`. Keep each procedure compact enough for kneeboard use. Use `decision` steps for branches, `warning`/`caution` notes for critical callouts, and procedure cards for compact execution references.

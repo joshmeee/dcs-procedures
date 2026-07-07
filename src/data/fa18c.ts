@@ -159,7 +159,7 @@ const fa18cDraft: DcsModuleInput = {
       notes: [
         {
           level: "caution",
-          text: "Separate indication checks from corrective actions so flashcards stay useful.",
+          text: "Separate indication checks from corrective actions so procedure cards stay useful.",
         },
       ],
       steps: [

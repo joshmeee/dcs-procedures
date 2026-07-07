@@ -64,12 +64,14 @@ Provide a compact simulator checklist for a suspected or confirmed fire on one F
 - Do not combine single-engine fire, dual-engine flameout, and single-engine landing into one kneeboard page unless all branches are source-checked.
 - Avoid training exact switchology from community pages until it has been reviewed against an authorized source.
 
-## Flashcards
+## Procedure Cards
 
-| Front | Back | Citation | Status |
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Citation | Status |
 |---|---|---|---|
-| What is the first engine-specific action? | Shut down the affected engine by retarding its throttle to the off/shutoff position. | FLIGHT Checklist, Engine Fire - Single Engine | source-checked |
-| What is the next quality gate? | Fly/test the procedure in the current DCS F/A-18C build and record the result. | `AUDIT.md` | source-checked |
+| Single engine fire | Affected throttle off; no crank/restart; confirm fire; pull affected fire handle if fire persists; discharge agent; land immediately. | FLIGHT Checklist, Engine Fire - Single Engine | source-checked |
+| Fire persists | Treat as critical; continue single-engine recovery or transition to ejection criteria if control is lost. | `AUDIT.md` | source-checked |
 
 ## Review Log
 

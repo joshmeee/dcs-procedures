@@ -20,10 +20,10 @@ await page.getByLabel("Toggle step 1").click();
 await page.getByRole("button", { name: /Hydraulic Failure/i }).click();
 await page.getByRole("button", { name: /Engine Fire/i }).click();
 
-const flashcardDownload = page.waitForEvent("download");
-await page.getByRole("button", { name: /Export flashcards/i }).click();
-const flashcard = await flashcardDownload;
-await flashcard.saveAs(path.join(downloadsPath, flashcard.suggestedFilename()));
+const procedureCardDownload = page.waitForEvent("download");
+await page.getByRole("button", { name: /Export procedure cards/i }).click();
+const procedureCard = await procedureCardDownload;
+await procedureCard.saveAs(path.join(downloadsPath, procedureCard.suggestedFilename()));
 
 const kneeboardDownload = page.waitForEvent("download");
 await page.getByRole("button", { name: /Export kneeboard PNG/i }).click();
@@ -39,7 +39,7 @@ console.log(
   JSON.stringify(
     {
       ok: true,
-      flashcard: flashcard.suggestedFilename(),
+      procedureCard: procedureCard.suggestedFilename(),
       kneeboard: kneeboard.suggestedFilename(),
     },
     null,

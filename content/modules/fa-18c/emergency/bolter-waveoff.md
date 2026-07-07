@@ -13,6 +13,8 @@ reviewers: ["Codex"]
 
 > For DCS/simulation use only. Not for real-world aviation.
 
+![Bolter / wave-off pattern map](../images/bolter-waveoff-pattern.svg)
+
 ## Purpose
 
 Build a carrier-recovery abnormal procedure for DCS F/A-18C bolter and wave-off scenarios. This belongs near emergency procedures because it is time-critical, but it should stay separate from aircraft-system failures.
@@ -61,12 +63,14 @@ Build a carrier-recovery abnormal procedure for DCS F/A-18C bolter and wave-off 
 - Keep this categorized as `Carrier Recovery`, not `Aircraft Systems`.
 - Future app views should let users include/exclude carrier-abnormal procedures from emergency exports.
 
-## Flashcards
+## Procedure Cards
 
-| Front | Back | Citation | Status |
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Citation | Status |
 |---|---|---|---|
-| Why separate bolter/wave-off from system emergencies? | It is a carrier recovery abnormal with different sources and review logic. | contributor-authored | draft |
-| What initial configuration does the sim-use source preserve? | Gear and flaps remain in landing configuration during the initial wave-off/bolter. | FLIGHT Checklist, Bolter / Wave-Off | source-checked |
+| Bolter or wave-off | MIL/AB as needed; pitch up; maintain gear/flaps; climb to pattern altitude; re-enter downwind. | FLIGHT Checklist, Bolter / Wave-Off | source-checked |
+| Carrier recovery abnormal | Keep separate from aircraft-system emergencies. | contributor-authored | source-checked |
 
 ## Review Log
 
