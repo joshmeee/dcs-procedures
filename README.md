@@ -20,6 +20,9 @@ Important: files have a `status`. Do not use `draft`, `needs-source`, or `source
 - Source registry: `content/modules/fa-18c/sources.md`
 - Contribution rules: `CONTRIBUTING.md`
 - Deep research brief: `docs/deep-research-agent-brief.md`
+- Module inventory: `docs/module-inventory.md`
+- Priority roadmap: `docs/priority-roadmap.md`
+- Authoring model: `docs/authoring-model.md`
 
 ## Content Standard
 

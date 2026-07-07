@@ -6,6 +6,8 @@ Use this brief when asking a ChatGPT Deep Research agent or a human contributor 
 
 Produce clean Markdown emergency/abnormal procedure files for DCS modules. The output should be readable first as a checklist, with sources and audit details below.
 
+This repo already has a broader research handoff covering module inventory, source strategy, authoring model, and priority order. Use `docs/module-inventory.md`, `docs/priority-roadmap.md`, and `docs/authoring-model.md` as repo-level context.
+
 ## Required Output Shape
 
 Every procedure file should use this order:
