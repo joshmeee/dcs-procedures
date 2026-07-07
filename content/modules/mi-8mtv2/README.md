@@ -1,0 +1,32 @@
+---
+module: mi-8mtv2
+title: Mi-8MTV2 Procedures
+status: source-located
+last_reviewed: 2026-07-07
+---
+
+# Mi-8MTV2
+
+For DCS/simulation use only. Not for real-world aviation.
+
+## Priority
+
+- Research tier: Tier 2
+- Procedure family: helicopter
+- Source basis: research handoff plus public DCS/sim source plan
+
+## Emergency Procedures
+
+- [Engine Failure Autorotation](./emergency/engine-failure-autorotation.md)
+- [Tail Rotor / Control Failure](./emergency/tail-rotor-or-control-failure.md)
+- [Hydraulic / SAS Failure](./emergency/hydraulic-or-sas-failure.md)
+- [Fire](./emergency/fire.md)
+
+## Visuals
+
+- Add module cockpit control locators when screenshots or community diagrams are cleared for repository use.
+- Use shared flow maps from [shared procedures](../../shared/README.md) until module-specific visuals are added.
+
+## Review State
+
+This module has a starter procedure set generated from the research handoff. Tier 1 procedures should be expanded first with module manual citations, community cross-checks, and DCS sim test notes.

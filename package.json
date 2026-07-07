@@ -9,6 +9,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "tsc": "tsc --noEmit",
     "test:smoke": "node ./smoke-test.mjs",
+    "expand:modules": "node ./scripts/expand-modules.mjs",
     "validate:content": "node ./scripts/validate-content.mjs"
   },
   "dependencies": {

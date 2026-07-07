@@ -69,6 +69,7 @@ Exclude:
 | C-101 Aviojet | trainer |
 | L-39 Albatros | trainer |
 | Yak-52 | trainer |
+| Christen Eagle II | trainer / aerobatic |
 | MiG-21bis | cold war jet |
 | MiG-19P | cold war jet |
 | MiG-15bis | cold war jet |
@@ -83,6 +84,14 @@ Exclude:
 | TF-51D | base aircraft |
 | Su-25T | base aircraft |
 | Combined Arms | ground |
+
+## Overlays
+
+These are not standalone flyable aircraft, but they affect emergency, recovery, or kneeboard procedures enough to track separately.
+
+| Module | Applies to |
+|---|---|
+| Supercarrier | Carrier aircraft, carrier recovery, deck, marshal, LSO, and emergency communications overlays |
 
 ## Flaming Cliffs / FC Family
 
@@ -100,4 +109,3 @@ Keep FC procedures shorter and more flight-path focused because clickable cockpi
 | F-5E FC | FC2024 branch |
 | F-86F FC | FC2024 branch |
 | MiG-15bis FC | FC2024 branch |
-
