@@ -2,11 +2,11 @@
 module: fa-18c
 title: Bolter / Wave-Off
 category: Carrier Recovery
-status: source-located
+status: paraphrased
 severity: urgent
 source_level: cross-check
-last_reviewed: null
-reviewers: []
+last_reviewed: 2026-07-07
+reviewers: ["Codex"]
 ---
 
 # Bolter / Wave-Off
@@ -15,55 +15,62 @@ reviewers: []
 
 ## Purpose
 
-Build a source-checked carrier recovery abnormal procedure for bolter and wave-off scenarios.
+Build a carrier-recovery abnormal procedure for DCS F/A-18C bolter and wave-off scenarios. This belongs near emergency procedures because it is time-critical, but it should stay separate from aircraft-system failures.
 
 ## Status
 
-- Status: `source-located`
+- Status: `paraphrased`
 - Source level: `cross-check`
 - DCS tested: no
-- Operational export: blocked until source-checked
+- Operational export: blocked until `source-checked`
 
 ## Sources
 
 | Source | Locator | Use | Status |
 |---|---|---|---|
-| FLIGHT Checklist F/A-18C Emergency page | topic list | identifies topic as a checklist candidate | cross-check only |
-| Minsky F/A-18C Kneeboard Suite | CASE recovery package references | carrier recovery formatting/context | cross-check |
-| DCS Supercarrier guide | carrier recovery context to locate | DCS-specific carrier environment | pending locator |
-| Authorized carrier procedure source | bolter/wave-off section | final step verification | needed |
+| FLIGHT Checklist F/A-18C Emergency page | F/A-18C emergency procedure topic list | Identifies bolter/wave-off as a checklist candidate. | cross-check only |
+| Minsky F/A-18C Kneeboard Suite | CASE recovery package references | Carrier recovery formatting/context. | cross-check |
+| DCS Supercarrier guide | carrier recovery context to locate | DCS-specific carrier environment. | pending locator |
+| Authorized carrier procedure source | bolter/wave-off section | Final action sequence and pattern re-entry. | needed |
 
 ## Recognition Cues
 
-- Missed wire, wave-off call, or unsafe approach condition must be described with source-backed terminology.
+- Missed arrestment/bolter.
+- LSO-directed wave-off.
+- Unsafe approach state requiring immediate climb-away.
 
 ## Immediate Actions
 
-No operational steps yet.
+These are non-final carrier-recovery structure notes.
 
 | Step | Action | Citation | Verification |
 |---:|---|---|---|
-| 1 | Author source-checked wave-off or bolter action. | needed | needs-source |
+| 1 | Establish safe climb-away from the landing area. | primary source needed | needs-source |
+| 2 | Configure and fly the source-checked bolter/wave-off path. | primary source needed | needs-source |
+| 3 | Re-enter the appropriate recovery pattern using source-checked CASE procedures. | DCS carrier recovery sources needed | needs-source |
+| 4 | Communicate or comply with DCS/mission carrier procedures as applicable. | DCS Supercarrier context needed | needs-source |
 
 ## Decision Points
 
-- Bolter versus LSO-directed wave-off.
-- Pattern re-entry.
-- Day/night/CASE recovery differences.
+- Bolter versus wave-off.
+- Day/night and CASE recovery differences.
+- Fuel state and divert decision.
+- Supercarrier ATC/LSO behavior versus non-Supercarrier carrier ops.
 
 ## Notes / Cautions
 
-- This may belong under carrier abnormal procedures rather than aircraft emergency procedures in future taxonomy.
+- Keep this categorized as `Carrier Recovery`, not `Aircraft Systems`.
+- Future app views should let users include/exclude carrier-abnormal procedures from emergency exports.
 
 ## Flashcards
 
 | Front | Back | Citation | Status |
 |---|---|---|---|
-| Why track bolter/wave-off separately? | It is carrier-procedure-specific and should not be mixed with aircraft-system emergencies. | contributor-authored | draft |
+| Why separate bolter/wave-off from system emergencies? | It is a carrier recovery abnormal with different sources and review logic. | contributor-authored | draft |
+| What source is still needed? | Carrier procedure locator and DCS Supercarrier behavior notes. | `AUDIT.md` | source-checked |
 
 ## Review Log
 
 | Date | Reviewer | Change | Status |
 |---|---|---|---|
-| 2026-07-07 | Codex | Created source-located stub from research. | source-located |
-
+| 2026-07-07 | Codex | Expanded from topic stub and flagged as carrier-recovery abnormal. | paraphrased |

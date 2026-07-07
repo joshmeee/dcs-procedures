@@ -18,6 +18,7 @@ This registry tracks sources for F/A-18C procedure work. It is not a license to 
 | `chucks-fa18c-guide` | Chuck's Guide - DCS F/A-18C Hornet | community guide | secondary | DCS-specific systems explanation and terminology | Cite and paraphrase. Do not copy guide pages. |
 | `flightchecklist-fa18c-emergency` | F/A-18C Hornet Emergency Procedures | checklist website | cross-check | Topic discovery and demand signal for six emergency procedures | Use topic coverage only. Do not import checklist text. |
 | `napapilot-fa18c-combat-fundamentals` | F/A-18C Hornet Combat Fundamentals Guide | ED forum / community guide | cross-check | Emergency topic coverage and training context | No clear reuse license found in initial research. Use for coverage comparison only. |
+| `dcs-man-sim-fa18c-cockpit` | F/A-18C Cockpit documentation mirror | DCS cockpit reference | secondary | Cockpit control names and broad control function, especially jettison controls | Unofficial mirror/reference. Use as secondary; verify against installed/official docs when possible. |
 
 ## Source Links
 
@@ -26,10 +27,10 @@ This registry tracks sources for F/A-18C procedure work. It is not a license to 
 - Chuck's Guide: https://chucksguides.com/aircraft/dcs/fa-18c/
 - FLIGHT Checklist emergency topic page: https://flightchecklist.app/dcs/fa-18c-hornet/emergency
 - NapaPilot81 forum topic: https://forum.dcs.world/topic/374403-fa-18c-hornet-combat-fundamentals-guide/
+- F/A-18C cockpit reference: https://dcs.man-sim.org/en/fa18c/03.cockpit/
 
 ## Gaps
 
 - Need an authorized primary source for emergency procedure wording.
 - Need DCS version-specific testing notes.
 - Need contribution review from experienced Hornet pilots/sim pilots.
-

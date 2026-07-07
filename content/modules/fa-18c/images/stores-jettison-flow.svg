@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">F/A-18C stores jettison decision flow</title>
+  <desc id="desc">Simulator flow separating emergency jettison from selective jettison.</desc>
+  <rect width="960" height="360" fill="#0b1014"/>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #eef6f8; }
+    .box { fill: #111b22; stroke: #2d4652; stroke-width: 2; rx: 8; }
+    .warn { fill: #241a0c; stroke: #ffb44c; }
+    .cyan { fill: #0c1d24; stroke: #52d6ff; }
+    .label { fill: #52d6ff; font-weight: 700; font-size: 15px; }
+    .body { font-size: 18px; }
+    .small { fill: #9fb0b8; font-size: 13px; }
+    .arrow { stroke: #6f8790; stroke-width: 3; marker-end: url(#arrow); }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#6f8790"/>
+    </marker>
+  </defs>
+  <text x="40" y="42" class="label">STORES JETTISON FLOW</text>
+  <rect x="40" y="78" width="230" height="92" class="box warn"/>
+  <text x="60" y="113" class="body">Need to reduce drag/weight?</text>
+  <text x="60" y="140" class="small">Emergency, damage, recovery, or performance</text>
+  <line x1="270" y1="124" x2="335" y2="124" class="arrow"/>
+  <rect x="340" y="55" width="250" height="92" class="box cyan"/>
+  <text x="360" y="90" class="body">Emergency jettison</text>
+  <text x="360" y="117" class="small">Fast broad release path, source-check required</text>
+  <rect x="340" y="190" width="250" height="92" class="box"/>
+  <text x="360" y="225" class="body">Selective jettison</text>
+  <text x="360" y="252" class="small">Choose specific stations/stores, source-check required</text>
+  <line x1="590" y1="101" x2="650" y2="170" class="arrow"/>
+  <line x1="590" y1="236" x2="650" y2="205" class="arrow"/>
+  <rect x="655" y="135" width="250" height="100" class="box"/>
+  <text x="675" y="173" class="body">Confirm safe release</text>
+  <text x="675" y="200" class="small">Altitude, attitude, stores state, mission context</text>
+</svg>
