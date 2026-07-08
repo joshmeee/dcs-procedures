@@ -9,7 +9,7 @@ last_reviewed: 2026-07-07
 
 For DCS/simulation use only. Not for real-world aviation.
 
-> Data-integrity note: The Yak-52 has NO ejection seat. This file was originally titled "Ejection" by a template and is factually wrong for the airframe. Emergency egress is an over-the-side bailout with a manual parachute (Chuck's guide calls it "parachute jump"). This file should be retitled "Bailout"; the filename is kept for now to avoid breaking existing links.
+> Data-integrity note: The Yak-52 has NO ejection seat. This file was originally titled "Ejection" by a template and is factually wrong for the airframe. Emergency egress is an over-the-side bailout with a manual parachute (Chuck's guide calls it "parachute jump"). This file has been renamed to bailout.md and the README link updated.
 
 ## Quick Checklist
 
@@ -46,7 +46,7 @@ For DCS/simulation use only. Not for real-world aviation.
 ## Conflicts / Open Questions
 
 - Exact canopy-jettison and harness-release switchology is not yet transcribed from the image-based guide; sim test recommended.
-- Filename/title mismatch: this is a bailout, not an ejection. Recommend retitling the file.
+- Renamed from the template misnomer ejection.md to bailout.md (Yak-52 has no ejection seat).
 
 ## Procedure Cards
 

@@ -31,7 +31,7 @@ For DCS/simulation use only. Not for real-world aviation.
 - Is the failure contained, spreading, or ambiguous?
 - Is a restart or system reset worth the altitude and workload cost?
 - Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Is abandonment after autorotation (the aircraft has no ejection seat) preferable to continued recovery attempts?
 
 ## Procedure Cards
 

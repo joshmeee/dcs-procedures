@@ -16,7 +16,7 @@ For DCS/simulation use only. Not for real-world aviation.
 | 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
 | 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
 | 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
+| 4 | Choose restart, emergency landing, or bailout (no ejection seat). | Short |
 | 5 | Clean up configuration and declare emergency. | Managed |
 
 ## Recognition Cues
@@ -31,7 +31,7 @@ For DCS/simulation use only. Not for real-world aviation.
 - Is the failure contained, spreading, or ambiguous?
 - Is a restart or system reset worth the altitude and workload cost?
 - Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Is bailout (over-the-side; the aircraft has no ejection seat) safer than continued recovery attempts?
 
 ## Procedure Cards
 

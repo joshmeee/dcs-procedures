@@ -5369,7 +5369,7 @@ const generatedModuleInputs = [
           {
             "id": "step-4",
             "kind": "action",
-            "text": "Choose restart, single-engine recovery, emergency landing, or ejection.",
+            "text": "Choose restart, emergency landing, or bailout (no ejection seat).",
             "verification": "source-located",
             "confidence": "low",
             "citations": []
@@ -5464,7 +5464,7 @@ const generatedModuleInputs = [
           {
             "id": "step-4",
             "kind": "action",
-            "text": "Choose restart, single-engine recovery, emergency landing, or ejection.",
+            "text": "Choose restart, emergency landing, or bailout (no ejection seat).",
             "verification": "source-located",
             "confidence": "low",
             "citations": []
@@ -5560,7 +5560,7 @@ const generatedModuleInputs = [
           {
             "id": "step-4",
             "kind": "action",
-            "text": "Choose restart, single-engine recovery, emergency landing, or ejection.",
+            "text": "Choose restart, emergency landing, or bailout (no ejection seat).",
             "verification": "source-located",
             "confidence": "low",
             "citations": []
@@ -5655,7 +5655,7 @@ const generatedModuleInputs = [
           {
             "id": "step-4",
             "kind": "action",
-            "text": "Choose restart, single-engine recovery, emergency landing, or ejection.",
+            "text": "Choose restart, emergency landing, or bailout (no ejection seat).",
             "verification": "source-located",
             "confidence": "low",
             "citations": []
@@ -26696,7 +26696,7 @@ const generatedModuleInputs = [
           {
             "id": "step-4",
             "kind": "action",
-            "text": "Choose restart, single-engine recovery, emergency landing, or ejection.",
+            "text": "Choose restart, emergency landing, or bailout (no ejection seat).",
             "verification": "source-located",
             "confidence": "low",
             "citations": []

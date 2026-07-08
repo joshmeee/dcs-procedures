@@ -15,7 +15,7 @@ This registry tracks verified sources for F-5E procedure work. It is not a licen
 
 | Source | URL | Coverage | Reliability | Confidence |
 |---|---|---|---|---|
-| Official DCS F-5E-3 Flight Manual (Eagle Dynamics) | https://www.digitalcombatsimulator.com/en/downloads/documentation/ (PDF: https://www.digitalcombatsimulator.com/upload/iblock/528/DCS%20F-5E-3%20Flight%20Manual_ENG.pdf) | Full Emergency Procedures section: Engine Fire (p.259), In-Flight Engine Failure (p.260), Single-Engine flight (p.261), Airstart (p.261-262), Landing Gear Alternate Extension (p.99/265), Hydraulic Systems Failure (p.268), Electrical failure. | Official / primary | High |
+| Official DCS F-5E-3 Flight Manual (Eagle Dynamics) | https://www.digitalcombatsimulator.com/en/downloads/documentation/ (PDF: https://www.digitalcombatsimulator.com/en/files/3330980/) | Full Emergency Procedures section: Engine Fire (p.259), In-Flight Engine Failure (p.260), Single-Engine flight (p.261), Airstart (p.261-262), Landing Gear Alternate Extension (p.99/265), Hydraulic Systems Failure (p.268), Electrical failure. | Official / primary | High |
 | Chuck's Guide - DCS F-5E3 Tiger II | https://chucksguides.com/aircraft/dcs/f-5e3/ (PDF: https://assets.chucksguides.com/pdf/DCS%20F-5E%20Tiger%20II%20Guide.pdf) | Part 9 Engine & Fuel Management: Engine Fire (p.119), Single Engine Failure (p.120), Engine Relight Procedure (p.121-123); DCS keybinds and single-engine speeds. | Community guide / secondary | High |
 
 ## Discovery / Cross-Check Leads (verified reachable)
