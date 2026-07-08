@@ -1,3 +1,3 @@
-import { fa18c } from "./fa18c";
+import { generatedModules } from "./generated-modules";
 
-export const modules = [fa18c];
+export const modules = generatedModules;

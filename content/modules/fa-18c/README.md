@@ -8,22 +8,22 @@ status: source-located
 
 This module is the first content target.
 
-Current state: sim-use procedures sourced from public DCS checklist/community references. The next quality gate is DCS version testing.
+Current state: procedures are paraphrased from public DCS checklist/community references. The next quality gate is exact source locators, then DCS version testing.
 
 ## Procedure Backlog
 
 | Procedure | File | Status |
 |---|---|---|
-| Engine Fire - Single Engine | `emergency/engine-fire-single-engine.md` | source-checked |
-| Dual Engine Flameout | `emergency/dual-engine-flameout.md` | source-checked |
-| Ejection / Abandon Aircraft | `emergency/ejection-abandon-aircraft.md` | source-checked |
-| Hydraulic Failure | `emergency/hydraulic-failure.md` | source-checked |
-| Stores Jettison | `emergency/stores-jettison.md` | source-checked |
-| Bolter / Wave-Off | `emergency/bolter-waveoff.md` | source-checked |
+| Engine Fire - Single Engine | `emergency/engine-fire-single-engine.md` | paraphrased |
+| Dual Engine Flameout | `emergency/dual-engine-flameout.md` | paraphrased |
+| Ejection / Abandon Aircraft | `emergency/ejection-abandon-aircraft.md` | paraphrased |
+| Hydraulic Failure | `emergency/hydraulic-failure.md` | paraphrased |
+| Stores Jettison | `emergency/stores-jettison.md` | paraphrased |
+| Bolter / Wave-Off | `emergency/bolter-waveoff.md` | paraphrased |
 
 ## Next Source Tasks
 
-1. Test each procedure in current DCS F/A-18C.
-2. Add DCS version, mission context, and test result to each review log.
-3. Resolve any source conflicts found by contributors.
-4. Generate app/PDF/kneeboard outputs from the Markdown.
+1. Replace broad source names with exact page, section, or URL locators.
+2. Test each procedure in current DCS F/A-18C.
+3. Add DCS version, mission context, and test result to each review log.
+4. Resolve any source conflicts found by contributors.

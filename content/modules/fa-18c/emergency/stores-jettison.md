@@ -2,10 +2,10 @@
 module: fa-18c
 title: Stores Jettison
 category: Emergency
-status: source-checked
+status: paraphrased
 severity: urgent
 source_level: secondary
-last_reviewed: 2026-07-07
+last_reviewed: 2026-07-08
 reviewers: ["Codex"]
 ---
 
@@ -21,10 +21,10 @@ Create a DCS F/A-18C stores jettison reference that separates emergency jettison
 
 ## Status
 
-- Status: `source-checked`
+- Status: `paraphrased`
 - Source level: `secondary`
 - DCS tested: no
-- Operational export: ready for sim-use export; DCS test still recommended
+- Operational export: not ready; exact source locators and DCS test required
 
 ## Sources
 
@@ -47,11 +47,11 @@ The broad control taxonomy is source-backed; the exact emergency checklist order
 
 | Step | Action | Citation | Verification |
 |---:|---|---|---|
-| 1 | Set the aircraft to an armed state if the selected jettison path requires it. | FLIGHT Checklist, Jettison Stores; DCS cockpit control docs | source-checked |
-| 2 | Choose all-stores release or a selective station/store release path. | FLIGHT Checklist, Jettison Stores; DCS cockpit control docs | source-checked |
-| 3 | Use the emergency jettison control when broad immediate release is required. | FLIGHT Checklist, Jettison Stores; DCS cockpit control docs | source-checked |
-| 4 | Confirm that the intended stores have separated. | FLIGHT Checklist, Jettison Stores | source-checked |
-| 5 | Return the arm/safety state to safe when the emergency release is complete and conditions permit. | FLIGHT Checklist, Jettison Stores | source-checked |
+| 1 | Set the aircraft to an armed state if the selected jettison path requires it. | FLIGHT Checklist, Jettison Stores; DCS cockpit control docs | paraphrased |
+| 2 | Choose all-stores release or a selective station/store release path. | FLIGHT Checklist, Jettison Stores; DCS cockpit control docs | paraphrased |
+| 3 | Use the emergency jettison control when broad immediate release is required. | FLIGHT Checklist, Jettison Stores; DCS cockpit control docs | paraphrased |
+| 4 | Confirm that the intended stores have separated. | FLIGHT Checklist, Jettison Stores | paraphrased |
+| 5 | Return the arm/safety state to safe when the emergency release is complete and conditions permit. | FLIGHT Checklist, Jettison Stores | paraphrased |
 
 ## Decision Points
 
@@ -72,11 +72,11 @@ These are compact execution cards, not study flashcards.
 
 | Trigger | Card | Citation | Status |
 |---|---|---|---|
-| Emergency stores release | Arm as required; select all or selective; use emergency jettison for broad release; confirm release; return safe when able. | DCS cockpit control docs; FLIGHT Checklist | source-checked |
-| Selective release needed | Keep selective jettison separate from emergency jettison and verify intended stations/stores. | DCS cockpit control docs; FLIGHT Checklist | source-checked |
+| Emergency stores release | Arm as required; select all or selective; use emergency jettison for broad release; confirm release; return safe when able. | DCS cockpit control docs; FLIGHT Checklist | paraphrased |
+| Selective release needed | Keep selective jettison separate from emergency jettison and verify intended stations/stores. | DCS cockpit control docs; FLIGHT Checklist | paraphrased |
 
 ## Review Log
 
 | Date | Reviewer | Change | Status |
 |---|---|---|---|
-| 2026-07-07 | Codex | Promoted FLIGHT-derived sim-use sequence per Josh trust-by-default instruction. | source-checked |
+| 2026-07-08 | Codex | Downgraded status because the exact emergency jettison order and limitations lack primary-source locator and DCS test notes. | paraphrased |

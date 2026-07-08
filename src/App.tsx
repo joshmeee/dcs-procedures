@@ -4,14 +4,21 @@ import { modules } from "./data/modules";
 import { extractionRules, moduleBacklogSeeds, sourceDiscoveryChannels, sourceTiers } from "./data/source-guides";
 import { ProcedureView } from "./components/ProcedureView";
 
-const firstModule = modules[0];
+const defaultModule = modules.find((module) => module.id === "fa-18c") ?? modules[0];
 
 export const App = () => {
-  const [activeId, setActiveId] = useState(firstModule.procedures[0]?.id ?? "");
+  const [activeModuleId, setActiveModuleId] = useState(defaultModule.id);
+  const [activeId, setActiveId] = useState(defaultModule.procedures[0]?.id ?? "");
   const [query, setQuery] = useState("");
   const [checkedByProcedure, setCheckedByProcedure] = useState<Record<string, string[]>>({});
 
-  const procedures = firstModule.procedures;
+  const activeModule = modules.find((module) => module.id === activeModuleId) ?? defaultModule;
+  const procedures = activeModule.procedures;
+  const allProcedures = useMemo(() => modules.flatMap((module) => module.procedures), []);
+  const readyCount = useMemo(
+    () => allProcedures.filter((procedure) => procedure.verification === "source-checked" || procedure.verification === "sim-tested").length,
+    [allProcedures],
+  );
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     if (!needle) return procedures;
@@ -25,6 +32,13 @@ export const App = () => {
 
   const active = procedures.find((procedure) => procedure.id === activeId) ?? procedures[0];
   const checked = new Set(checkedByProcedure[active.id] ?? []);
+
+  const changeModule = (moduleId: string) => {
+    const nextModule = modules.find((module) => module.id === moduleId) ?? defaultModule;
+    setActiveModuleId(nextModule.id);
+    setActiveId(nextModule.procedures[0]?.id ?? "");
+    setQuery("");
+  };
 
   const toggleStep = (stepId: string) => {
     setCheckedByProcedure((current) => {
@@ -42,13 +56,32 @@ export const App = () => {
           <ShieldAlert size={28} />
           <div>
             <strong>DCS Procedures</strong>
-            <span>{firstModule.name}</span>
+            <span>{modules.length} modules / {allProcedures.length} procedures</span>
           </div>
         </div>
 
+        <section className="catalog-summary" aria-label="Catalog status">
+          <strong>{readyCount}</strong>
+          <span>source-checked or sim-tested</span>
+          <em>{allProcedures.length - readyCount} require source/test review before operational use</em>
+        </section>
+
+        <p className="share-notice">DCS/simulation reference only. Not for real-world aviation.</p>
+
+        <label className="module-picker">
+          <span>Module</span>
+          <select value={activeModule.id} onChange={(event) => changeModule(event.target.value)}>
+            {modules.map((module) => (
+              <option key={module.id} value={module.id}>
+                {module.name} ({module.procedures.length})
+              </option>
+            ))}
+          </select>
+        </label>
+
         <label className="search">
           <Search size={18} />
-          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search emergency procedures" />
+          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={`Search ${activeModule.shortName} procedures`} />
         </label>
 
         <nav className="procedure-list" aria-label="Procedures">
@@ -77,13 +110,13 @@ export const App = () => {
             ))}
           </div>
           <details>
-            <summary>Sources for {firstModule.shortName}</summary>
-            {firstModule.sources.map((source) => (
+            <summary>Sources for {activeModule.shortName}</summary>
+            {activeModule.sources.length ? activeModule.sources.map((source) => (
               <a key={source.id} href={source.url} target="_blank" rel="noreferrer">
                 <strong>{source.title}</strong>
                 <span>{source.reliability} / {source.kind}</span>
               </a>
-            ))}
+            )) : <p className="empty-note">No module-specific source registry yet.</p>}
           </details>
           <details>
             <summary>Extraction rules</summary>
@@ -115,7 +148,9 @@ export const App = () => {
       {active ? (
         <ProcedureView
           procedure={active}
+          moduleName={activeModule.name}
           allProcedures={procedures}
+          catalogProcedures={allProcedures}
           checked={checked}
           onToggle={toggleStep}
           onReset={() => setCheckedByProcedure((current) => ({ ...current, [active.id]: [] }))}

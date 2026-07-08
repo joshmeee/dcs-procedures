@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5177",
-    "build": "tsc --noEmit && vite build",
+    "build": "pnpm generate:data && tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "tsc": "tsc --noEmit",
     "test:smoke": "node ./smoke-test.mjs",
     "expand:modules": "node ./scripts/expand-modules.mjs",
-    "validate:content": "node ./scripts/validate-content.mjs"
+    "validate:content": "node ./scripts/validate-content.mjs",
+    "generate:data": "node ./scripts/generate-app-data.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",

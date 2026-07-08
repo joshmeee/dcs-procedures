@@ -4,13 +4,15 @@ import { exportKneeboardPng, exportProcedureCards, printPdf } from "../lib/expor
 
 type Props = {
   procedure: Procedure;
+  moduleName: string;
   checked: Set<string>;
   allProcedures: Procedure[];
+  catalogProcedures: Procedure[];
   onToggle: (stepId: string) => void;
   onReset: () => void;
 };
 
-export const ProcedureView = ({ procedure, checked, allProcedures, onToggle, onReset }: Props) => {
+export const ProcedureView = ({ procedure, moduleName, checked, allProcedures, catalogProcedures, onToggle, onReset }: Props) => {
   const complete = procedure.steps.length > 0 && procedure.steps.every((step) => checked.has(step.id));
 
   return (
@@ -20,6 +22,7 @@ export const ProcedureView = ({ procedure, checked, allProcedures, onToggle, onR
           <div>
             <p className="module-label">{procedure.module.toUpperCase()}</p>
             <h1>{procedure.title}</h1>
+            <p className="module-name">{moduleName}</p>
             <p>{procedure.summary}</p>
           </div>
           <div className={`severity ${procedure.severity}`}>{procedure.severity}</div>
@@ -95,7 +98,11 @@ export const ProcedureView = ({ procedure, checked, allProcedures, onToggle, onR
         </button>
         <button type="button" onClick={() => exportProcedureCards(allProcedures)}>
           <FileText size={18} />
-          Export procedure cards
+          Export module cards
+        </button>
+        <button type="button" onClick={() => exportProcedureCards(catalogProcedures, "dcs-all-procedure-cards.tsv")}>
+          <FileText size={18} />
+          Export all cards
         </button>
         <button type="button" onClick={() => exportKneeboardPng(procedure)}>
           <Download size={18} />
