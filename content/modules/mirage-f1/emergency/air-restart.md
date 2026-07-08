@@ -1,63 +1,66 @@
 ---
 module: mirage-f1
 title: Air Restart
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: single-source
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Air Restart
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
+
+Compact sim-use checklist for an in-flight relight after a flameout on the single-engine Mirage F1. Paraphrased from a DCS-specific sim-use source; not primary-source-checked.
 
 ## Quick Checklist
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+| Step | Action | Source |
+|---:|---|---|
+| 1 | Trade speed for altitude via a zoom to buy time. | FLIGHT Checklist, Mirage F1CE Emergency (Engine Flameout / Failure) |
+| 2 | Establish best glide speed. | FLIGHT Checklist, Mirage F1CE Emergency (Engine Flameout / Failure) |
+| 3 | Set the throttle to idle. | FLIGHT Checklist, Mirage F1CE Emergency (Engine Flameout / Failure) |
+| 4 | Attempt an engine relight via ignition/airstart within the relight envelope. | FLIGHT Checklist, Mirage F1CE Emergency (Engine Flameout / Failure) |
+| 5 | Confirm control power via hydraulics / RAT. | FLIGHT Checklist, Mirage F1CE Emergency (Engine Flameout / Failure) |
+| 6 | If no relight by the minimum altitude, eject. | FLIGHT Checklist, Mirage F1CE Emergency (Engine Flameout / Failure) |
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- RPM and temperature decaying to windmill values, thrust loss, engine spooling down.
+- No fire indication (if fire is present, see [Engine Fire / Failure](./engine-fire-or-failure.md)).
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Are you inside the relight envelope, and can you hold best glide while descending?
+- Is hydraulic/RAT power adequate to keep flying controls while you attempt the relight?
+- Relight vs. flameout landing vs. eject at the minimum altitude.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| Mirage F1 - Air Restart - Control | First action? | Fly the aircraft and preserve controllability. |
-| Mirage F1 - Air Restart - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Mirage F1 - Air Restart - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- With the engine out, hydraulic pressure and control authority depend on windmill/RAT; verify controls before committing to a long relight attempt.
+- Relight envelope numbers come from the sim-use source; confirm against your current DCS build.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - Mirage F1CE Emergency | https://flightchecklist.app/dcs/mirage-f1ce/emergency - Engine Flameout / Failure card | Sim-use relight sequence. | paraphrased |
+| Chuck's Guide - DCS Mirage F1 | https://chucksguides.com/aircraft/dcs/mirage-f1/ - Part 10, "1.11 - Engine Flameout - Relight Procedure", "1.10 - Compressor Surge/Stall" | Confirms relight/surge are covered topics (image-based guide; exact step text not extracted). | source-located |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Exact relight envelope (airspeed/altitude/windmill RPM) needs primary-source/sim-test confirmation.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Flameout, no fire | Zoom for time; best glide; throttle idle; ignition/airstart relight; confirm hydraulics/RAT; eject at min altitude if no light. | FLIGHT Checklist, Mirage F1CE Emergency | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first from verified FLIGHT Checklist sim-use source. | paraphrased |

@@ -1,63 +1,62 @@
 ---
 module: sa342
 title: Hydraulic / SAS Failure
-status: source-located
+category: Emergency
+status: paraphrased
+severity: high
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Hydraulic / SAS Failure
 
-For DCS/simulation use only. Not for real-world aviation.
-
-## Quick Checklist
-
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Lower collective / preserve rotor RPM. | Memory item |
-| 2 | Establish safe attitude and airspeed for recovery. | Immediate |
-| 3 | Confirm engine, rotor, warning, and control cues. | Immediate |
-| 4 | Decide: restart, autorotate, land immediately, or RTB. | Short |
-| 5 | Communicate intentions and prepare landing area. | Managed |
-
-## Recognition Cues
-
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
-
-## Decision Points
-
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| SA342 Gazelle - Hydraulic / SAS Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| SA342 Gazelle - Hydraulic / SAS Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| SA342 Gazelle - Hydraulic / SAS Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+> For DCS/simulation use only. Not for real-world aviation.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - SA342 Gazelle Emergency | https://flightchecklist.app/dcs/sa342-gazelle/emergency - "Hydraulic Failure" card | Control-force management, target speed, running-landing preference. | paraphrased |
+
+## Recognition Cues
+
+- Increased control forces on cyclic and collective.
+- Hydraulic caption/warning.
+- Reduced control smoothness or stability augmentation.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Expect and prepare for increased control forces. | FLIGHT Checklist, Hydraulic Failure | paraphrased |
+| 2 | Avoid abrupt control inputs. | FLIGHT Checklist, Hydraulic Failure | paraphrased |
+| 3 | Reduce speed to roughly 100 km/h for controllable handling. | FLIGHT Checklist, Hydraulic Failure | paraphrased |
+| 4 | Land at the nearest suitable area. | FLIGHT Checklist, Hydraulic Failure | paraphrased |
+| 5 | Prefer a running landing over a hover. | FLIGHT Checklist, Hydraulic Failure | paraphrased |
+
+## Decision Points
+
+- A gentle running landing is safer than a precise hover with heavy controls.
+- Land at the nearest suitable site rather than continuing the mission.
+- If control degrades further, treat as a control-failure emergency.
+
+## DCS Notes
+
+- Expect a noticeable jump in stick forces in the DCS Gazelle once hydraulics are lost; fly smoothly and plan a shallow approach.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Hydraulic failure | Expect heavy controls; no abrupt inputs; ~100 km/h; nearest site; run it on. | FLIGHT Checklist, Hydraulic Failure | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- No conflicts found. Exact DCS control-force increase not yet sim-tested.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first with paraphrased steps from the verified FLIGHT Checklist SA342 emergency page. | paraphrased |

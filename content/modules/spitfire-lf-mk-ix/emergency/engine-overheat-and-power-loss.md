@@ -1,63 +1,67 @@
 ---
 module: spitfire-lf-mk-ix
 title: Engine Overheat and Power Loss
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Engine Overheat and Power Loss
 
-For DCS/simulation use only. Not for real-world aviation.
-
-## Quick Checklist
-
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the airplane and preserve energy. | Memory item |
-| 2 | Reduce stress on the engine if temperature, oil, or power cues are abnormal. | Immediate |
-| 3 | Set mixture, prop, throttle, radiators, and fuel per the module-specific source pass. | Short |
-| 4 | Pick a landing option before altitude is spent. | Short |
-| 5 | Commit to forced landing if engine response does not stabilize. | Managed |
-
-## Recognition Cues
-
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
-
-## Decision Points
-
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| Spitfire LF Mk IX - Engine Overheat and Power Loss - Control | First action? | Fly the aircraft and preserve controllability. |
-| Spitfire LF Mk IX - Engine Overheat and Power Loss - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Spitfire LF Mk IX - Engine Overheat and Power Loss - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+> For DCS/simulation use only. Not for real-world aviation.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - Spitfire LF Mk IX Emergency | https://flightchecklist.app/dcs/spitfire-mk-ix/emergency - "Engine Failure" card | Power-loss recognition, best-glide ~150 MPH, restart flow, commit-to-landing. | paraphrased |
+| Shared - Warbird Engine Overheat | [../../../shared/warbird-engine-overheat.md](../../../shared/warbird-engine-overheat.md) | Warbird overheat cooling actions (reduce power, open cooling, manage temps). | cross-check |
+| Chuck's Guide - Spitfire LF Mk IX | https://chucksguides.com/aircraft/dcs/spitfire-lf-mk-ix/ - Engine & Fuel Management: "Engine Operation & Limits" | Merlin coolant/oil temperature limits context. | secondary (ToC-verified) |
+
+## Recognition Cues
+
+- Coolant (glycol) or oil temperature rising beyond the normal range - the Spitfire overheats quickly on the ground and in sustained climbs.
+- Engine roughness, power loss, smoke, or pressure abnormalities.
+- Temperatures that do not respond to power or airspeed changes.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Fly the aircraft and preserve airspeed/energy. | Shared warbird flow | paraphrased |
+| 2 | Reduce power to lower engine stress if temperature is rising. | Shared warbird flow; Chuck's Engine Operation & Limits | paraphrased |
+| 3 | Open the radiator/coolant controls and increase airspeed to improve cooling. | Shared warbird flow | cross-check |
+| 4 | Check mixture, prop/RPM, fuel, and temperatures. | Shared warbird flow; FLIGHT Checklist, Engine Failure | paraphrased |
+| 5 | If power is failing, set best glide (~150 MPH) and attempt a restart: switch tanks, mixture rich, carb air, primer locked, magnetos. | FLIGHT Checklist, Engine Failure | paraphrased |
+| 6 | If temperature/power will not stabilize, pick a field and commit to a forced landing. | FLIGHT Checklist, Engine Failure | paraphrased |
+
+## Decision Points
+
+- Temperature stabilizes with reduced power and airspeed: continue at reduced stress.
+- Temperature keeps rising or power falls: land as soon as practical.
+- Engine no longer reliable: fly the forced-landing profile ([engine failure forced landing](./engine-failure-forced-landing.md)).
+
+## DCS Notes
+
+- The Merlin 66 is liquid-cooled; avoid prolonged ground running and sustained low-speed climbs, the classic DCS Spitfire overheat triggers.
+- Step 3 (radiator/coolant management) is drawn from the shared warbird overheat flow; Spitfire-specific coolant-flap numbers are not yet sim-tested (see cooling-management.md and AUDIT.md).
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Temps rising | Reduce power; open coolant/radiator; speed up; monitor temps. | Shared warbird flow | cross-check |
+| Power failing | Best glide ~150 MPH; restart (tanks/mixture/carb air/primer/mags); field if none. | FLIGHT Checklist, Engine Failure | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- The cooling/radiator step rests on the family-level shared warbird flow plus Chuck's ToC context, not a Spitfire-specific fetch-verified step source. Recorded in AUDIT.md.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first: power-loss steps paraphrased from the verified FLIGHT Checklist Spitfire Engine Failure card; cooling steps from the shared warbird flow; Chuck's for engine-limit context. Overheat-step weakness noted. | paraphrased |

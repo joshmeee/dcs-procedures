@@ -1,26 +1,27 @@
 ---
 module: mi-24p
-title: Mi-24P Hind Sources
-status: source-located
+title: Mi-24P Hind Source Registry
+status: paraphrased
 last_reviewed: 2026-07-07
 ---
 
-# Mi-24P Hind Sources
+# Mi-24P Hind Source Registry
 
 For DCS/simulation use only. Not for real-world aviation.
 
-## Source Queue
+This registry tracks verified sources for Mi-24P procedure work. It is not a license to copy source text.
 
-| Source type | Use | Status |
-|---|---|---|
-| Official DCS module manual / guide | Primary switchology and modeled limits | source-located |
-| Chuck's Guide, if available | Cross-check for DCS-specific cockpit flow | source-located |
-| Eagle Dynamics forum posts | Clarify modeled behavior, patches, and known limitations | source-located |
-| Developer documentation / forum posts | Module-specific implementation detail | source-located |
-| DCS user files and community checklists | Cross-check kneeboard-friendly procedure shape | source-located |
-| Hoggit / Reddit / Discord-derived discussions | Triage conflicts and common pilot failure modes | source-located |
-| YouTube tutorials and training clips | Visual cue validation and cockpit locator references | source-located |
+## Verified Sources
+
+| Source | URL | Coverage | Reliability | Confidence |
+|---|---|---|---|---|
+| FLIGHT Checklist - Mi-24P Hind Emergency | https://flightchecklist.app/dcs/mi-24p-hind/emergency | Sim-use emergency sequences: engine fire, engine failure/autorotation, tail rotor failure, hydraulic failure, overtorque, forced landing. | Cross-check (community sim-use, readable step lists) | High for sequence shape; medium for exact modeled values. |
+| Chuck's Guide - DCS Mi-24P Hind | https://chucksguides.com/aircraft/dcs/mi-24p/ | Autorotation (Part 10), engine & ancillary systems incl. engine protection (Part 8). Topic/section coverage verified; procedure text is in page images. | Secondary (DCS-specific systems guide) | Medium; strong for systems terminology, procedure text not machine-readable. |
+
+## Blocked / Located-Not-Read
+
+- Official ED DCS: Mi-24P manual exists but no cleanly fetchable emergency-chapter text was located this pass. Add exact page locators when the PDF is available.
 
 ## Conflict Policy
 
-When sources conflict, prefer current official module documentation, then current developer statements, then tested DCS behavior, then high-quality community guides. Record unresolved conflicts in [AUDIT.md](./AUDIT.md).
+When sources conflict, prefer current official ED module documentation, then current developer statements, then tested DCS behavior, then community guides (Chuck's, FLIGHT Checklist). Record unresolved conflicts in [AUDIT.md](./AUDIT.md).

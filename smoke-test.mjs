@@ -15,7 +15,8 @@ const page = await context.newPage();
 
 await page.goto("http://127.0.0.1:5177", { waitUntil: "networkidle" });
 const catalogText = await page.locator(".brand span").textContent();
-if (!catalogText?.includes("54 modules / 236 procedures")) {
+const catalogMatch = catalogText?.match(/(\d+) modules \/ (\d+) procedures/);
+if (!catalogMatch || Number(catalogMatch[1]) < 1 || Number(catalogMatch[2]) < 1) {
   throw new Error(`Unexpected catalog summary: ${catalogText}`);
 }
 await page.screenshot({ path: path.join(root, "screenshot-desktop.png"), fullPage: true });

@@ -1,63 +1,70 @@
 ---
 module: mirage-f1
 title: Engine Fire / Failure
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: single-source
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Engine Fire / Failure
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
+
+Compact sim-use checklist for a fire indication or engine failure on the single-engine Mirage F1. Paraphrased from a DCS-specific sim-use source; not primary-source-checked.
 
 ## Quick Checklist
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+| Step | Action | Source |
+|---:|---|---|
+| 1 | Reduce throttle to idle and assess the indication. | FLIGHT Checklist, Mirage F1CE Emergency (Engine Fire) |
+| 2 | Close the LP fuel cock (coupe-feu) on the affected side. | FLIGHT Checklist, Mirage F1CE Emergency (Engine Fire) |
+| 3 | Discharge the fire extinguisher. | FLIGHT Checklist, Mirage F1CE Emergency (Engine Fire) |
+| 4 | Turn the fuel pumps off. | FLIGHT Checklist, Mirage F1CE Emergency (Engine Fire) |
+| 5 | Trade speed for altitude to establish a glide. | FLIGHT Checklist, Mirage F1CE Emergency (Engine Fire) |
+| 6 | If the fire continues or control is lost, eject. | FLIGHT Checklist, Mirage F1CE Emergency (Engine Fire) |
+
+For a flameout without fire, treat it as an air restart: see [Air Restart](./air-restart.md).
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Fire warning/light, visible flame or smoke, or engine-bay overheat indication.
+- Thrust loss, RPM/temperature divergence, or abnormal engine noise.
+- Confirm the fire before shutting fuel and discharging the bottle.
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Confirmed fire vs. suspected false warning.
+- Fire clears after fuel cut and extinguisher vs. continues.
+- Control retained (glide to a field) vs. control lost or fire spreading (eject).
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| Mirage F1 - Engine Fire / Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| Mirage F1 - Engine Fire / Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Mirage F1 - Engine Fire / Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Single-engine airframe: cutting the LP fuel cock (coupe-feu) makes the jet a glider - manage energy immediately.
+- Bind the coupe-feu / LP cock and fire extinguisher before flying so they are reachable under stress.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - Mirage F1CE Emergency | https://flightchecklist.app/dcs/mirage-f1ce/emergency - Engine Fire card | Sim-use immediate-action sequence. | paraphrased |
+| Chuck's Guide - DCS Mirage F1 | https://chucksguides.com/aircraft/dcs/mirage-f1/ - Part 10 Engine & Fuel Management, "1.12 - Engine Fire" | Confirms engine-fire is a covered topic (image-based guide; exact step text not extracted). | source-located |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Exact primary-source (ED Mirage F1 manual) switchology locators not yet extracted; image/PDF sources not machine-readable this pass.
+- Needs DCS version sim-test notes.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Engine fire | Throttle idle; close LP fuel cock (coupe-feu); discharge extinguisher; fuel pumps off; zoom to glide; eject if fire persists. | FLIGHT Checklist, Mirage F1CE Emergency | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first from verified FLIGHT Checklist sim-use source. | paraphrased |

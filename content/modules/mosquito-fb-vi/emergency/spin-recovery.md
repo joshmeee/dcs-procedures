@@ -51,12 +51,13 @@ Use the shared family flow map until a module-specific cockpit diagram is added:
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
 - Module source queue: [sources.md](../sources.md)
+- Official DCS DH Mosquito FB VI Flight Manual (ED) - aerodynamics/handling and emergency sections. Verified to exist (PDF, 7.3 MB) but scanned/image-based; exact stall/spin recovery text not extractable this pass. https://www.digitalcombatsimulator.com/en/downloads/documentation/dcs-mosquito_early_access_manual_en/
+- Chuck's Guide DH.98 Mosquito - "Part 13 - Emergency Procedures" confirmed to exist; image-based, exact steps not extractable. https://chucksguides.com/aircraft/dcs/dh98/
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- GAP: no extractable verified source for Mosquito stall/spin recovery inputs or the asymmetric (single-engine) departure case. ED manual and Chuck's Guide are image/scanned and not machine-readable this pass. Left `source-located`; do not author recovery step numbers until a source is captured or sim-tested.
 
 ## Review Log
 

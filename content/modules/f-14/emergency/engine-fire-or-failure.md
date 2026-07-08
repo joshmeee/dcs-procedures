@@ -1,63 +1,71 @@
 ---
 module: f-14
 title: Engine Fire / Failure
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Research"]
 ---
 
 # Engine Fire / Failure
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
-
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+Compact simulator checklist for an engine fire/overheat, a single-engine failure, or a dual-engine failure in the Heatblur F-14. The Tomcat is twin-engine, so isolate and confirm the affected engine before any engine-specific action.
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Fire or overheat warning indication that persists, trailing vapor/smoke, or a visually confirmed fire (Heatblur mirror, In-Flight Emergencies, "Engine Fire/Overheat").
+- Loss of thrust, abnormal RPM/EGT, or asymmetric yaw pointing at the affected side.
+- With both engines out, expect a rapid loss of hydraulic pressure and a shift to glide management (Heatblur, Emergency Procedures, dual-engine glide).
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Fly the jet first: keep it controllable and hold at least 300 KIAS / 0.6 Mach on the good engine for single-engine handling. | Heatblur mirror, In-Flight Emergencies, "Single Engine Failure" | paraphrased |
+| 2 | For a fire/overheat, retard the affected throttle toward IDLE and evaluate the indication. | Heatblur mirror, "Engine Fire/Overheat" | paraphrased |
+| 3 | If the fire indication persists, secure the affected engine: generator OFF, throttle OFF, engine master switch OFF on that side. | Heatblur mirror, "Engine Fire/Overheat" | paraphrased |
+| 4 | Extend the air-refuel probe switch as directed and avoid turning into the dead/bad engine. | Heatblur mirror, "Engine Fire/Overheat" | paraphrased |
+| 5 | Do not attempt to restart the engine that was on fire. | Heatblur mirror, "Engine Fire/Overheat" (caution) | paraphrased |
+| 6 | For a failure without fire, attempt an air-start by the appropriate method (see Decision Points and the air-start card). | Heatblur, Emergency Procedures, Engine Air-start | paraphrased |
+| 7 | If fire persists or control is lost, eject; if it clears, fly a single-engine recovery and land as soon as practical. | Heatblur mirror, "Engine Fire/Overheat"; "Single Engine Failure" | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Fire persists after securing the engine -> treat as an eject case rather than a landing case.
+- Failure without fire -> pick the air-start method by state: spool-down immediately after loss, cross-bleed with the other engine at 80%+ RPM, or windmill at 450 KIAS or above.
+- Both engines out -> glide about 6 NM per 5,000 ft AGL at roughly 215 KIAS while attempting air-start; eject if restarts fail.
+- Controllability lost -> ejection criteria (see [ejection parameters in the crew card] and In-Flight Emergencies).
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| F-14 Tomcat - Engine Fire / Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| F-14 Tomcat - Engine Fire / Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| F-14 Tomcat - Engine Fire / Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- The F110-GE-400 supports three air-start types (spool-down, cross-bleed, windmill); the ENG MODE SELECT switch (PRI/SEC) is part of the modeled restart flow.
+- Right-vs-left system loss differs; confirm which engine's generator/hydraulic pump is affected before shedding load.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Heatblur F-14 Manual (mirror) | In-Flight Emergencies: "Engine Fire/Overheat", "Single Engine Failure", "Double Engine Failure" | Fire/overheat immediate actions, single/dual-engine handling and glide. | paraphrased |
+| Heatblur F-14 Manual | Emergency Procedures: Engine Air-start (spool-down / cross-bleed / windmill) | Restart method selection and RPM/airspeed thresholds. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- None found between the air-start (canonical) and in-flight (mirror) sources. Needs a DCS sim-test pass to confirm current-version switchology before any promotion beyond paraphrased.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Engine fire | Affected throttle IDLE; if fire persists gen/throttle/master OFF that side; probe EXTEND; no restart of the burning engine; eject if fire persists, else single-engine land. | Heatblur mirror, "Engine Fire/Overheat" | paraphrased |
+| Single-engine failure | Hold 300 KIAS / 0.6 Mach; air-start if no fire; land expeditiously. | Heatblur mirror, "Single Engine Failure" | paraphrased |
+| Dual-engine failure | ~215 KIAS glide, ~6 NM per 5,000 ft AGL; attempt air-start; eject if unsuccessful. | Heatblur mirror, "Double Engine Failure"; Heatblur air-start | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+- 2026-07-07: Rewrote from starter template to checklist-first, paraphrased from the Heatblur F-14 manual (canonical air-start + mirror in-flight emergencies). Status set to paraphrased; exact page locators cited, DCS sim-test still pending.

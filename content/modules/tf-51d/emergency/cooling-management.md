@@ -1,7 +1,7 @@
 ---
 module: tf-51d
 title: Cooling Management
-status: source-located
+status: paraphrased
 last_reviewed: 2026-07-07
 ---
 
@@ -9,55 +9,52 @@ last_reviewed: 2026-07-07
 
 For DCS/simulation use only. Not for real-world aviation.
 
+This is the preventive counterpart to the overheat emergency: keep the Merlin cool before it becomes a power-loss emergency.
+
 ## Quick Checklist
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the airplane and preserve energy. | Memory item |
-| 2 | Reduce stress on the engine if temperature, oil, or power cues are abnormal. | Immediate |
-| 3 | Set mixture, prop, throttle, radiators, and fuel per the module-specific source pass. | Short |
-| 4 | Pick a landing option before altitude is spent. | Short |
-| 5 | Commit to forced landing if engine response does not stabilize. | Managed |
+| Step | Action | Source |
+|---:|---|---|
+| 1 | Treat engine cooling as an active task; the DCS Mustang needs hands-on management, not set-and-forget. | Hoggit P-51D Wiki |
+| 2 | Control the coolant (water) and oil radiators. Open them for high power/low speed and climbs; they can be run manually or on auto. | Hoggit P-51D Wiki; Chuck's P-51D Guide, Part 7 |
+| 3 | Keep power within limits; sustained high manifold pressure/RPM builds heat quickly. | Chuck's P-51D Guide, Part 7-8 (Engine Operation & Limits / Aircraft Limitations) |
+| 4 | On the ground, minimise idle time and avoid overheating the starter (short bursts only). | Hoggit P-51D Wiki |
+| 5 | If temperature still climbs, see Engine Overheat and Power Loss. | Cross-reference |
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Coolant/oil temperature trending up in climbs, at low speed, or at high power.
+- Radiators closed when they should be open for the flight condition.
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Manual radiator control (precise) versus auto (hands-off) for the current phase.
+- Reduce power now to stay in limits, or accept a climb and open cooling fully.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| TF-51D - Cooling Management - Control | First action? | Fly the aircraft and preserve controllability. |
-| TF-51D - Cooling Management - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| TF-51D - Cooling Management - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Radiator control is a mapped axis/command in DCS; know your bindings for coolant and oil radiator open/close.
+- Cooling behavior has changed across patches; validate against your current module version.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Chuck's P-51D Guide | Part 7 Engine & Fuel Management; Part 8 Aircraft Limitations | Radiator/power management and engine limits. | paraphrased |
+| Hoggit P-51D Wiki | Engine-management note (hands-on, manual radiators, starter care) | Confirms active cooling management is required. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Exact temperature targets and radiator scheduling per airspeed are not cited (no fetch-verified source with hard numbers). Sim test recommended.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| High power / climb | Open coolant + oil radiators; keep power in limits; watch temps. | Chuck's P-51D Guide, Part 7 | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+- 2026-07-07: Upgraded to `paraphrased`. Grounded in Chuck's P-51D guide (Parts 7-8) and the Hoggit P-51D wiki.

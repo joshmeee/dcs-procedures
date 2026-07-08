@@ -51,12 +51,12 @@ Use the shared family flow map until a module-specific cockpit diagram is added:
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+- Module source registry: [sources.md](../sources.md)
+- Located, not yet read: official DCS: MB-339 manual (IndiaFoxtEcho) and the Sydy DCS MB-339 Quick Checklist (freeware, includes emergency pages) both cover engine emergencies, but no machine-readable step text was obtained this pass (2026-07-07). The MB-339 is not on Chuck's Guides or FLIGHT Checklist.
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+Status held at `source-located`: no verified source with readable engine-fire/failure step text was obtained, so no paraphrased steps were authored (no-fabrication rule). Read the official manual emergency chapter to author steps with exact locators.
 
 ## Review Log
 

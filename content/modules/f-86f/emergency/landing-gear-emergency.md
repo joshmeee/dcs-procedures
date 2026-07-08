@@ -1,63 +1,65 @@
 ---
 module: f-86f
 title: Landing Gear Emergency
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Research pass"]
 ---
 
 # Landing Gear Emergency
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+Emergency (alternate) landing gear deployment on the F-86F Sabre when the normal system fails to extend the gear.
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Gear fails to extend or indicate down-and-locked via the normal landing gear handle.
+- Known hydraulic/normal-system failure affecting gear extension.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Reduce airspeed below 175 knots (higher airloads can hold the fairing doors closed). | Chuck's Guide, Emergency Landing Gear Deployment (p.99) | paraphrased |
+| 2 | Set the Landing Gear Handle to DOWN. | Chuck's Guide, Emergency Landing Gear Deployment (p.99) | paraphrased |
+| 3 | Pull and hold the Emergency Landing Gear Release Handle to lower the gear. | Chuck's Guide, Emergency Landing Gear Deployment (p.99) | paraphrased |
+| 4 | If needed, yaw the aircraft with rudder pedals to help the main gear lock. | Chuck's Guide, Emergency Landing Gear Deployment (p.99) | paraphrased |
+| 5 | Check for safe gear indication on the Landing Gear Position Indicators, then release the Emergency Landing Gear handle. | Chuck's Guide, Emergency Landing Gear Deployment (p.99) | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Normal extension truly failed vs. an indication fault.
+- Gear confirmed down-and-locked before committing to landing; if not, weigh options.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| F-86F Sabre - Landing Gear Emergency - Control | First action? | Fly the aircraft and preserve controllability. |
-| F-86F Sabre - Landing Gear Emergency - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| F-86F Sabre - Landing Gear Emergency - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Emergency gear deployment relies on gravity/airload once the release handle is pulled; keeping below ~175 kts helps the fairing doors open.
+- Note on emergency gear retraction (separate system): in the sim it lacks its own hydraulic line, so the gear handle must be UP for doors to open before pressing the retraction button.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Chuck's Guide - DCS F-86F Sabre (Series 35) | Part 9 Aircraft Operation: Emergency Landing Gear Deployment (p.99) | Primary alternate gear-deployment procedure and speed limit. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- None found. Official ED F-86F manual cross-check welcome.
+
+## Procedure Cards
+
+| Trigger | Card | Citation | Status |
+|---|---|---|---|
+| Gear won't extend normally | Below 175 kts; gear handle DOWN; pull+hold Emergency Gear Release Handle; yaw to lock mains; confirm indicators; release handle. | Chuck's Guide p.99 | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Research pass | Rewrote from Chuck's F-86F Guide Emergency Landing Gear Deployment with page locator. | paraphrased |

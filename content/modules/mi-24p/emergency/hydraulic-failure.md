@@ -1,63 +1,71 @@
 ---
 module: mi-24p
 title: Hydraulic Failure
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Hydraulic Failure
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+![Rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Lower collective / preserve rotor RPM. | Memory item |
-| 2 | Establish safe attitude and airspeed for recovery. | Immediate |
-| 3 | Confirm engine, rotor, warning, and control cues. | Immediate |
-| 4 | Decide: restart, autorotate, land immediately, or RTB. | Short |
-| 5 | Communicate intentions and prepare landing area. | Managed |
+## Purpose
+
+Loss of hydraulic boost to the Mi-24P Hind flight controls. Expect much heavier controls, fly smoothly, and set up for a gentle running landing.
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Sudden increase in control forces; stick/pedals feel heavy and stiff.
+- Hydraulic pressure warning or gauge showing low/zero.
+- Controls still move but require significant, deliberate effort.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Expect greatly increased control forces and brace for the heavier stick. | FLIGHT Checklist, Mi-24P Hydraulic Failure | paraphrased |
+| 2 | Reduce speed and avoid abrupt control inputs. | FLIGHT Checklist, Mi-24P Hydraulic Failure | paraphrased |
+| 3 | Avoid hovering if possible. | FLIGHT Checklist, Mi-24P Hydraulic Failure | paraphrased |
+| 4 | Prefer a running landing over a zero-speed set-down. | FLIGHT Checklist, Mi-24P Hydraulic Failure | paraphrased |
+| 5 | Land as soon as practical. | FLIGHT Checklist, Mi-24P Hydraulic Failure | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Single vs. dual/complete hydraulic loss: complete loss means the heaviest controls and the most conservative approach.
+- Running landing area available vs. not: without boost, a smooth running landing is easier to control than a hover.
+- Continue to a better field vs. land now: heavier controls raise workload over time; do not over-extend.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| Mi-24P Hind - Hydraulic Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| Mi-24P Hind - Hydraulic Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Mi-24P Hind - Hydraulic Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Make small, smooth, anticipated inputs; large or sharp inputs are hard to arrest without boost.
+- Trim early to reduce sustained stick force where the module allows.
+- Community sim-use sequence; not DCS-version tested on this page.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - Mi-24P Hind Emergency | "Hydraulic Failure" 5-step card | Primary paraphrase source for the sequence. | paraphrased |
+| Chuck's Guide - DCS Mi-24P | Part 8 - Engines & Ancillary Systems (hydraulics) | Secondary cross-check for system layout. | source-checked (topic) |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Confirm which control axes retain partial boost in the DCS model, and any emergency/backup hydraulic behavior, against the ED manual.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Hydraulic loss | Expect heavy controls; slow down; smooth inputs; no hover; running landing ASAP. | FLIGHT Checklist, Mi-24P Hydraulic Failure | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first from verified FLIGHT Checklist sequence; cross-checked Chuck's Guide. | paraphrased |

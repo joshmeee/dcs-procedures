@@ -1,63 +1,71 @@
 ---
 module: bf-109-k-4
 title: Engine Overheat and Power Loss
-status: source-located
-last_reviewed: 2026-07-07
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
+last_reviewed: 2026-07-08
+reviewers: ["Research pass"]
 ---
 
 # Engine Overheat and Power Loss
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
+
+## Purpose
+
+Compact simulator checklist for an overheating or power-losing DB 605 in the Bf 109 K-4 before it becomes a seizure and forced landing.
 
 ## Quick Checklist
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the airplane and preserve energy. | Memory item |
-| 2 | Reduce stress on the engine if temperature, oil, or power cues are abnormal. | Immediate |
-| 3 | Set mixture, prop, throttle, radiators, and fuel per the module-specific source pass. | Short |
-| 4 | Pick a landing option before altitude is spent. | Short |
-| 5 | Commit to forced landing if engine response does not stabilize. | Managed |
+| Step | Action | Source |
+|---:|---|---|
+| 1 | Reduce throttle and RPM to cut the heat load immediately. | Bf 109 K-4 Flight Manual, engine overheating |
+| 2 | Open the radiator flaps fully (manual) and increase airspeed / lower the nose for more cooling airflow. | Bf 109 K-4 Flight Manual, engine overheating |
+| 3 | Turn MW-50 off; it adds heat and is only for short high-power bursts. | Chuck's Bf 109 Guide, MW-50 |
+| 4 | Check for a cooling-system leak (steam/temperature runaway) that manual radiators cannot fix. | Bf 109 K-4 Flight Manual, engine overheating |
+| 5 | If temperature will not stabilize or power keeps falling, start planning a forced landing/glide (see Engine Failure Forced Landing). | Bf 109 K-4 Flight Manual, forced landing |
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Coolant/oil temperature past limits with falling or surging power.
+- Rough running, dropping RPM, or a manifold-pressure/power decrease at a fixed throttle.
+- Steam or coolant smoke after damage, signalling a leak rather than simple overheat.
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Recoverable overheat (reduce power, open radiators, temperatures stabilize) vs a leak/seizure that will not.
+- Nurse the engine home at reduced power vs commit to a forced landing while you still have altitude.
+- MW-50 tactical need vs its heat penalty.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| Bf 109 K-4 - Engine Overheat and Power Loss - Control | First action? | Fly the aircraft and preserve controllability. |
-| Bf 109 K-4 - Engine Overheat and Power Loss - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Bf 109 K-4 - Engine Overheat and Power Loss - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- The DB 605 with MW-50 can be pushed to very high power (roughly 1850 hp) but only briefly; holding it invites overheat and detonation.
+- Once coolant is lost the engine seizes quickly; if the temperature runs away despite open radiators and low power, treat it as terminal and glide.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| DCS Bf 109 K-4 Flight Manual (ED) | Engine overheating / forced landing | Reduce-power/increase-cooling response and transition to forced landing. | paraphrased (PDF not fetch-verified; official ED download page confirmed) |
+| Chuck's Guide - DCS Bf 109 K-4 | Part 7 - Engine & Fuel Management; MW-50 | MW-50 power/heat trade and engine limits. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Exact power/temperature limits and MW-50 time limits need DCS testing and manual page locators.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Overheat + power loss | Throttle/RPM down; radiators open; MW-50 off; add airspeed; watch for a leak. | Bf 109 K-4 Flight Manual | paraphrased |
+| Temperature runaway | Treat as impending seizure; set up a forced landing/glide now. | Bf 109 K-4 Flight Manual | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-08 | Research pass | Rewrote stub into paraphrased overheat/power-loss checklist grounded in the ED Bf 109 K-4 manual and Chuck's guide. | paraphrased |

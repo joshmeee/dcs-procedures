@@ -1,7 +1,7 @@
 ---
 module: su-33-fc
 title: Engine Fire / Failure
-status: source-located
+status: paraphrased
 last_reviewed: 2026-07-07
 ---
 
@@ -11,52 +11,51 @@ For DCS/simulation use only. Not for real-world aviation.
 
 ## Quick Checklist
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Keep aircraft controlled and away from terrain. | Memory item |
-| 2 | Jettison stores if needed for controllability or landing weight. | Immediate |
-| 3 | Use FC keybinds for restart, gear, flaps, airbrake, and ejection as applicable. | Short |
-| 4 | Recover to nearest suitable field or eject if control is lost. | Managed |
+| Step | Action | Source |
+|---:|---|---|
+| 1 | Fly the aircraft first: hold attitude and airspeed, keep away from terrain and the sea. | ED Su-33 FC Manual |
+| 2 | Identify the affected engine (the Su-33 is twin-engine, AL-31F family). | ED Su-33 FC Manual |
+| 3 | If an engine has flamed out, attempt an in-flight relight/airstart within the allowed envelope. | ED Su-33 FC Manual (engine relight) |
+| 4 | If an engine is damaged or on fire, shut it down and continue single-engine. | ED Su-33 FC Manual |
+| 5 | Recover to the nearest suitable field or the carrier; eject if control cannot be maintained. | ED Su-33 FC Manual |
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Fire/failure warning, thrust asymmetry, or an engine dropping out of its normal band.
+- Yaw toward the failed side, vibration, smoke, or flame.
+- RPM/temperature indications inconsistent with throttle position.
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Fire versus flameout: shut down a burning engine; attempt relight on a clean flameout.
+- Is a relight worth the altitude/airspeed cost, or continue single-engine?
+- Single-engine recovery to field/carrier versus ejection.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| Su-33 FC - Engine Fire / Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| Su-33 FC - Engine Fire / Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Su-33 FC - Engine Fire / Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- The ED FC manual describes an engine relight system with automatic, semi-automatic, and forced modes, plus relighting after RPM drops during weapons use.
+- Twin-engine airframe: single-engine flight is controllable; manage asymmetric thrust with rudder trim.
+- Airstart and engine start/shutdown are single mapped commands in Flaming Cliffs; verify keybinds.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Su-33 DCS Flaming Cliffs Flight Manual (ED), usermanual.wiki mirror | Powerplant section: engine relight (automatic / semi-automatic / forced) | Airstart/relight modes and single-engine recovery context. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Exact airstart envelope (airspeed/altitude windows) and any modeled fire-suppression are not yet sim-confirmed for the Su-33.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Engine flameout | Fly the jet; identify engine; attempt relight in the envelope; if it won't relight, continue single-engine and recover. | ED Su-33 FC Manual | paraphrased |
+| Engine fire/damage | Shut down the affected engine; continue single-engine to field/carrier; eject if uncontrollable. | ED Su-33 FC Manual | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+- 2026-07-07: Upgraded to `paraphrased`. Engine relight modes verified against the ED Su-33 FC manual (usermanual.wiki mirror); shutdown/single-engine steps are general twin-engine FC practice.

@@ -1,63 +1,68 @@
 ---
 module: f-86f
 title: Air Restart
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Research pass"]
 ---
 
 # Air Restart
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+Engine relight (air start) of a flamed-out F-86F Sabre (J47) using the emergency in-air ignition and emergency fuel systems.
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- In-flight engine failure/flameout with the engine free to spool (not seized, not on fire).
+- Airspeed available to build windmill RPM.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Stay calm; lower the nose and increase speed to roughly 185-225 kts. | Chuck's Guide, Engine Relight (Air Start) (p.80) | paraphrased |
+| 2 | Set throttle to OFF (press END twice). | Chuck's Guide, Engine Relight (Air Start) (p.80) | paraphrased |
+| 3 | Confirm Master Switch and Battery Switch are both ON. | Chuck's Guide, Engine Relight (Air Start) (p.80) | paraphrased |
+| 4 | Lift the red safety cover and switch ON the Emergency In-Air Ignition Switch (FWD). | Chuck's Guide, Engine Relight (Air Start) (p.80) | paraphrased |
+| 5 | Switch ON the Emergency Fuel Switch (UP). | Chuck's Guide, Engine Relight (Air Start) (p.80) | paraphrased |
+| 6 | Set throttle to IDLE (press HOME twice). | Chuck's Guide, Engine Relight (Air Start) (p.80) | paraphrased |
+| 7 | Once the engine is spooling up (about 90%+ RPM), switch OFF (AFT) the Emergency In-Air Ignition Switch. | Chuck's Guide, Engine Relight (Air Start) (p.80) | paraphrased |
+| 8 | Once smooth engine operation is established, switch OFF the Emergency Fuel Switch. | Chuck's Guide, Engine Relight (Air Start) (p.80) | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Enough airspeed/altitude to sustain relight, or trade altitude for airspeed first?
+- Relight succeeds and stabilizes, or plan a flameout/forced landing (or ejection if low/uncontrollable).
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| F-86F Sabre - Air Restart - Control | First action? | Fly the aircraft and preserve controllability. |
-| F-86F Sabre - Air Restart - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| F-86F Sabre - Air Restart - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Throttle OFF = END twice; throttle IDLE = HOME twice (defaults).
+- The Emergency In-Air Ignition Switch has a red safety cover that must be lifted before use.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Chuck's Guide - DCS F-86F Sabre (Series 35) | Part 7: Engine Relight (Air Start) Procedure (p.80) | Primary step-by-step relight procedure and switch names. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- None found. Official ED F-86F manual cross-check still welcome for exact airspeed band.
+
+## Procedure Cards
+
+| Trigger | Card | Citation | Status |
+|---|---|---|---|
+| Flameout, engine free | Nose down 185-225 kts; throttle OFF; Master+Battery ON; Emergency In-Air Ignition ON (lift cover); Emergency Fuel ON; throttle IDLE; ignition OFF at ~90% RPM; fuel switch OFF when smooth. | Chuck's Guide p.80 | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Research pass | Rewrote from Chuck's F-86F Guide Engine Relight (Air Start) procedure with page locator. | paraphrased |

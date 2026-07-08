@@ -1,7 +1,7 @@
 ---
 module: sa342
 title: SA342 Gazelle Audit
-status: source-located
+status: paraphrased
 last_reviewed: 2026-07-07
 ---
 
@@ -9,18 +9,28 @@ last_reviewed: 2026-07-07
 
 ## Current Coverage
 
-- Engine Failure Autorotation: starter procedure created from research handoff
-- Tail Rotor / Control Failure: starter procedure created from research handoff
-- Hydraulic / SAS Failure: starter procedure created from research handoff
-- Fire: starter procedure created from research handoff
+| Procedure | Status | Primary Source |
+|---|---|---|
+| Engine Failure Autorotation | paraphrased | FLIGHT Checklist SA342 page + Chuck's Guide Part 10 |
+| Fire | paraphrased | FLIGHT Checklist SA342 page + Chuck's Guide 1.5 |
+| Hydraulic / SAS Failure | paraphrased | FLIGHT Checklist SA342 page |
+| Tail Rotor / Control Failure | paraphrased | FLIGHT Checklist SA342 page |
+
+## Verified Sources
+
+- FLIGHT Checklist SA342 Gazelle emergency page (https://flightchecklist.app/dcs/sa342-gazelle/emergency) - live, DCS-specific, six emergency cards. Cross-check reliability.
+- Chuck's Guide SA-342 (https://chucksguides.com/aircraft/dcs/sa-342/) - ToC verified: Part 8 Engine & Fuel Management (1.5 Engine Fire), Part 9 Principles of Helicopter Flight, Part 10 Autorotation. Secondary corroboration.
+
+## Blockers / Gaps
+
+- Chuck's Guide full PDF exceeds WebFetch 10MB limit; only the HTML ToC was verifiable, so Chuck's supports the autorotation/fire topics but not exact per-step wording (wording taken from FLIGHT Checklist).
+- No official ED SA-342 emergency-procedure PDF text was fetch-verifiable.
 
 ## Known Conflicts
 
-None recorded from the current research handoff.
+- None recorded.
 
 ## Open Review Tasks
 
-- Attach exact source links and page or timestamp references.
-- Add cockpit locator visuals for controls that are not obvious under stress.
-- Add sim test notes for recognition cues and recovery outcomes.
-- Convert any long prose into checklist-first procedure cards.
+- DCS sim-test the metric speeds, flare heights, and control-force cues before any promotion to `sim-tested`.
+- Add module-specific fenestron/cockpit locator visuals.

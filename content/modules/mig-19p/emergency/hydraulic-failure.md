@@ -1,63 +1,70 @@
 ---
 module: mig-19p
 title: Hydraulic Failure
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Hydraulic Failure
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+![Generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+## Purpose
+
+Loss of hydraulic boost to the MiG-19P flight controls. Expect heavy, manual-reversion control forces; slow down, fly gently, and land straight-in without delay.
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Hydraulic pressure warning or gauge low/zero.
+- Controls become heavy and stiff (manual reversion).
+- Sluggish response to normal stick forces.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Check hydraulic pressure to confirm the failure. | FLIGHT Checklist, MiG-19P Hydraulic Failure | paraphrased |
+| 2 | Expect manual-reversion heavy controls. | FLIGHT Checklist, MiG-19P Hydraulic Failure | paraphrased |
+| 3 | Reduce airspeed (about 400 km/h maximum). | FLIGHT Checklist, MiG-19P Hydraulic Failure | paraphrased |
+| 4 | Avoid aggressive control inputs. | FLIGHT Checklist, MiG-19P Hydraulic Failure | paraphrased |
+| 5 | Land immediately, straight-in. | FLIGHT Checklist, MiG-19P Hydraulic Failure | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Boosted control loss vs. total hydraulic loss: heavier controls demand a lower speed and a straight-in approach.
+- Straight-in landing available vs. pattern: minimize maneuvering with heavy controls.
+- Continue vs. land now: control workload rises over time; do not over-extend.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| MiG-19P - Hydraulic Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| MiG-19P - Hydraulic Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| MiG-19P - Hydraulic Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Keep speed down and inputs smooth; manual-reversion forces are high at speed.
+- ~400 km/h maximum is a community sim-use value; not DCS-version tested here.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - MiG-19P Emergency | "Hydraulic Failure" card | Primary paraphrase source for the sequence and speed limit. | paraphrased |
+| Chuck's Guide - DCS MiG-19P | Systems / flight-control sections | Secondary cross-check for control-system behavior. | source-checked (topic) |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Confirm which control axes revert to manual and the exact recommended speed against the official manual before promotion beyond `paraphrased`.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Hydraulic loss | Confirm on gauge; expect heavy manual controls; slow to ~400 km/h; smooth inputs; land straight-in now. | FLIGHT Checklist, MiG-19P Hydraulic Failure | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first from verified FLIGHT Checklist sequence; cross-checked Chuck's Guide. | paraphrased |

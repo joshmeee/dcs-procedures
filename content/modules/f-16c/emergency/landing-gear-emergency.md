@@ -1,63 +1,55 @@
 ---
 module: f-16c
 title: Landing Gear Emergency
+category: Emergency
 status: source-located
+severity: critical
+source_level: none
 last_reviewed: 2026-07-07
+reviewers: ["Research"]
 ---
 
 # Landing Gear Emergency
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+Status is intentionally held at `source-located`. No verified source containing a DCS F-16C alternate/manual gear-extension procedure was located during this research pass. The real F-16 uses an alternate landing gear (ALT GEAR) handle for manual gear extension when normal extension fails, but the specific in-sim steps were not confirmed from an accessible, verified source. Do not treat the outline below as a checklist until a source is attached.
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+## What Is Known (unverified for DCS specifics)
 
-## Recognition Cues
+- The F-16 has an alternate/emergency gear-extension handle intended for manual gear down when the normal system fails.
+- The FLIGHT Checklist F-16C emergency page does not include a landing-gear procedure.
+- Chuck's Guide F-16CM has a Landing section (Part 6), but its coverage of alternate gear extension was not verified in this pass (the guide PDF exceeded the fetch size limit and could not be read directly).
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+## Recognition Cues (generic, unverified)
 
-## Decision Points
+- Gear-unsafe / gear-disagree indications after selecting gear down.
+- Missing "three green" (or module-equivalent) down-and-locked indication.
+- Gear handle position not matching indicated gear state.
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+## Decision Points (generic, unverified)
 
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| F-16C Viper - Landing Gear Emergency - Control | First action? | Fly the aircraft and preserve controllability. |
-| F-16C Viper - Landing Gear Emergency - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| F-16C Viper - Landing Gear Emergency - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Normal extension failed — attempt alternate/manual extension per the (not-yet-sourced) module procedure.
+- Suspected unsafe gear — plan an inspection pass, divert, or prepare for an abnormal landing.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Chuck's Guide — DCS F-16CM Viper | chucksguides.com/aircraft/dcs/f-16cm/ — Landing (Part 6) | Candidate source; alternate-gear content not yet verified. | source-located |
+| DCS: F-16C Viper Early Access Manual (Eagle Dynamics) | digitalcombatsimulator.com/en/downloads/documentation/dcs-viper_early_access_manual_en/ | Candidate official source; landing-gear section not read directly. | source-located |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- No verified DCS-specific alternate-gear-extension procedure was found. See [AUDIT.md](../AUDIT.md).
+- Chuck's Guide PDF (over the fetch size limit) and the manuals.plus ED mirror (HTTP 403) both blocked direct reading of alternate-gear content.
+
+## Procedure Cards
+
+None. Cards will be added once a verified source supports the alternate gear-extension steps.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Research | Held at source-located; recorded that no verified alternate-gear-extension source was located and why. | source-located |

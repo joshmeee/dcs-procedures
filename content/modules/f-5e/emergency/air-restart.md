@@ -1,63 +1,70 @@
 ---
 module: f-5e
 title: Air Restart
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Research pass"]
 ---
 
 # Air Restart
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+Windmill / assisted airstart of a flamed-out F-5E engine when it has not seized and is not on fire.
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Engine flameout with the engine still free to windmill (not seized, no fire, no severe damage).
+- Sufficient airspeed/altitude to drive compressor windmill RPM into the stable airstart envelope.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Confirm you are below 25,000 ft and inside the stable airstart envelope for your altitude/airspeed. | Official F-5E Flight Manual, Airstart (p.261) | paraphrased |
+| 2 | If needed, descend and accelerate to roughly 240-250 KIAS to generate windmill RPM. | Official F-5E Flight Manual, Airstart (p.262); Chuck's Guide, Engine Relight (p.121-122) | paraphrased |
+| 3 | Set the failed engine throttle to OFF. | Official F-5E Flight Manual, Airstart (p.262); Chuck's Guide, Engine Relight (p.123) | paraphrased |
+| 4 | Press (and hold) the START button for the failed engine. | Chuck's Guide, Engine Relight (p.123) | paraphrased |
+| 5 | Advance the failed engine throttle from OFF to IDLE (auto-ignition). | Official F-5E Flight Manual, Airstart (p.262); Chuck's Guide, Engine Relight (p.123) | paraphrased |
+| 6 | Watch for light-off / RPM rise; if idle RPM is not reached within the ignition window, repeat and use the IDLE-to-MIL / AB relight path. | Official F-5E Flight Manual, Airstart (p.262) | paraphrased |
+| 7 | Once RPM rises and combustion is stable, throttle up gradually. | Chuck's Guide, Engine Relight (p.123) | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Dual flameout: attempt the LEFT engine first (utility hydraulic system is driven by the left engine pump).
+- Inside the stable airstart area now, or must you trade altitude for airspeed first?
+- Airstart fails: transition to single-engine landing or, if both fail with no restart, forced-landing / ejection criteria.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| F-5E Tiger II - Air Restart - Control | First action? | Fly the aircraft and preserve controllability. |
-| F-5E Tiger II - Air Restart - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| F-5E Tiger II - Air Restart - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Ignition system operating time is about 40 s per the official manual; if idle RPM is not reached, cycle START and use the throttle-between-IDLE-and-MIL to AB relight technique.
+- Chuck's default throttle-off keybinds: LAlt+End (left) / RCtrl+End (right); throttle-to-idle: LAlt+Home / RCtrl+Home.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Official DCS F-5E-3 Flight Manual (Eagle Dynamics) | Airstart p.261-262 (Airstart Envelope Fig. 12.1) | Primary airstart envelope, ignition timing, and procedure. | paraphrased |
+| Chuck's Guide - DCS F-5E3 Tiger II | Part 9: Engine Relight Procedure p.121-123 | DCS keybinds and step-by-step windmill relight. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Chuck's cites a dive to ~250 kts; official manual cites 240-250 KIAS below 25,000 ft. Consistent.
+
+## Procedure Cards
+
+| Trigger | Card | Citation | Status |
+|---|---|---|---|
+| Flameout, engine free | Get into airstart envelope (<25k ft, ~240-250 KIAS); failed throttle OFF; START; throttle OFF->IDLE; watch RPM; throttle up when stable. | Official F-5E Manual p.261-262 | paraphrased |
+| Dual flameout | Restart LEFT engine first (drives utility hydraulics). | Chuck's Guide p.121 | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Research pass | Rewrote from official DCS F-5E manual Airstart section + Chuck's Guide relight, with page locators. | paraphrased |

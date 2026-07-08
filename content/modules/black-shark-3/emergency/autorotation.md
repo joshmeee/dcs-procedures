@@ -1,63 +1,77 @@
 ---
 module: black-shark-3
 title: Autorotation
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Sourcing"]
 ---
 
 # Autorotation
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Lower collective / preserve rotor RPM. | Memory item |
-| 2 | Establish safe attitude and airspeed for recovery. | Immediate |
-| 3 | Confirm engine, rotor, warning, and control cues. | Immediate |
-| 4 | Decide: restart, autorotate, land immediately, or RTB. | Short |
-| 5 | Communicate intentions and prepare landing area. | Managed |
+Provide a compact simulator checklist for a Ka-50 autorotation following loss of power to both engines.
 
-## Recognition Cues
+## Status
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
-
-## Decision Points
-
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| Black Shark 3 - Autorotation - Control | First action? | Fly the aircraft and preserve controllability. |
-| Black Shark 3 - Autorotation - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Black Shark 3 - Autorotation - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Status: `paraphrased`
+- Source level: `cross-check`
+- DCS tested: no
+- Operational export: not ready; exact source locators and DCS test required
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - Ka-50 Emergency | "Dual Engine Failure - Autorotation" checklist | Sim-use autorotation sequence and target speeds/heights. | paraphrased |
+| Chuck's Guide - DCS Ka-50 | Part 11 - Autorotation | DCS-specific autorotation context and cockpit flow. | section locator verified; body not extracted |
 
-## Conflicts / Open Questions
+## Recognition Cues
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Loss of drive to the main rotor: rotor RPM decay, yaw/torque cues absent (coaxial), sink developing.
+- Both engine parameters rolling back or dead; caution/warning state consistent with dual power loss.
+- Rapidly increasing descent rate with reduced or no engine response to throttle.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Lower the collective fully and immediately to preserve rotor RPM. | FLIGHT Checklist, Dual Engine Failure - Autorotation | paraphrased |
+| 2 | Establish and hold the autorotation glide speed (roughly 120-140 km/h per the sim checklist). | FLIGHT Checklist, Dual Engine Failure - Autorotation | paraphrased |
+| 3 | Close the throttles / engine controls once committed to the autorotation. | FLIGHT Checklist, Dual Engine Failure - Autorotation | paraphrased |
+| 4 | Begin the flare / pitch-back at roughly 50-75 m to trade speed for rotor energy. | FLIGHT Checklist, Dual Engine Failure - Autorotation | paraphrased |
+| 5 | Level the aircraft and apply collective at roughly 5-10 m to cushion touchdown. | FLIGHT Checklist, Dual Engine Failure - Autorotation | paraphrased |
+| 6 | Coaxial rotor: no anti-torque pedal correction is required through the maneuver. | FLIGHT Checklist, Dual Engine Failure - Autorotation | paraphrased |
+
+## Decision Points
+
+- Single engine still producing power: do not autorotate; fly on the remaining engine (see [Engine Failure](./engine-failure.md)).
+- Suitable landing area reachable within the glide, versus committing to the nearest terrain.
+- Rotor RPM inside limits during the descent, versus decaying toward an unrecoverable state.
+- Continue the autorotation to touchdown, versus ejection criteria if control is lost.
+
+## Notes / Cautions
+
+- Numeric speeds/heights above are from a community sim checklist and are DCS sim-use figures, not certified values. Confirm against the module manual and DCS testing before export.
+- The Ka-50 coaxial design removes the tail-rotor/anti-torque failure case, but overtorque and rotor-RPM management still apply. See [Rotor / Control Damage](./rotor-or-control-damage.md).
+- Do not train exact switchology from community pages until reviewed against an authorized source.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Citation | Status |
+|---|---|---|---|
+| Both engines lost | Collective full down; hold ~120-140 km/h; throttles off; flare ~50-75 m; cushion with collective ~5-10 m; no pedal correction. | FLIGHT Checklist, Dual Engine Failure - Autorotation | paraphrased |
+| RPM decaying | Lower collective further to restore rotor RPM before the flare. | FLIGHT Checklist, Dual Engine Failure - Autorotation | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Sourcing | Rewrote checklist-first and paraphrased from verified FLIGHT Checklist Ka-50 autorotation sequence; added Chuck's Part 11 as section locator. | paraphrased |

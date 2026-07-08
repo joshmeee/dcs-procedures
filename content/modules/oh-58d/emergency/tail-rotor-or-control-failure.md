@@ -1,63 +1,63 @@
 ---
 module: oh-58d
 title: Tail Rotor / Control Failure
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Tail Rotor / Control Failure
 
-For DCS/simulation use only. Not for real-world aviation.
-
-## Quick Checklist
-
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Lower collective / preserve rotor RPM. | Memory item |
-| 2 | Establish safe attitude and airspeed for recovery. | Immediate |
-| 3 | Confirm engine, rotor, warning, and control cues. | Immediate |
-| 4 | Decide: restart, autorotate, land immediately, or RTB. | Short |
-| 5 | Communicate intentions and prepare landing area. | Managed |
-
-## Recognition Cues
-
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
-
-## Decision Points
-
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| OH-58D Kiowa Warrior - Tail Rotor / Control Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| OH-58D Kiowa Warrior - Tail Rotor / Control Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| OH-58D Kiowa Warrior - Tail Rotor / Control Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+> For DCS/simulation use only. Not for real-world aviation.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - OH-58D Kiowa Emergency | https://flightchecklist.app/dcs/oh-58d-kiowa/emergency - "Tail Rotor Failure - Loss of Anti-Torque" card | Torque-reduction technique, airspeed above ETL, running-landing touchdown attitude. | paraphrased |
+
+## Recognition Cues
+
+- Uncommanded yaw (typically a nose swing) that pedals cannot correct.
+- Loss of anti-torque authority, especially at high power / low airspeed.
+- Spin tendency that worsens as collective/torque increases.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Reduce torque to limit the yaw: close the throttle as needed. | FLIGHT Checklist, Tail Rotor Failure - Loss of Anti-Torque | paraphrased |
+| 2 | Reduce collective/power to cut torque reaction. | FLIGHT Checklist, Tail Rotor Failure - Loss of Anti-Torque | paraphrased |
+| 3 | Maintain airspeed above ETL so the fuselage weathervanes. | FLIGHT Checklist, Tail Rotor Failure - Loss of Anti-Torque | paraphrased |
+| 4 | Enter autorotation to remove main-rotor torque. | FLIGHT Checklist, Tail Rotor Failure - Loss of Anti-Torque | paraphrased |
+| 5 | Touch down slightly nose-low with forward speed (running landing). | FLIGHT Checklist, Tail Rotor Failure - Loss of Anti-Torque | paraphrased |
+
+## Decision Points
+
+- Airspeed above ETL is the main yaw-control tool; avoid low-speed hover.
+- A running landing into wind is preferred over any attempt to hover.
+- If the failure is a stuck pedal rather than full loss, adapt power to hold heading.
+
+## DCS Notes
+
+- Reducing collective/throttle directly reduces the yaw in the DCS torque model; use power as your heading control.
+- Keep speed up until short final; a zero-speed touchdown will diverge in yaw.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Loss of anti-torque | Cut torque (throttle/collective); keep speed above ETL; autorotate; run it on nose-low. | FLIGHT Checklist, Tail Rotor Failure - Loss of Anti-Torque | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- No conflicts found. Stuck-pedal vs full-loss handling split not yet sim-tested for this page.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first with paraphrased steps from the verified FLIGHT Checklist OH-58D emergency page. | paraphrased |

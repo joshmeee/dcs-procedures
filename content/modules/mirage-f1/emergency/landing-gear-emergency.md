@@ -51,12 +51,12 @@ Use the shared family flow map until a module-specific cockpit diagram is added:
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
 - Module source queue: [sources.md](../sources.md)
+- No verified DCS-specific source with a dedicated Mirage F1 emergency landing-gear (alternate/gravity extension) sequence was located. FLIGHT Checklist's Mirage F1CE emergency page references emergency gear extension only inside the Hydraulic Failure card (see [Hydraulic Failure](./hydraulic-failure.md)), not as a standalone procedure. Chuck's Guide is image-based (exact steps not extractable).
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- GAP: no verified source for standalone emergency/alternate gear extension steps. Left `source-located` pending an ED manual locator or a sim-tested pass. Do not paraphrase steps until a source is confirmed.
 
 ## Review Log
 

@@ -51,12 +51,12 @@ Use the shared family flow map until a module-specific cockpit diagram is added:
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+- Module source registry: [sources.md](../sources.md)
+- No verified MiG-19P emergency-gear-extension checklist located (2026-07-07 research pass). FLIGHT Checklist's MiG-19P emergency page covers engine fire, dual engine failure, ejection, compressor stall, hydraulic failure, and runaway trim - but not landing-gear emergency. Chuck's Guide does not list a gear-emergency procedure.
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+Status held at `source-located`: the emergency gear-extension sequence is not covered by any verified source found this pass. The official DCS: MiG-19P manual is the likely authority - add exact locators once the emergency chapter is read. Do not paraphrase from generic logic.
 
 ## Review Log
 

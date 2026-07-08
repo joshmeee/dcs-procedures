@@ -1,63 +1,62 @@
 ---
 module: sa342
 title: Tail Rotor / Control Failure
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Tail Rotor / Control Failure
 
-For DCS/simulation use only. Not for real-world aviation.
-
-## Quick Checklist
-
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Lower collective / preserve rotor RPM. | Memory item |
-| 2 | Establish safe attitude and airspeed for recovery. | Immediate |
-| 3 | Confirm engine, rotor, warning, and control cues. | Immediate |
-| 4 | Decide: restart, autorotate, land immediately, or RTB. | Short |
-| 5 | Communicate intentions and prepare landing area. | Managed |
-
-## Recognition Cues
-
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
-
-## Decision Points
-
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| SA342 Gazelle - Tail Rotor / Control Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| SA342 Gazelle - Tail Rotor / Control Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| SA342 Gazelle - Tail Rotor / Control Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+> For DCS/simulation use only. Not for real-world aviation.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - SA342 Gazelle Emergency | https://flightchecklist.app/dcs/sa342-gazelle/emergency - "Tail Rotor Failure" card | Torque-reduction technique, minimum speed, running-landing preference. | paraphrased |
+
+## Recognition Cues
+
+- Uncommanded yaw not correctable with pedals.
+- Loss of anti-torque (fenestron) authority, worst at low speed / high power.
+- Spin tendency that increases with applied torque.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Reduce collective to lower torque reaction. | FLIGHT Checklist, Tail Rotor Failure | paraphrased |
+| 2 | Increase speed above roughly 100 km/h so the fuselage weathervanes. | FLIGHT Checklist, Tail Rotor Failure | paraphrased |
+| 3 | Avoid hovering. | FLIGHT Checklist, Tail Rotor Failure | paraphrased |
+| 4 | Execute a running landing into wind. | FLIGHT Checklist, Tail Rotor Failure | paraphrased |
+| 5 | Prefer a power-off landing if pitch/heading control allows, and land immediately. | FLIGHT Checklist, Tail Rotor Failure | paraphrased |
+
+## Decision Points
+
+- Airspeed is the primary yaw-control tool; keep it up until short final.
+- A running landing into wind is preferred over any hover attempt.
+- Power-off touchdown reduces residual torque yaw at the moment of landing.
+
+## DCS Notes
+
+- Reducing collective directly reduces yaw in the DCS torque model; use power as heading control and keep speed above the weathervane threshold.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Loss of anti-torque | Reduce collective; keep speed >~100 km/h; no hover; run it on into wind; power-off if able. | FLIGHT Checklist, Tail Rotor Failure | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- No conflicts found. Stuck-pedal vs full-loss handling split not yet sim-tested.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first with paraphrased steps from the verified FLIGHT Checklist SA342 emergency page. | paraphrased |

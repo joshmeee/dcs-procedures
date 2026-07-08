@@ -1,63 +1,76 @@
 ---
 module: ch-47f
-title: Engine Failure Autorotation
-status: source-located
+title: Engine Failure / Autorotation
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Sourcing"]
 ---
 
-# Engine Failure Autorotation
+# Engine Failure / Autorotation
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Lower collective / preserve rotor RPM. | Memory item |
-| 2 | Establish safe attitude and airspeed for recovery. | Immediate |
-| 3 | Confirm engine, rotor, warning, and control cues. | Immediate |
-| 4 | Decide: restart, autorotate, land immediately, or RTB. | Short |
-| 5 | Communicate intentions and prepare landing area. | Managed |
+Provide a compact simulator checklist for a CH-47F engine failure: fly on the remaining engine for a single failure, or autorotate the tandem-rotor aircraft if both engines fail.
 
-## Recognition Cues
+## Status
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
-
-## Decision Points
-
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| CH-47F - Engine Failure Autorotation - Control | First action? | Fly the aircraft and preserve controllability. |
-| CH-47F - Engine Failure Autorotation - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| CH-47F - Engine Failure Autorotation - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Status: `paraphrased`
+- Source level: `cross-check`
+- DCS tested: no
+- Operational export: not ready; exact source locators and DCS test required
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - CH-47F Chinook Emergency | "Single Engine Failure" checklist | Single-engine securing and single-engine flight. | paraphrased |
+| FLIGHT Checklist - CH-47F Chinook Emergency | "Dual Engine Failure (Autorotation)" checklist | Autorotation entry, Nr management, flare, touchdown. | paraphrased |
+| ED CH-47F Early Access Guide (official) | emergency/abnormal procedures section | Authoritative confirmation; exact locators to be added. | official; body unread |
 
-## Conflicts / Open Questions
+## Recognition Cues
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- One engine rolling back or failing: engine-parameter split, torque shift to the good engine, caution/warning.
+- Both engines failed: rotor RPM (Nr) decay and developing sink with no thrust response.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Single engine failure: adjust thrust (collective) to maintain Nr. | FLIGHT Checklist, Single Engine Failure | paraphrased |
+| 2 | Establish single-engine best airspeed and monitor the remaining engine's torque. | FLIGHT Checklist, Single Engine Failure | paraphrased |
+| 3 | Identify and confirm the failed engine; move its ENG COND lever to GND, then STOP. | FLIGHT Checklist, Single Engine Failure | paraphrased |
+| 4 | Land as soon as practical on the remaining engine. | FLIGHT Checklist, Single Engine Failure | paraphrased |
+| 5 | Dual engine failure: lower thrust (collective) immediately and establish autorotation airspeed. | FLIGHT Checklist, Dual Engine Failure (Autorotation) | paraphrased |
+| 6 | Keep Nr (rotor RPM) in the green through the descent. | FLIGHT Checklist, Dual Engine Failure (Autorotation) | paraphrased |
+| 7 | Flare at the appropriate altitude, apply thrust to cushion, touch down level with aft gear first, then ENG COND levers STOP. | FLIGHT Checklist, Dual Engine Failure (Autorotation) | paraphrased |
+
+## Decision Points
+
+- Single-engine power available (fly on) versus total power loss (autorotate).
+- Nearest suitable landing area within the single-engine or autorotative range.
+- Continue recovery versus committing to a run-on/flared touchdown at the best available site.
+
+## Notes / Cautions
+
+- The CH-47F is a tandem-rotor helicopter with no tail rotor; there is no anti-torque failure case (see [Tail Rotor / Control Failure](./tail-rotor-or-control-failure.md) for the drive/control-failure handling instead).
+- Confirm ENG COND lever detents (GND/STOP) and single-engine speeds against the ED Early Access Guide and DCS testing before export.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Citation | Status |
+|---|---|---|---|
+| Single engine failure | Thrust to hold Nr; single-engine best speed; monitor good engine; failed ENG COND lever GND then STOP; land as soon as practical. | FLIGHT Checklist, Single Engine Failure | paraphrased |
+| Dual engine failure | Thrust DOWN immediately; autorotation speed; keep Nr green; flare; cushion with thrust; level, aft gear first; ENG COND levers STOP. | FLIGHT Checklist, Dual Engine Failure (Autorotation) | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Sourcing | Rewrote checklist-first; paraphrased from verified FLIGHT Checklist CH-47F single- and dual-engine sequences; noted tandem-rotor has no tail rotor. | paraphrased |

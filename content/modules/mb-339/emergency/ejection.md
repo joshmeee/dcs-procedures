@@ -51,12 +51,12 @@ Use the shared family flow map until a module-specific cockpit diagram is added:
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+- Module source registry: [sources.md](../sources.md)
+- Located, not yet read: official DCS: MB-339 manual (IndiaFoxtEcho) covers the Martin-Baker seat and ejection; seat safety-pin and Ctrl+E,E,E ejection keybind are confirmed from the IndiaFoxtEcho MSFS manual, but the DCS eject envelope/steps were not read this pass (2026-07-07).
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+Status held at `source-located`: no verified source with readable ejection-envelope step text was obtained, so no paraphrased steps were authored. Read the official manual eject section for minimum altitude/attitude.
 
 ## Review Log
 

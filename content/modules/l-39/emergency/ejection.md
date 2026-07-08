@@ -1,63 +1,72 @@
 ---
 module: l-39
 title: Ejection
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Ejection
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+Compact sim checklist for abandoning the L-39ZA when recovery is no longer viable.
+
+## Status
+
+- Status: `paraphrased`
+- Source level: `cross-check` (Chuck's Guide seat controls; FLIGHT Checklist sequence cross-check)
+- DCS tested: no
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Engine fire that will not extinguish after the fire procedure.
+- Loss of control, unrecoverable failure, or an impractical forced landing.
+
+## Quick Checklist
+
+| Step | Action | Source | Verification |
+|---:|---|---|---|
+| 1 | Decide early: if the fire persists or a safe landing is impractical, commit to ejection. | Chuck's Guide, Part 7 Engine Fire (eject branch) | paraphrased |
+| 2 | If time allows, reduce airspeed and wings-level, and confirm the seat is armed. | FLIGHT Checklist L-39 (Ejection) | paraphrased |
+| 3 | Tighten and lock the harness. | FLIGHT Checklist L-39 (Ejection) | paraphrased |
+| 4 | Pull the ejection seat handles firmly to initiate the escape sequence. | Chuck's Guide, Part 3 cockpit (Ejection Seat Handles) | paraphrased |
+| 5 | If workload allows, make a MAYDAY call with position before ejecting. | general airmanship | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Recoverable emergency vs. commit-to-eject (persistent fire, lost control, no landing option).
+- Time to slow down and set attitude vs. immediate ejection.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| L-39 Albatros - Ejection - Control | First action? | Fly the aircraft and preserve controllability. |
-| L-39 Albatros - Ejection - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| L-39 Albatros - Ejection - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- The L-39 uses the KL-39 ejection system; the cockpit "Ejection Unlock Switch" is noted as not functional in the module.
+- Chuck's Guide documents the seat handles; the pre-ejection sequence (slow, harness, arm) is a FLIGHT Checklist cross-check.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Chuck's Guide - DCS L-39ZA Albatros | Part 3, Cockpit - Ejection Seat Handles; KL-39 ejection system | Ejection initiation control | paraphrased |
+| FLIGHT Checklist - L-39 Albatros | Emergency page, "Canopy Jettison / Ejection" | Pre-ejection sequence cross-check | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- No conflict found. Exact handle/keybind behavior needs a DCS test note.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Commit to eject | Persistent fire or no safe landing -> slow, wings level, harness locked, seat armed, pull handles. | Chuck's Guide Part 3 / FLIGHT Checklist | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote from Chuck's Guide seat controls + FLIGHT Checklist sequence; promoted to paraphrased. | paraphrased |

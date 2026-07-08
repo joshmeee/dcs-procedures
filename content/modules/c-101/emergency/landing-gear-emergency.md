@@ -1,63 +1,75 @@
 ---
 module: c-101
 title: Landing Gear Emergency
-status: source-located
+category: Emergency
+status: paraphrased
+severity: high
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Sourcing"]
 ---
 
 # Landing Gear Emergency
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+Provide a compact simulator checklist for a C-101 emergency landing-gear extension, including the hydraulic-failure case, grounded in the AvioDev developer manual.
 
-## Recognition Cues
+## Status
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
-
-## Decision Points
-
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| C-101 Aviojet - Landing Gear Emergency - Control | First action? | Fly the aircraft and preserve controllability. |
-| C-101 Aviojet - Landing Gear Emergency - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| C-101 Aviojet - Landing Gear Emergency - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Status: `paraphrased`
+- Source level: `cross-check`
+- DCS tested: no
+- Operational export: not ready; DCS test and CC-variant confirmation required
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| AvioDev DCS C-101EB Flight Manual | Section 5.10 Emergency Gear Extension (p.104) | Emergency (pneumatic) gear extension steps and speed limit. | paraphrased |
+| AvioDev DCS C-101EB Flight Manual | Section 5.11 Hydraulic System Failure (p.105) | Effects of hydraulic loss on gear/brakes and land-soon guidance. | paraphrased |
+| AvioDev DCS C-101EB Flight Manual | Section 5.13 Landing with Hydraulic Failure (p.106) | Emergency-braking behavior on landing. | paraphrased |
 
-## Conflicts / Open Questions
+## Recognition Cues
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Gear fails to indicate down/locked on normal extension, or PRES. HDR. (HYD PRES) red warning below 2000 psi.
+- On hydraulic loss: flaps and speed brake inoperative, gear cannot be retracted, normal braking and anti-skid lost.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Reduce airspeed below 150 KIAS. | AvioDev Manual 5.10, p.104 | paraphrased |
+| 2 | Open the landing-gear (TREN) circuit breaker. | AvioDev Manual 5.10, p.104 | paraphrased |
+| 3 | Pull the emergency gear extension handle (pneumatic extension). | AvioDev Manual 5.10, p.104 | paraphrased |
+| 4 | If from hydraulic failure: plan a flapless approach and do not fly below the flame-out landing speeds. | AvioDev Manual 5.11, p.105 | paraphrased |
+| 5 | On landing with hydraulic failure, use the emergency braking system (equal pressure both wheels; no differential braking). | AvioDev Manual 5.13, p.106 | paraphrased |
+
+## Decision Points
+
+- Normal extension succeeds versus needing emergency pneumatic extension.
+- Hydraulic system intact (flaps available) versus hydraulic loss (flapless approach, higher speeds).
+- Runway length adequate for emergency (non-differential) braking versus diversion.
+
+## Notes / Cautions
+
+- Emergency pneumatic extension is one-way: the gear cannot be retracted after it.
+- Flapless/hydraulic-failure approaches use the flame-out landing speed table; do not fly below those speeds (Manual 5.11-5.12).
+- Confirm the TREN circuit breaker and emergency handle locations in the DCS cockpit and CC-variant behavior before export.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Citation | Status |
+|---|---|---|---|
+| Emergency gear extension | Airspeed below 150 KIAS; open TREN gear CB; pull emergency gear extension handle. | AvioDev Manual 5.10, p.104 | paraphrased |
+| Gear via hydraulic failure | Emergency pneumatic extension; flapless approach; keep at/above flame-out speeds; emergency braking on landing (no differential). | AvioDev Manual 5.11 / 5.13 | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Sourcing | Rewrote checklist-first; paraphrased from official AvioDev C-101EB Flight Manual Sections 5.10/5.11/5.13 with page locators and the 150 KIAS limit. | paraphrased |

@@ -1,7 +1,7 @@
 ---
 module: su-27-fc
 title: Ejection
-status: source-located
+status: paraphrased
 last_reviewed: 2026-07-07
 ---
 
@@ -11,52 +11,47 @@ For DCS/simulation use only. Not for real-world aviation.
 
 ## Quick Checklist
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Keep aircraft controlled and away from terrain. | Memory item |
-| 2 | Jettison stores if needed for controllability or landing weight. | Immediate |
-| 3 | Use FC keybinds for restart, gear, flaps, airbrake, and ejection as applicable. | Short |
-| 4 | Recover to nearest suitable field or eject if control is lost. | Managed |
+| Step | Action | Source |
+|---:|---|---|
+| 1 | Decide early: if the aircraft is uncontrollable or recovery is not achievable, commit to ejecting while you still have altitude and control. | ED FC Flanker manual (K-36DM seat) |
+| 2 | If time and altitude allow, wings level and nose up to trade speed for altitude before ejecting. | General FC emergency practice |
+| 3 | Pull the ejection handle. The Flanker family uses the K-36DM ejection seat. | ED Su-33 FC Manual (shared Flanker seat) |
+| 4 | After separation, let the automatic seat/parachute sequence complete. | ED FC Flanker manual |
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Loss of control not recoverable with available altitude.
+- Fire or structural damage that makes continued flight unsafe.
+- No viable landing option remaining.
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Controllable now, or committed to leaving the aircraft?
+- Enough altitude to zoom for a safer ejection, or eject immediately?
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| Su-27 FC - Ejection - Control | First action? | Fly the aircraft and preserve controllability. |
-| Su-27 FC - Ejection - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Su-27 FC - Ejection - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- The Su-27/Su-33 Flanker family is fitted with the K-36DM ejection seat (2-second sequence per the ED Su-33 FC manual; the Su-27 shares this seat).
+- In Flaming Cliffs modules ejection is a single mapped command; verify your keybind before you need it.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Su-33 DCS FC Flight Manual (ED), usermanual.wiki mirror | "K-36DM 2-second ejection seat" (shared Flanker seat) | Seat type for the Flanker family. | paraphrased (cross-family) |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Seat type is confirmed from the Su-33 FC manual (same Flanker family); a Su-27-specific manual quote is not yet transcribed. Ejection timing wording is general FC practice, not a manual quote. Sim test required.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Uncontrollable aircraft | Wings level, nose up if time allows, pull ejection handle (K-36DM seat), let the sequence complete. | ED FC Flanker manual | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+- 2026-07-07: Upgraded to `paraphrased`. K-36DM seat verified for the Flanker family via the ED Su-33 FC manual; cross-applied to the Su-27 pending a Su-27-specific locator.

@@ -33,6 +33,7 @@ Create a DCS F/A-18C stores jettison reference that separates emergency jettison
 | DCS F/A-18C cockpit documentation mirror | emergency jettison / selective jettison controls | Confirms DCS cockpit control names and broad function. | source-checked for control facts only |
 | FLIGHT Checklist F/A-18C Emergency page | Jettison Stores | Sim-use sequence cross-check. | paraphrased |
 | Minsky F/A-18C Kneeboard Suite | ordnance / checklist listing | Stores terminology and kneeboard layout context. | cross-check |
+| Chuck's Guide - DCS F/A-18C Hornet | Part 4 Offense: "Selective Ordnance Jettison" (section verified in TOC) | Selective vs. emergency jettison distinction and DCS control flow. | cross-check (section located; exact page pending) |
 | Authorized primary source | jettison procedure section | Final step order, safety checks, and limitations. | needed |
 
 ## Recognition Cues

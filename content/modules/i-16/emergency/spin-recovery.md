@@ -1,63 +1,53 @@
 ---
 module: i-16
 title: Spin Recovery
+category: Emergency
 status: source-located
+severity: critical
+source_level: gap
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Spin Recovery
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the airplane and preserve energy. | Memory item |
-| 2 | Reduce stress on the engine if temperature, oil, or power cues are abnormal. | Immediate |
-| 3 | Set mixture, prop, throttle, radiators, and fuel per the module-specific source pass. | Short |
-| 4 | Pick a landing option before altitude is spent. | Short |
-| 5 | Commit to forced landing if engine response does not stabilize. | Managed |
+Placeholder for an I-16 spin/departure recovery procedure. Not yet supported by a verified DCS procedure source.
 
-## Recognition Cues
+## Status
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Status: `source-located` (gap)
+- Source level: `gap` - only a historical characteristic note is sourced, not a control-input recovery procedure
+- DCS tested: no
 
-## Decision Points
+## Source Gap
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- The verified source (Chuck's Guide - DCS I-16 Ishak) states in its historical introduction that the type had very benign stall behavior (dropping a wing and recovering on its own as airspeed increased) and that intentional spins could be easily terminated.
+- That is a characteristic note, not a modeled DCS recovery procedure with specific control inputs. No authoritative step-by-step spin recovery for the DCS module was located during this pass.
 
-## Procedure Cards
+## Recognition Cues (general)
 
-| Card | Front | Back |
-|---|---|---|
-| I-16 - Spin Recovery - Control | First action? | Fly the aircraft and preserve controllability. |
-| I-16 - Spin Recovery - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| I-16 - Spin Recovery - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
+- Departure at low airspeed: wing drop, nose fall, and rotation with high sink.
 
-## Visuals
+## What Is Needed Before Authoring
 
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- An authoritative DCS source (dev note, reputable tutorial with timestamped inputs, or verified sim testing) documenting the modeled spin behavior and the exact recovery sequence and altitude loss.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Chuck's Guide - DCS I-16 Ishak Series 24 | Introduction (historical stall/spin characteristics) | Confirms benign handling note only; no DCS recovery procedure published | source-located (gap) |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- No spin-recovery procedure exists in the verified source; this page intentionally remains a gap rather than fabricating steps.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Verified Chuck's Guide has only a historical benign-handling note, no DCS spin procedure; recorded gap; left source-located. | source-located |

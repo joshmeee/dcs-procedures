@@ -1,63 +1,73 @@
 ---
 module: mig-19p
 title: Engine Fire / Failure
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Engine Fire / Failure
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+![Generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+## Purpose
+
+Engine fire or engine failure on the twin-engine MiG-19P. Isolate a single-engine fire and recover on the good engine; handle dual failure as a poor-glide-ratio deadstick with a restart attempt or ejection.
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Single-engine fire: fire warning, smoke/flame, abnormal temperatures on one engine.
+- Failure: RPM/EGT rollback on one or both engines; asymmetric yaw with one engine out.
+- Dual failure: total loss of thrust, rapid energy bleed (the MiG-19 glides poorly).
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Single-engine fire: move the affected throttle to OFF. | FLIGHT Checklist, MiG-19P Engine Fire - Single Engine | paraphrased |
+| 2 | Single-engine fire: activate the fire extinguisher. | FLIGHT Checklist, MiG-19P Engine Fire - Single Engine | paraphrased |
+| 3 | Single-engine: hold single-engine airspeed at or above ~350 km/h. | FLIGHT Checklist, MiG-19P Engine Fire - Single Engine | paraphrased |
+| 4 | Single-engine: land as soon as possible on the remaining engine; eject if the fire persists. | FLIGHT Checklist, MiG-19P Engine Fire - Single Engine | paraphrased |
+| 5 | Dual failure: hold best glide, about 400 km/h. | FLIGHT Checklist, MiG-19P Dual Engine Failure | paraphrased |
+| 6 | Dual failure: throttles OFF then IDLE, attempt restart one engine at a time (see [Air Restart](./air-restart.md)). | FLIGHT Checklist, MiG-19P Dual Engine Failure | paraphrased |
+| 7 | Dual failure: MAYDAY, squawk 7700; if no relight below ~2,000 m, EJECT. | FLIGHT Checklist, MiG-19P Dual Engine Failure | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Single-engine fire vs. dual failure: one engine means fly away and land; both out means restart-or-eject on a tight altitude budget.
+- Fire persists after extinguisher vs. out: a persistent fire is an eject situation.
+- Restart altitude: the MiG-19's poor glide ratio makes the ~2,000 m relight/eject floor decisive.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| MiG-19P - Engine Fire / Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| MiG-19P - Engine Fire / Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| MiG-19P - Engine Fire / Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- The MiG-19P has two Tumansky RD-9B engines; treat single-engine handling and dual failure as distinct cases.
+- ~350 km/h single-engine speed, ~400 km/h glide, and the ~2,000 m floor are community sim-use values; not DCS-version tested here.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - MiG-19P Emergency | "Engine Fire - Single Engine", "Dual Engine Failure" cards | Primary paraphrase source for the sequences and values. | paraphrased |
+| Chuck's Guide - DCS MiG-19P | Engine & Fuel Management; In-Air Engine Restart | Secondary cross-check for engine handling. | source-checked (topic) |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Confirm fire-extinguisher switchology, single-engine speed, and the relight/eject floor against the official manual before promotion beyond `paraphrased`.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Single-engine fire | Affected throttle OFF; extinguisher; hold ~350 km/h; land soon; eject if fire persists. | FLIGHT Checklist, MiG-19P Engine Fire | paraphrased |
+| Dual engine failure | Glide ~400 km/h; throttles OFF then IDLE; restart one at a time; MAYDAY 7700; eject if no relight below ~2,000 m. | FLIGHT Checklist, MiG-19P Dual Engine Failure | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first from verified FLIGHT Checklist sequences; cross-checked Chuck's Guide. | paraphrased |

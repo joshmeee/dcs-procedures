@@ -1,63 +1,75 @@
 ---
 module: m-2000c
-title: Air Restart
-status: source-located
+title: Air Restart / In-Flight Relight
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: single-source
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
-# Air Restart
+# Air Restart / In-Flight Relight
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+Compact sim checklist to relight the M-2000C engine in flight after a flameout, using the windmilling relight flow.
+
+## Status
+
+- Status: `paraphrased`
+- Source level: `single-source` (Chuck's Guide, DCS-derived)
+- DCS tested: no
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Sudden loss of RPM (N), Tt7 turbine temperature, and fuel flow.
+- Common triggers: sustained inverted flight (fuel starvation after ~15 s), throttling below MIL above ~Mach 1.4, or engine malfunction.
+
+## Quick Checklist
+
+| Step | Action | Source | Verification |
+|---:|---|---|---|
+| 1 | Set throttle to IDLE, then press ENGINE SHUTDOWN to move the throttle to OFF/STOP. | Chuck's Guide, Part 7 sec. 1.10 | paraphrased |
+| 2 | Confirm the starter fuel pump is ON (right) and the ignition selector is set to G or D. | Chuck's Guide, Part 7 sec. 1.10 | paraphrased |
+| 3 | Establish about a 20-degree dive to build airspeed (target roughly 300 KIAS) and windmill the engine. | Chuck's Guide, Part 7 sec. 1.10 | paraphrased |
+| 4 | When RPM (N) rises past ~13% from windmilling, set the ENGINE RELIGHT switch ON (forward). | Chuck's Guide, Part 7 sec. 1.10 | paraphrased |
+| 5 | Advance the throttle slowly until RPM reaches ~50% N or more. | Chuck's Guide, Part 7 sec. 1.10 | paraphrased |
+| 6 | When lit, the ENGINE RELIGHT switch resets to OFF on its own; at ~54% N, add power and recover from the dive. | Chuck's Guide, Part 7 sec. 1.10 | paraphrased |
+| 7 | If normal relight fails, consider SEC CALC then SEC CARB emergency modes; keep Tt7 below the ~950 deg C relight limit. | Chuck's Guide, Part 7 sec. 1.8-1.10 | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Inside vs. outside the published speed/altitude relight envelope (dive to get inside it).
+- Normal relight succeeds, or escalate to SEC CALC / SEC CARB.
+- Altitude remaining to keep trying vs. commit to forced landing or ejection.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| M-2000C - Air Restart - Control | First action? | Fly the aircraft and preserve controllability. |
-| M-2000C - Air Restart - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| M-2000C - Air Restart - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Relight envelope is a speed-vs-altitude placard; low and slow may require trading altitude for airspeed first.
+- SEC CALC bypasses the FADEC (less linear throttle, no afterburner); SEC CARB uses the emergency throttle directly and needs careful RPM/temperature monitoring.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Chuck's Guide - DCS Mirage 2000C | Part 7, sec. 1.10 Engine Flameout - Relight Procedure; sec. 1.8-1.9 SEC CALC / SEC CARB | Windmilling relight sequence, RPM/temperature gates, emergency-mode fallbacks | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- No conflict found. Needs DCS version test of relight RPM gates and envelope.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Flameout, restart | Throttle OFF; fuel pump ON, ignition G/D; 20 deg dive to ~300 KIAS; at N>13% set RELIGHT ON; throttle up to ~50% N; recover at ~54%. | Chuck's Guide Part 7 sec. 1.10 | paraphrased |
+| Normal relight fails | Try SEC CALC, then SEC CARB emergency fuel mode; watch Tt7 < ~950 C. | Chuck's Guide Part 7 sec. 1.8-1.10 | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first from Chuck's Guide Part 7 sec. 1.10; promoted to paraphrased. | paraphrased |

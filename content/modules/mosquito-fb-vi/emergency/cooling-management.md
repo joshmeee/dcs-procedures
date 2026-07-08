@@ -51,12 +51,14 @@ Use the shared family flow map until a module-specific cockpit diagram is added:
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
 - Module source queue: [sources.md](../sources.md)
+- Official DCS DH Mosquito FB VI Flight Manual (ED) - describes the Merlin coolant/radiator system. Verified to exist (PDF, 7.3 MB) but scanned/image-based; exact gauge limits and flap settings not extractable this pass. https://www.digitalcombatsimulator.com/en/downloads/documentation/dcs-mosquito_early_access_manual_en/
+- Chuck's Guide DH.98 Mosquito - engine & fuel management sections confirmed to exist; image-based, exact steps not extractable. https://chucksguides.com/aircraft/dcs/dh98/
+- General verified fact (web grounding): temperature is controlled by a thermostat plus a pilot-operated movable radiator air duct flap; open the flap to increase cooling airflow, especially at low speed or high power.
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- GAP: exact radiator-flap positions, temperature targets, and low-speed/high-power cooling limits require primary-source locators. ED manual and Chuck's Guide are image/scanned and not machine-readable this pass. Left `source-located`; do not author numeric targets until a source is captured or sim-tested.
 
 ## Review Log
 

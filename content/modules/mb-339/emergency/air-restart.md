@@ -51,12 +51,12 @@ Use the shared family flow map until a module-specific cockpit diagram is added:
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+- Module source registry: [sources.md](../sources.md)
+- Located, not yet read: official DCS: MB-339 manual (IndiaFoxtEcho) documents engine relight; the Sydy DCS checklist includes emergency pages. No machine-readable step text obtained this pass (2026-07-07). Not on Chuck's Guides or FLIGHT Checklist.
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+Status held at `source-located`: no verified source with readable air-restart step text was obtained, so no paraphrased steps were authored. Read the official manual relight section for the exact envelope and switch flow.
 
 ## Review Log
 

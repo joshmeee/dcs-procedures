@@ -1,63 +1,64 @@
 ---
 module: oh-58d
 title: Fire
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Fire
 
-For DCS/simulation use only. Not for real-world aviation.
-
-## Quick Checklist
-
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Lower collective / preserve rotor RPM. | Memory item |
-| 2 | Establish safe attitude and airspeed for recovery. | Immediate |
-| 3 | Confirm engine, rotor, warning, and control cues. | Immediate |
-| 4 | Decide: restart, autorotate, land immediately, or RTB. | Short |
-| 5 | Communicate intentions and prepare landing area. | Managed |
-
-## Recognition Cues
-
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
-
-## Decision Points
-
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| OH-58D Kiowa Warrior - Fire - Control | First action? | Fly the aircraft and preserve controllability. |
-| OH-58D Kiowa Warrior - Fire - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| OH-58D Kiowa Warrior - Fire - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+> For DCS/simulation use only. Not for real-world aviation.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - OH-58D Kiowa Emergency | https://flightchecklist.app/dcs/oh-58d-kiowa/emergency - "Engine Fire - In Flight" card | Immediate-action fire sequence and land-immediately criterion. | paraphrased |
+
+## Recognition Cues
+
+- Fire warning/caption, smoke, or visible flame.
+- Abnormal engine temperature or torque with a fire indication.
+- Burning smell or secondary system failures accompanying the warning.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Close the throttle (engine to OFF) to cut fuel to the fire. | FLIGHT Checklist, Engine Fire - In Flight | paraphrased |
+| 2 | Turn the fuel boost off. | FLIGHT Checklist, Engine Fire - In Flight | paraphrased |
+| 3 | Turn battery and generators off to remove electrical ignition sources. | FLIGHT Checklist, Engine Fire - In Flight | paraphrased |
+| 4 | Land immediately; treat as a land-now emergency, not a troubleshoot. | FLIGHT Checklist, Engine Fire - In Flight | paraphrased |
+| 5 | Once down, evacuate the crew. | FLIGHT Checklist, Engine Fire - In Flight | paraphrased |
+
+## Decision Points
+
+- If the engine is shut down for fire, plan the descent as an autorotation ([engine failure autorotation](./engine-failure-autorotation.md)).
+- Land immediately takes priority over reaching a better field.
+- Do not attempt a relight into a known fire.
+
+## DCS Notes
+
+- Shutting the throttle removes engine power; be ready to manage NR and enter autorotation.
+- Confirm battery/generator switch locations before flight so they can be found under stress.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Engine fire in flight | Throttle OFF; fuel boost OFF; battery/gen OFF; land immediately; evacuate. | FLIGHT Checklist, Engine Fire - In Flight | paraphrased |
+| Engine shut for fire | Fly it down as an autorotation; protect NR; nearest survivable spot. | FLIGHT Checklist / autorotation page | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- No conflicts found. DCS damage model for in-flight fire progression not yet sim-tested for this page.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first with paraphrased steps from the verified FLIGHT Checklist OH-58D emergency page. | paraphrased |

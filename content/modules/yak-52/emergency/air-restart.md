@@ -51,12 +51,15 @@ Use the shared family flow map until a module-specific cockpit diagram is added:
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Chuck's Yak-52 Guide | Part 8 Engine Management -> Emergency Procedures (engine failure in flight) | Located primary for the M-14P in-flight restart context. | source-located |
+| DCS Yak-52 Flight Manual (ED) | Engine start / fuel / ignition system | Located primary; restart step text not yet extracted. | source-located |
+| Research handoff | `C:\Users\jelbe\Downloads\emergproc.md` | Original starter basis. | retained |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Sources located (Chuck's Guide Part 8; ED manual) but the exact air-restart sequence for the M-14P (throttle, mixture, magnetos, fuel, starter) is not yet transcribed from the image-based sources. Left at `source-located` until the steps can be quoted or sim-tested. GAP.
 
 ## Review Log
 

@@ -1,63 +1,66 @@
 ---
 module: oh-58d
 title: Engine Failure Autorotation
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Engine Failure Autorotation
 
-For DCS/simulation use only. Not for real-world aviation.
-
-## Quick Checklist
-
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Lower collective / preserve rotor RPM. | Memory item |
-| 2 | Establish safe attitude and airspeed for recovery. | Immediate |
-| 3 | Confirm engine, rotor, warning, and control cues. | Immediate |
-| 4 | Decide: restart, autorotate, land immediately, or RTB. | Short |
-| 5 | Communicate intentions and prepare landing area. | Managed |
-
-## Recognition Cues
-
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
-
-## Decision Points
-
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| OH-58D Kiowa Warrior - Engine Failure Autorotation - Control | First action? | Fly the aircraft and preserve controllability. |
-| OH-58D Kiowa Warrior - Engine Failure Autorotation - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| OH-58D Kiowa Warrior - Engine Failure Autorotation - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+> For DCS/simulation use only. Not for real-world aviation.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - OH-58D Kiowa Emergency | https://flightchecklist.app/dcs/oh-58d-kiowa/emergency - "Engine Failure - Autorotation" card | Immediate-action sequence and target airspeed/flare cues. | paraphrased |
+| Shared - Rotorcraft Power Loss | [../../../shared/rotorcraft-power-loss.md](../../../shared/rotorcraft-power-loss.md) | Rotorcraft autorotation memory-item flow. | cross-check |
+
+## Recognition Cues
+
+- Sudden loss of engine torque with rotor RPM (NR) starting to droop.
+- Left/right yaw change as anti-torque demand drops, plus engine-out audio/caption.
+- NR trending toward or below the green arc if collective is not lowered promptly.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Lower the collective immediately to arrest NR decay and enter autorotation. | FLIGHT Checklist, Engine Failure - Autorotation | paraphrased |
+| 2 | Set an autorotative attitude and hold roughly 60-70 KIAS with cyclic. | FLIGHT Checklist, Engine Failure - Autorotation | paraphrased |
+| 3 | Keep the aircraft in trim with pedals to preserve rotor energy. | FLIGHT Checklist, Engine Failure - Autorotation | paraphrased |
+| 4 | Keep NR inside the green range throughout the descent. | FLIGHT Checklist, Engine Failure - Autorotation | paraphrased |
+| 5 | Pick a landing area into wind and transmit MAYDAY. | FLIGHT Checklist, Engine Failure - Autorotation | paraphrased |
+| 6 | Flare at roughly 75-100 ft, level, then cushion touchdown with remaining collective. | FLIGHT Checklist, Engine Failure - Autorotation | paraphrased |
+
+## Decision Points
+
+- Restart is not the first priority; establish a stable autorotation before any attempt.
+- If NR cannot be held in the green, prioritize attitude and flare timing over a distant landing site.
+- Commit to the nearest survivable area rather than stretching the glide.
+
+## DCS Notes
+
+- Collective-down reaction time is the difference between a recoverable and unrecoverable NR droop in the DCS rotor model.
+- Bind and verify the collective, pedals, and NR gauge before flight; the flare window is short.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Engine failure in flight | Collective down now; 60-70 KIAS; trim; NR in green; pick field; flare ~75-100 ft; cushion. | FLIGHT Checklist, Engine Failure - Autorotation | paraphrased |
+| NR drooping | Add more collective-down; unload; protect rotor RPM before anything else. | FLIGHT Checklist, Engine Failure - Autorotation | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- No conflicts found. Exact NR green-arc values and flare height are approximate pending a DCS sim-test pass.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first with paraphrased steps from the verified FLIGHT Checklist OH-58D emergency page. | paraphrased |

@@ -50,12 +50,12 @@ Use the shared family flow map until a module-specific cockpit diagram is added:
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
 - Module source queue: [sources.md](../sources.md)
+- No verified DCS-specific source with a dedicated MiG-29 flight-control-damage / battle-damage handling sequence was located. FLIGHT Checklist's MiG-29S emergency page covers hydraulic failure (reduced control authority, SAS degrade, avoid aggressive maneuvering, straight-in) but not combat flight-control damage as a standalone procedure. The official ED manual PDF is not machine-readable this pass.
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- GAP: no verified source for flight-control-damage steps. Left `source-located` pending an ED manual locator or a sim-tested pass. Do not paraphrase steps until a source is confirmed.
 
 ## Review Log
 

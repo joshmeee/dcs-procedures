@@ -1,62 +1,63 @@
 ---
 module: su-25-fc
 title: Landing Gear Emergency
-status: source-located
+category: Emergency
+status: paraphrased
+severity: high
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Landing Gear Emergency
 
-For DCS/simulation use only. Not for real-world aviation.
-
-## Quick Checklist
-
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Keep aircraft controlled and away from terrain. | Memory item |
-| 2 | Jettison stores if needed for controllability or landing weight. | Immediate |
-| 3 | Use FC keybinds for restart, gear, flaps, airbrake, and ejection as applicable. | Short |
-| 4 | Recover to nearest suitable field or eject if control is lost. | Managed |
-
-## Recognition Cues
-
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
-
-## Decision Points
-
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| Su-25 FC - Landing Gear Emergency - Control | First action? | Fly the aircraft and preserve controllability. |
-| Su-25 FC - Landing Gear Emergency - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Su-25 FC - Landing Gear Emergency - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+> For DCS/simulation use only. Not for real-world aviation.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - Su-25A Emergency | https://flightchecklist.app/dcs/su-25a/emergency - "Hydraulic Failure" card (emergency gear extension, emergency brake, approach-speed margin) | Emergency gear-extension path and braking after a hydraulic/gear problem. | paraphrased |
+
+## Recognition Cues
+
+- Gear fails to extend or indicate down-and-locked on the normal system.
+- Hydraulic pressure low/zero (the usual cause of a gear-extension problem).
+- Unsafe or disagreeing gear indications on approach.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Confirm the gear problem and check hydraulic pressure. | FLIGHT Checklist, Hydraulic Failure | paraphrased |
+| 2 | Use the emergency gear extension if the gear will not lower normally. | FLIGHT Checklist, Hydraulic Failure | paraphrased |
+| 3 | Plan for the emergency brake system, since normal braking may be lost. | FLIGHT Checklist, Hydraulic Failure | paraphrased |
+| 4 | Add roughly 20-30 km/h to the approach speed for the degraded configuration. | FLIGHT Checklist, Hydraulic Failure | paraphrased |
+| 5 | Land promptly at a suitable, long runway and use emergency braking as needed. | FLIGHT Checklist, Hydraulic Failure | paraphrased |
+
+## Decision Points
+
+- Emergency extension succeeds: land normally but expect degraded braking.
+- Gear will not lock down: choose the longest available runway and plan for a slide/minimum-damage landing.
+- Combined with other damage or fire: weigh a landing against ejection.
+
+## DCS Notes
+
+- FC-level module: use the emergency gear-extension and emergency-brake keybinds; verify them before flight.
+- Loss of hydraulics affects gear, flaps, and wheel brakes together, hence the extra approach-speed margin and emergency braking.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Gear won't extend | Check hyd pressure; emergency gear extension; plan emergency brake; +20-30 km/h approach; long runway. | FLIGHT Checklist, Hydraulic Failure | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- The Su-25A FLIGHT Checklist folds gear emergencies into the Hydraulic Failure card rather than a standalone gear card; steps here are drawn from that card. Not yet DCS sim-tested.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first with paraphrased emergency gear-extension/braking steps from the verified FLIGHT Checklist Su-25A Hydraulic Failure card. | paraphrased |

@@ -1,62 +1,67 @@
 ---
 module: f-15c-fc
 title: Engine Fire / Failure
+category: Emergency
 status: source-located
+severity: critical
+source_level: systems-only
 last_reviewed: 2026-07-07
+reviewers: ["Research"]
 ---
 
 # Engine Fire / Failure
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+The F-15C is a Flaming Cliffs (simplified-avionics) module. It is twin-engine (two Pratt & Whitney F100 turbofans). **No dedicated engine-fire or engine-failure emergency procedure was found in the official DCS F-15C or Flaming Cliffs 3 flight manuals** — those manuals are systems/tactics references and do not include an emergency-procedures chapter. The checklist below is general twin-engine airmanship, not module-sourced switchology, so this page is held at `source-located`.
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Keep aircraft controlled and away from terrain. | Memory item |
-| 2 | Jettison stores if needed for controllability or landing weight. | Immediate |
-| 3 | Use FC keybinds for restart, gear, flaps, airbrake, and ejection as applicable. | Short |
-| 4 | Recover to nearest suitable field or eject if control is lost. | Managed |
+## Quick Checklist (general airmanship - not module-sourced)
+
+| Step | Action | Source |
+|---:|---|---|
+| 1 | Fly the aircraft first; on an asymmetry, use rudder to hold heading. | General airmanship (unsourced) |
+| 2 | Retard or shut the affected engine if fire/failure is identified. | General airmanship (unsourced) |
+| 3 | Jettison stores if you cannot hold airspeed/altitude single-engine. | General airmanship (unsourced) |
+| 4 | Recover to the nearest suitable field, or eject if control is lost. | General airmanship (unsourced) |
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Thrust asymmetry, RPM/temperature rollback, or fire on one engine.
+- The F-15 is historically noted as difficult to fly on a single engine because both engines sit close together; expect a strong yaw/roll couple. (DCS F-15C Flight Manual, history section)
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Controllable single-engine vs. departing: hold with rudder or commit to ejection.
+- Recover vs. continue: with simplified FC systems there is no modeled restart drill, so treat a failed engine as a recovery/land decision.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| F-15C FC - Engine Fire / Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| F-15C FC - Engine Fire / Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| F-15C FC - Engine Fire / Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Verified F-15C DCS controls: landing gear raise/lower [G], flaps [F], wheel brakes [W], ground steering with rudder [X]/[Z]. (DCS F-15C Flight Manual, Takeoff/Landing tutorial)
+- The FC flight model redistributes control to available surfaces to stay flyable after a system failure "if at all possible"; this is described for the airframe generally, not as a pilot procedure. (DCS F-15C Flight Manual, development/history section)
+- No modeled engine fire handle, fire-extinguisher step, or documented airstart procedure exists in the FC manuals; do not invent one.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| DCS F-15C Eagle Flight Manual (Eagle Dynamics / Belsimtek) | Systems, Takeoff/Landing tutorial, history/development sections | Confirms twin-F100 layout, single-engine difficulty note, and normal gear/flap/brake controls. Does NOT contain an engine-fire or engine-failure procedure. | source-located |
+| DCS: Flaming Cliffs 3 Flight Manual (Eagle Dynamics) | Full manual | Cross-checked for an emergency-procedures chapter; none present for the F-15C. | source-located |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Primary gap: no official emergency-procedure source for F-15C engine fire or failure. A widely quoted airstart figure ("~40 s / lose ~1,200 ft at 125 KIAS / not above 20,000 ft") was searched for and could NOT be verified in either official manual, so it is deliberately excluded.
+- Candidate future sources: a DCS User Files F-15C emergency kneeboard, if one is published and verifiable, or developer notes on the FC engine model.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Engine fire/failure | Fly first; rudder for asymmetry; shut affected engine; stores as needed; recover or eject. | General airmanship (unsourced) | source-located |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Research | Verified official F-15C and FC3 manuals contain no engine-fire/failure procedure; rewrote page to reflect the real gap; kept status source-located. | source-located |
