@@ -1,63 +1,68 @@
 ---
 module: f-4e
 title: Engine Fire / Failure
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Research"]
 ---
 
 # Engine Fire / Failure
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
-
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+Compact simulator checklist for an engine fire/overheat or a single-engine failure in the twin-J79 F-4E. Confirm the affected engine before securing anything.
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Fire or overheat warning light, trailing vapor, or a confirmed fire (Heatblur F-4E, In-Flight, "Engine Fire or Overheat During Flight").
+- The fire/overheat detector can be verified with the fire test button.
+- Loss of thrust or yaw toward the failed side for a plain failure.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Fly the aircraft and hold at least 300 knots minimum with one engine. | Heatblur F-4E, In-Flight, "Single Engine Failure" | paraphrased |
+| 2 | On a fire/overheat indication, reduce the affected throttle toward IDLE and press the fire test button to confirm. | Heatblur F-4E, In-Flight, "Engine Fire or Overheat During Flight" | paraphrased |
+| 3 | If the warning persists, secure the affected engine: generator OFF, throttle OFF, engine master switch OFF on that side. | Heatblur F-4E, In-Flight, "Engine Fire or Overheat During Flight" | paraphrased |
+| 4 | Extend the air-refuel switch and avoid turns toward the bad engine. | Heatblur F-4E, In-Flight, "Engine Fire or Overheat During Flight" | paraphrased |
+| 5 | Do not attempt to restart the bad (fire-affected) engine. | Heatblur F-4E, In-Flight (caution) | paraphrased |
+| 6 | If the fire persists, eject; if it ceases, fly a single-engine landing. | Heatblur F-4E, In-Flight, "Engine Fire or Overheat During Flight" | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Fire confirmed vs suspected false indication (use the fire test).
+- Fire persists after securing the engine -> eject rather than continue.
+- Failure without fire -> consider an airstart (see [Air Restart](./air-restart.md)) before committing to a single-engine recovery.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| F-4E Phantom II - Engine Fire / Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| F-4E Phantom II - Engine Fire / Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| F-4E Phantom II - Engine Fire / Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Fire/overheat detection and the fire test button are modeled; the telelight/master caution annunciates most warnings.
+- Securing an engine also drops that side's generator and hydraulic pump; expect associated electrical/hydraulic effects.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Heatblur F-4E Manual | Emergency Procedures > In-Flight: "Engine Fire or Overheat During Flight", "Single Engine Failure" | Immediate actions, secure sequence, and single-engine speed. | paraphrased |
+| Heatblur F-4E Manual | Systems > Emergency: fire/overheat detector and test | Recognition and confirmation of the indication. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- None found. DCS sim-test of the current version still required before promotion beyond paraphrased.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Engine fire/overheat | Affected throttle IDLE; fire test; if it persists gen/throttle/master OFF that side; probe EXTEND; no restart; hold 300 kt; eject if fire persists else single-engine land. | Heatblur F-4E, In-Flight | paraphrased |
+| Single-engine failure | Hold 300 kt minimum; airstart if no fire; land as soon as practical. | Heatblur F-4E, In-Flight | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+- 2026-07-07: Rewrote from starter template to checklist-first, paraphrased from the Heatblur F-4E manual (In-Flight + Emergency systems). Status paraphrased; DCS sim-test pending.

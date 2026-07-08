@@ -51,12 +51,12 @@ Use the shared family flow map until a module-specific cockpit diagram is added:
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+- Module source registry: [sources.md](../sources.md)
+- Located, not yet read: official DCS: MB-339 manual (IndiaFoxtEcho) models hydraulics and an emergency brake, so emergency gear extension is likely documented; no machine-readable step text obtained this pass (2026-07-07). Not on Chuck's Guides or FLIGHT Checklist.
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+Status held at `source-located`: no verified source with readable emergency gear-extension step text was obtained, so no paraphrased steps were authored. Read the official manual gear-emergency section for the exact procedure.
 
 ## Review Log
 

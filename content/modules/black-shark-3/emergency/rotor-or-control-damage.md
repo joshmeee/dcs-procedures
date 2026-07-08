@@ -1,63 +1,74 @@
 ---
 module: black-shark-3
 title: Rotor / Control Damage
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Sourcing"]
 ---
 
 # Rotor / Control Damage
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Lower collective / preserve rotor RPM. | Memory item |
-| 2 | Establish safe attitude and airspeed for recovery. | Immediate |
-| 3 | Confirm engine, rotor, warning, and control cues. | Immediate |
-| 4 | Decide: restart, autorotate, land immediately, or RTB. | Short |
-| 5 | Communicate intentions and prepare landing area. | Managed |
+Provide a compact simulator checklist for rotor/drive stress (overtorque/overspeed) and degraded flight-control cases on the Ka-50. The closest modeled, source-backed procedure is the overtorque/overspeed response; battle damage to rotor/control surfaces is otherwise a handling-and-land-immediately problem.
 
-## Recognition Cues
+## Status
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
-
-## Decision Points
-
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| Black Shark 3 - Rotor / Control Damage - Control | First action? | Fly the aircraft and preserve controllability. |
-| Black Shark 3 - Rotor / Control Damage - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Black Shark 3 - Rotor / Control Damage - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Status: `paraphrased`
+- Source level: `cross-check`
+- DCS tested: no
+- Operational export: not ready; exact source locators and DCS test required
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - Ka-50 Emergency | "Overtorque / Overspeed" checklist | Sim-use overtorque/overspeed response and rotor-RPM target. | paraphrased |
+| Chuck's Guide - DCS Ka-50 | Part 8 - Engines & Ancillary Systems | Torque/rotor-RPM gauges and limits context. | section locator verified; body not extracted |
 
-## Conflicts / Open Questions
+## Recognition Cues
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Torque or rotor-RPM exceedance indication; abnormal vibration or noise.
+- Degraded or asymmetric control response after damage; uncommanded pitch/roll tendencies.
+- Note: the Ka-50 coaxial layout has no tail rotor, so anti-torque failure does not apply.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Reduce collective immediately to lower torque. | FLIGHT Checklist, Overtorque / Overspeed | paraphrased |
+| 2 | Reduce throttle/engine setting as needed to bring parameters back into limits. | FLIGHT Checklist, Overtorque / Overspeed | paraphrased |
+| 3 | Verify engine parameters return within limits. | FLIGHT Checklist, Overtorque / Overspeed | paraphrased |
+| 4 | Confirm rotor RPM settles in the normal band (roughly 95-100%). | FLIGHT Checklist, Overtorque / Overspeed | paraphrased |
+| 5 | Land promptly for inspection. | FLIGHT Checklist, Overtorque / Overspeed | paraphrased |
+
+## Decision Points
+
+- Parameters recoverable within limits versus continued exceedance (land immediately).
+- Controllability retained after damage versus degrading toward loss of control (ejection criteria).
+- Nearest suitable landing area versus continuing on a damaged rotor/drive system.
+
+## Notes / Cautions
+
+- The rotor-RPM band and torque limits above are community sim-use figures; confirm against the module manual and DCS testing before export.
+- For actual rotor/control battle damage with no dedicated checklist, prioritize control, minimize load (reduce collective and speed), and land immediately.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Citation | Status |
+|---|---|---|---|
+| Overtorque / overspeed | Reduce collective; reduce throttle; verify parameters in limits; confirm rotor RPM ~95-100%; land promptly. | FLIGHT Checklist, Overtorque / Overspeed | paraphrased |
+| Rotor/control damage | Minimize collective and speed; keep it controllable; land immediately; eject if control is lost. | FLIGHT Checklist, Ka-50 Emergency | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Sourcing | Rewrote checklist-first; paraphrased from verified FLIGHT Checklist Ka-50 overtorque/overspeed sequence; noted coaxial has no tail rotor. | paraphrased |

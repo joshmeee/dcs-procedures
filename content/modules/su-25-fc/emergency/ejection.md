@@ -1,62 +1,65 @@
 ---
 module: su-25-fc
 title: Ejection
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Ejection
 
-For DCS/simulation use only. Not for real-world aviation.
-
-## Quick Checklist
-
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Keep aircraft controlled and away from terrain. | Memory item |
-| 2 | Jettison stores if needed for controllability or landing weight. | Immediate |
-| 3 | Use FC keybinds for restart, gear, flaps, airbrake, and ejection as applicable. | Short |
-| 4 | Recover to nearest suitable field or eject if control is lost. | Managed |
-
-## Recognition Cues
-
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
-
-## Decision Points
-
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| Su-25 FC - Ejection - Control | First action? | Fly the aircraft and preserve controllability. |
-| Su-25 FC - Ejection - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Su-25 FC - Ejection - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+> For DCS/simulation use only. Not for real-world aviation.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - Su-25A Emergency | https://flightchecklist.app/dcs/su-25a/emergency - "Ejection" card | Pre-ejection conditioning (speed/attitude/altitude) and the ejection action sequence. | paraphrased |
+
+## Recognition Cues
+
+- Loss of control that cannot be recovered.
+- Fire that keeps spreading after the engine is secured.
+- Dual flameout with no safe landing option, or imminent terrain impact.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | If time allows, reduce airspeed below ~900 km/h to improve ejection survivability. | FLIGHT Checklist, Ejection | paraphrased |
+| 2 | Set the wings level and the aircraft as upright as possible. | FLIGHT Checklist, Ejection | paraphrased |
+| 3 | If able, climb above ~100 m AGL to give the seat/chute working altitude. | FLIGHT Checklist, Ejection | paraphrased |
+| 4 | Pull the canopy jettison handle. | FLIGHT Checklist, Ejection | paraphrased |
+| 5 | Pull the ejection handle firmly and let the seat fire. | FLIGHT Checklist, Ejection | paraphrased |
+| 6 | After landing, clear the aircraft. | FLIGHT Checklist, Ejection | paraphrased |
+
+## Decision Points
+
+- Eject before the situation becomes unrecoverable; do not trade survivable altitude for a doomed save.
+- Level, upright, and (if possible) above ~100 m AGL before pulling.
+- When in doubt at low altitude with lost control, eject immediately rather than conditioning further.
+
+## DCS Notes
+
+- FC-level module: ejection is a keybind (commonly the triple-tap ejection command); bind and confirm it before flight.
+- Very low-altitude or inverted ejections are marginal in the DCS model; condition the parameters when time allows, but do not wait past the safe window.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Unrecoverable / spreading fire | If time: <900 km/h, wings level, >100 m AGL; jettison canopy; pull ejection handle; clear aircraft after landing. | FLIGHT Checklist, Ejection | paraphrased |
+| Low-altitude loss of control | Eject now, level if you can; do not keep fighting a lost aircraft near the ground. | FLIGHT Checklist, Ejection | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- No conflicts found. Exact minimum survivable ejection envelope not yet DCS sim-tested for this page.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first with paraphrased steps from the verified FLIGHT Checklist Su-25A Ejection card. | paraphrased |

@@ -1,63 +1,73 @@
 ---
 module: mig-21bis
 title: Engine Fire / Failure
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: single-source
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Engine Fire / Failure
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
+
+Compact sim-use checklist for a fire indication or engine failure on the single-engine MiG-21bis. Paraphrased from a DCS-specific sim-use source; not primary-source-checked.
 
 ## Quick Checklist
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+| Step | Action | Source |
+|---:|---|---|
+| 1 | Fly the jet first: hold attitude and airspeed, confirm the indication is real. | FLIGHT Checklist, MiG-21bis Emergency (Engine Fire) |
+| 2 | Throttle of the affected engine to OFF. | FLIGHT Checklist, MiG-21bis Emergency (Engine Fire) |
+| 3 | Close the fuel shutoff. | FLIGHT Checklist, MiG-21bis Emergency (Engine Fire) |
+| 4 | Activate the fire extinguisher. | FLIGHT Checklist, MiG-21bis Emergency (Engine Fire) |
+| 5 | If the fire persists or control is lost, eject. | FLIGHT Checklist, MiG-21bis Emergency (Engine Fire) |
+| 6 | If control is retained, declare MAYDAY and squawk 7700. | FLIGHT Checklist, MiG-21bis Emergency (Engine Fire) |
+
+For a flameout without fire, treat it as an air restart: see [Air Restart](./air-restart.md).
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Fire warning, engine-bay fire indication, or visible flame/smoke.
+- Rapid RPM/EGT divergence, thrust loss, or abnormal engine noise/vibration.
+- Confirm the fire indication before committing to shutdown and extinguisher use.
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Fire indication confirmed vs. suspected false warning.
+- Fire clears after shutdown/extinguisher or continues.
+- Control retained (recover and land) vs. control lost or fire spreading (eject).
+- The MiG-21 glides poorly; decide early between restart attempt, forced landing, and ejection.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| MiG-21bis - Engine Fire / Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| MiG-21bis - Engine Fire / Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| MiG-21bis - Engine Fire / Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Single-engine airframe: shutting down the affected engine leaves the jet a glider. Manage energy immediately.
+- Keybind the fire extinguisher and fuel shutoff before flying so they are reachable under stress.
+- Poor glide ratio means an early decision-to-eject altitude is safer than a late one.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - MiG-21bis Emergency | https://flightchecklist.app/dcs/mig-21bis/emergency - Engine Fire card | Sim-use immediate-action sequence. | paraphrased |
+| Chuck's Guide - DCS MiG-21bis | https://chucksguides.com/aircraft/dcs/mig-21bis/ - Powerplant System / engine sections | Systems terminology and cockpit context (image-based guide; exact step text not extracted). | source-located |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Exact primary-source (ED manual / Chuck's Guide) locators for switchology not yet extracted; image-based sources not machine-readable.
+- Needs DCS version sim-test notes.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Engine fire | Confirm fire; affected throttle OFF; fuel shutoff OFF; fire extinguisher ACTIVATE; eject if it persists; else MAYDAY + squawk 7700. | FLIGHT Checklist, MiG-21bis Emergency | paraphrased |
+| Fire persists / control lost | Eject before the jet departs controlled flight; poor glide gives little margin. | FLIGHT Checklist, MiG-21bis Emergency | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first from verified FLIGHT Checklist sim-use source. | paraphrased |

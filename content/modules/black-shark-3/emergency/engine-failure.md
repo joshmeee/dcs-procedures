@@ -1,63 +1,76 @@
 ---
 module: black-shark-3
 title: Engine Failure
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Sourcing"]
 ---
 
 # Engine Failure
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Lower collective / preserve rotor RPM. | Memory item |
-| 2 | Establish safe attitude and airspeed for recovery. | Immediate |
-| 3 | Confirm engine, rotor, warning, and control cues. | Immediate |
-| 4 | Decide: restart, autorotate, land immediately, or RTB. | Short |
-| 5 | Communicate intentions and prepare landing area. | Managed |
+Provide a compact simulator checklist for a Ka-50 engine failure, covering single-engine loss and the transition to autorotation if both engines fail.
 
-## Recognition Cues
+## Status
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
-
-## Decision Points
-
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| Black Shark 3 - Engine Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| Black Shark 3 - Engine Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Black Shark 3 - Engine Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Status: `paraphrased`
+- Source level: `cross-check`
+- DCS tested: no
+- Operational export: not ready; exact source locators and DCS test required
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - Ka-50 Emergency | "Dual Engine Failure - Autorotation" checklist | Dual-engine loss sequence and glide/land logic. | paraphrased |
+| Chuck's Guide - DCS Ka-50 | Part 8 - Engines & Ancillary Systems; Part 11 - Autorotation | Engine-system context and autorotation flow. | section locator verified; body not extracted |
 
-## Conflicts / Open Questions
+## Recognition Cues
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- One engine rolling back or dead: asymmetric engine parameters, caution/warning indication, reduced available power.
+- Rotor RPM sagging under load if remaining power is insufficient for the current collective demand.
+- Both engines failing: rapid RPM decay and developing sink (transition to autorotation).
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Identify and confirm the failed engine from engine instruments and warnings. | Chuck's Guide, Engines & Ancillary Systems | section locator |
+| 2 | If one engine remains, reduce collective demand to what the good engine can sustain and preserve rotor RPM. | Chuck's Guide, Engines & Ancillary Systems | paraphrased (systems-grounded) |
+| 3 | Fly the aircraft on the remaining engine; the coaxial design needs no anti-torque correction for the asymmetry. | FLIGHT Checklist, Ka-50 Emergency | paraphrased |
+| 4 | If both engines fail, lower the collective fully and enter autorotation. | FLIGHT Checklist, Dual Engine Failure - Autorotation | paraphrased |
+| 5 | Choose the nearest suitable landing area and land as soon as practical. | FLIGHT Checklist, Ka-50 Emergency | paraphrased |
+
+## Decision Points
+
+- Single-engine power available versus total power loss (drives fly-on versus autorotate).
+- Restart attempt worth the altitude/workload, versus committing to a landing.
+- Nearest suitable landing option versus continuing the mission on one engine.
+- Continued recovery versus ejection if the aircraft becomes uncontrollable.
+
+## Notes / Cautions
+
+- A dedicated single-engine-failure (non-fire) checklist was not separately located; the single-engine steps here are grounded in the engine-system reference and general Ka-50 sim behavior, and are marked accordingly. The dual-engine path is grounded in the FLIGHT Checklist autorotation sequence.
+- For a fire on one engine, use [Fire](./fire.md) rather than this page.
+- Confirm all steps against the module manual and DCS testing before export.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Citation | Status |
+|---|---|---|---|
+| One engine failed | Confirm affected engine; reduce collective to sustainable power; fly on remaining engine; land as soon as practical. | Chuck's Guide, Engines section | paraphrased |
+| Both engines failed | Collective full down; autorotate (see Autorotation card). | FLIGHT Checklist, Dual Engine Failure - Autorotation | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Sourcing | Rewrote checklist-first; paraphrased dual-engine path from FLIGHT Checklist, single-engine path grounded in Chuck's engine-system section (locator verified). | paraphrased |

@@ -50,12 +50,12 @@ Use the shared family flow map until a module-specific cockpit diagram is added:
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+- Module source registry: [sources.md](../sources.md)
+- No verified emergency-gear-extension source located for the MiG-15bis airframe this pass (2026-07-07). FLIGHT Checklist's "Forced Landing" card includes a gear-down/3-green check but no emergency-extension procedure; Chuck's Guide does not list one.
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+Status held at `source-located`: the emergency (pneumatic/emergency-air) gear-extension sequence is not covered by any verified source found this pass. In FC, gear is keybind-actuated; confirm whether an emergency-extension is modeled at all before authoring steps.
 
 ## Review Log
 

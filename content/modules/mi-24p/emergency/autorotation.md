@@ -1,63 +1,73 @@
 ---
 module: mi-24p
 title: Autorotation
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Autorotation
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+![Rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Lower collective / preserve rotor RPM. | Memory item |
-| 2 | Establish safe attitude and airspeed for recovery. | Immediate |
-| 3 | Confirm engine, rotor, warning, and control cues. | Immediate |
-| 4 | Decide: restart, autorotate, land immediately, or RTB. | Short |
-| 5 | Communicate intentions and prepare landing area. | Managed |
+## Purpose
+
+Total power loss (both engines) or drivetrain failure in the Mi-24P Hind. The goal is to trade rotor energy for a survivable descent and cushioned touchdown.
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Rapid main rotor RPM (NR) decay with loss of both engine power indications.
+- Sinking/yaw with reduced or absent torque; low-rotor warning.
+- Nose-drop tendency and reduced control authority if NR is allowed to bleed.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Lower the collective immediately to preserve main rotor RPM (NR). | FLIGHT Checklist, Mi-24P Engine Failure / Autorotation | paraphrased |
+| 2 | Establish the autorotative descent and trim the aircraft. | FLIGHT Checklist, Mi-24P Engine Failure / Autorotation | paraphrased |
+| 3 | Declare a MAYDAY. | FLIGHT Checklist, Mi-24P Engine Failure / Autorotation | paraphrased |
+| 4 | Select an into-wind landing area. | FLIGHT Checklist, Mi-24P Engine Failure / Autorotation | paraphrased |
+| 5 | Hold roughly 150 km/h through the descent. | FLIGHT Checklist, Mi-24P Engine Failure / Autorotation | paraphrased |
+| 6 | Begin the flare near 75 m AGL to arrest speed and rate of descent. | FLIGHT Checklist, Mi-24P Engine Failure / Autorotation | paraphrased |
+| 7 | Raise collective at about 3-4 m to cushion the touchdown. | FLIGHT Checklist, Mi-24P Engine Failure / Autorotation | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Both engines lost vs. single-engine failure. Single-engine failure normally means fly-away on the remaining engine, not autorotation ([Engine Failure](./engine-failure.md)).
+- Sufficient altitude/airspeed to reach a prepared area vs. commit to the nearest open, into-wind ground.
+- Flare timing: too early bleeds NR and airspeed high; too late leaves no cushion.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| Mi-24P Hind - Autorotation - Control | First action? | Fly the aircraft and preserve controllability. |
-| Mi-24P Hind - Autorotation - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Mi-24P Hind - Autorotation - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- The Hind is heavy; NR is easy to lose if the collective is not lowered promptly. Preserve rotor RPM first, everything else second.
+- Values above are the community sim-use targets from FLIGHT Checklist and have not been DCS-version tested for this page.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - Mi-24P Hind Emergency | "Engine Failure / Autorotation" 7-step card | Primary paraphrase source for the sequence and target values. | paraphrased |
+| Chuck's Guide - DCS Mi-24P | Part 10 - Autorotation | Secondary cross-check for autorotation concept and Hind-specific systems. | source-checked (topic) |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Exact flare altitude and touchdown-cushion height should be confirmed against the ED manual and a DCS test before promotion beyond `paraphrased`.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Dual power loss | Collective DOWN; establish autorotation; ~150 km/h; MAYDAY; into-wind area; flare ~75 m; cushion ~3-4 m. | FLIGHT Checklist, Mi-24P Autorotation | paraphrased |
+| Low rotor RPM | Lower collective further to recover NR before any flare. | FLIGHT Checklist, Mi-24P Autorotation | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first from verified FLIGHT Checklist sequence; cross-checked Chuck's Guide. | paraphrased |

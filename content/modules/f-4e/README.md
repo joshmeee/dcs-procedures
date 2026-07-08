@@ -30,4 +30,4 @@ For DCS/simulation use only. Not for real-world aviation.
 
 ## Review State
 
-This module has a starter procedure set generated from the research handoff. Tier 1 procedures should be expanded first with module manual citations, community cross-checks, and DCS sim test notes.
+All five procedures are now `paraphrased` from the official Heatblur F-4E developer manual with cited locators; see [sources.md](./sources.md) and [AUDIT.md](./AUDIT.md). Next step for all: DCS sim-test notes before any promotion beyond `paraphrased`.

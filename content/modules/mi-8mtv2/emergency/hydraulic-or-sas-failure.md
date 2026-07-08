@@ -1,63 +1,73 @@
 ---
 module: mi-8mtv2
 title: Hydraulic / SAS Failure
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Hydraulic / SAS Failure
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+![Rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Lower collective / preserve rotor RPM. | Memory item |
-| 2 | Establish safe attitude and airspeed for recovery. | Immediate |
-| 3 | Confirm engine, rotor, warning, and control cues. | Immediate |
-| 4 | Decide: restart, autorotate, land immediately, or RTB. | Short |
-| 5 | Communicate intentions and prepare landing area. | Managed |
+## Purpose
+
+Loss of hydraulic boost (and/or stability augmentation, SAS) in the Mi-8MTV2. Expect heavier controls and reduced stability; fly smoothly and land on a full-length surface.
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Hydraulic pressure warning or gauge low/zero.
+- Noticeably increased control forces; stiffer stick and pedals.
+- With SAS degraded: less damping, more pilot-induced oscillation tendency.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Check the hydraulic pressure gauge to confirm the failure. | FLIGHT Checklist, Mi-8MTV2 Hydraulic Failure | paraphrased |
+| 2 | Expect increased control forces. | FLIGHT Checklist, Mi-8MTV2 Hydraulic Failure | paraphrased |
+| 3 | Reduce speed and avoid abrupt inputs. | FLIGHT Checklist, Mi-8MTV2 Hydraulic Failure | paraphrased |
+| 4 | Plan a landing on a full-length area. | FLIGHT Checklist, Mi-8MTV2 Hydraulic Failure | paraphrased |
+| 5 | If crewed, have the second pilot assist on the dual controls. | FLIGHT Checklist, Mi-8MTV2 Hydraulic Failure | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Main vs. backup hydraulic system: the Mi-8 has redundancy; confirm which system is lost before assuming full manual reversion.
+- SAS failure alone (fly smoothly, small inputs) vs. hydraulic boost loss (heavy controls): they are different failures with overlapping technique.
+- Full-length running landing vs. hover set-down: heavy controls favor a shallow running landing.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| Mi-8MTV2 - Hydraulic / SAS Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| Mi-8MTV2 - Hydraulic / SAS Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Mi-8MTV2 - Hydraulic / SAS Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- The FLIGHT Checklist source covers hydraulic failure; SAS-specific steps below are general technique, not from that source (see Open Questions).
+- Make small, smooth, anticipated inputs; large sharp inputs are hard to arrest without boost or with SAS off.
+- Community sim-use sequence; not DCS-version tested on this page.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - Mi-8MTV2 Emergency | "Hydraulic Failure" 6-step card | Primary paraphrase source for the hydraulic sequence. | paraphrased |
+| Chuck's Guide - DCS Mi-8MTV2 | Part 8 - Hydraulic System | Secondary cross-check for system layout and redundancy. | source-checked (topic) |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- SAS-failure handling is not covered by the FLIGHT source; needs a dedicated locator from the ED manual or Chuck's SAS/autopilot section before its steps are promoted.
+- Confirm main vs. backup hydraulic redundancy behavior in the DCS model.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Hydraulic loss | Confirm on gauge; expect heavy controls; slow down; smooth inputs; full-length landing; crew assist. | FLIGHT Checklist, Mi-8MTV2 Hydraulic Failure | paraphrased |
+| SAS failure | Fly manually, small smooth inputs; treat as reduced stability. | General technique (source pending) | source-located |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first; hydraulic steps from verified FLIGHT card; flagged SAS steps as source-pending. | paraphrased |

@@ -51,12 +51,12 @@ Use the shared family flow map until a module-specific cockpit diagram is added:
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+- Module source registry: [sources.md](../sources.md)
+- Partial only: FLIGHT Checklist's MiG-15bis "Forced Landing" card includes a "gear down, check 3 green lights" step, but no verified source describes the emergency (pneumatic/emergency-air) gear-extension procedure for this module (2026-07-07 research pass).
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+Status held at `source-located`: the emergency gear-extension sequence is not covered by any verified source found this pass. Needs the ED manual or a DCS-specific checklist that documents the emergency-air gear blowdown before authoring steps.
 
 ## Review Log
 

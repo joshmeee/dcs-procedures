@@ -9,17 +9,19 @@ last_reviewed: 2026-07-07
 
 For DCS/simulation use only. Not for real-world aviation.
 
-## Source Queue
+## Verified Sources
 
-| Source type | Use | Status |
-|---|---|---|
-| Official DCS module manual / guide | Primary switchology and modeled limits | source-located |
-| Chuck's Guide, if available | Cross-check for DCS-specific cockpit flow | source-located |
-| Eagle Dynamics forum posts | Clarify modeled behavior, patches, and known limitations | source-located |
-| Developer documentation / forum posts | Module-specific implementation detail | source-located |
-| DCS user files and community checklists | Cross-check kneeboard-friendly procedure shape | source-located |
-| Hoggit / Reddit / Discord-derived discussions | Triage conflicts and common pilot failure modes | source-located |
-| YouTube tutorials and training clips | Visual cue validation and cockpit locator references | source-located |
+| Source | URL | Coverage | Reliability | Confidence |
+|---|---|---|---|---|
+| DCS World Su-25T Flight Manual (Eagle Dynamics) | https://www.digitalcombatsimulator.com/upload/iblock/61b/DCS%20World%20Su-25T%20Flight%20Manual%20EN.pdf | Official module manual: systems, engine/limits, checklists. URL resolves (2.6 MB image-based PDF; text layer not fetch-extractable, so cited as primary reference, content corroborated below). | Official / primary | Medium (resolves; content not text-verified via fetch) |
+| Mike Polinowski - DCS Su-25T Frogfoot notes | https://mpolinowski.github.io/docs/Development/Misc/1980-01-02--dcs-su-25-t/1980-01-02/ | DCS-specific engine-fire behavior (burning engine must be shut down or fuel tanks explode; engine-off keybind RShift+End), hydraulics degrade below ~50% (prioritize gear over flaps). | Community notes | Cross-check (verified readable) |
+| FLIGHT Checklist Su-25T | https://flightchecklist.app/dcs/su-25t | Startup/ramp checklist only (18 phases, 172 checks). Confirmed to contain NO emergency/abnormal procedures. | Checklist site | Not applicable for emergencies |
+
+## Notes on Excluded / Blocked Sources
+
+- Chuck's Guides has no dedicated Su-25T guide (Chuck did not cover Flaming Cliffs / FC-fidelity aircraft). Do not cite a Chuck Su-25T guide; it does not exist.
+- FLIGHT Checklist Su-25T page verified to be startup-only; excluded as an emergency source.
+- The ED Su-25 (Flaming Cliffs) manual is a related but distinct airframe from the Su-25T; not used here.
 
 ## Conflict Policy
 

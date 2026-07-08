@@ -1,62 +1,73 @@
 ---
 module: j-11-fc
 title: Flight Control Damage
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: single-source
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Flight Control Damage
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Keep aircraft controlled and away from terrain. | Memory item |
-| 2 | Jettison stores if needed for controllability or landing weight. | Immediate |
-| 3 | Use FC keybinds for restart, gear, flaps, airbrake, and ejection as applicable. | Short |
-| 4 | Recover to nearest suitable field or eject if control is lost. | Managed |
+Compact sim checklist for degraded flight control on the J-11A (shared Su-27 flight model), including use of Direct Control mode after a fly-by-wire failure.
+
+## Status
+
+- Status: `paraphrased`
+- Source level: `single-source` (official Su-27 Flaming Cliffs manual, shared flight model)
+- DCS tested: no
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Sluggish, wrong, or uncommanded pitch/roll/yaw response; control damage from battle or overstress.
+- Fly-by-wire system failure indication or loss of normal augmented handling.
+
+## Quick Checklist
+
+| Step | Action | Source | Verification |
+|---:|---|---|---|
+| 1 | Fly the aircraft; unload and keep it away from terrain; reduce speed/AoA to whatever the airframe still accepts. | general airmanship | paraphrased |
+| 2 | Jettison stores if needed to help controllability or reduce landing weight. | general airmanship | paraphrased |
+| 3 | If the fly-by-wire system has failed, switch to Direct Control mode with the [S] key. | Su-27 FC manual, Direct control switch | paraphrased |
+| 4 | Expect degraded handling in Direct Control: reduced pitch stability, low aerodynamic damping, and increased longitudinal (pitch) stick sensitivity - make small, smooth inputs. | Su-27 FC manual, Direct control switch | paraphrased |
+| 5 | Cross-check the Direct-Control on/off state (switch on the left panel); press [S] again to toggle it off if normal control is restored. | Su-27 FC manual, Direct control switch | paraphrased |
+| 6 | Recover to the nearest suitable field with a shallow, stabilized approach; eject if control is not maintainable (see [ejection.md](./ejection.md)). | general airmanship | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Normal (augmented) control available vs. Direct Control mode required.
+- Aircraft controllable enough to recover vs. commit to ejection.
+- Stores jettison to improve handling / reduce weight.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| J-11 FC - Flight Control Damage - Control | First action? | Fly the aircraft and preserve controllability. |
-| J-11 FC - Flight Control Damage - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| J-11 FC - Flight Control Damage - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Direct Control mode ([S]) is the same control used to perform Pugachev's Cobra; in an emergency it means the stability augmentation is gone, so treat pitch inputs gently.
+- This is a Flaming-Cliffs-level model: expect simplified damage modeling and no detailed FBW-reconfiguration switchology.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| DCS: Su-27 Flaming Cliffs Flight Manual (official) | Cockpit Instruments - Direct control switch ([S] key), handling characteristics | FBW-failure fallback and degraded-handling cautions | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- No conflict found. J-11A-specific behavior assumed equal to Su-27 (shared FM); needs DCS test.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| FBW failure / control damage | Unload, slow down; jettison if needed; [S] = Direct Control; small smooth pitch inputs (low damping); recover or eject. | Su-27 FC manual (Direct control) | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote from Su-27 FC manual Direct Control mode; promoted to paraphrased (shared FM). | paraphrased |

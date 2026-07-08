@@ -1,26 +1,28 @@
 ---
 module: mig-15bis-fc
-title: MiG-15bis FC Sources
-status: source-located
+title: MiG-15bis FC Source Registry
+status: paraphrased
 last_reviewed: 2026-07-07
 ---
 
-# MiG-15bis FC Sources
+# MiG-15bis FC Source Registry
 
 For DCS/simulation use only. Not for real-world aviation.
 
-## Source Queue
+The Flaming Cliffs MiG-15bis is a simplified variant of the full-fidelity DCS MiG-15bis (same airframe, reduced clickable-cockpit switchology). Airframe-level emergency logic is shared; module-specific switch steps do not apply. This registry tracks verified sources; it is not a license to copy source text.
 
-| Source type | Use | Status |
-|---|---|---|
-| Official DCS module manual / guide | Primary switchology and modeled limits | source-located |
-| Chuck's Guide, if available | Cross-check for DCS-specific cockpit flow | source-located |
-| Eagle Dynamics forum posts | Clarify modeled behavior, patches, and known limitations | source-located |
-| Developer documentation / forum posts | Module-specific implementation detail | source-located |
-| DCS user files and community checklists | Cross-check kneeboard-friendly procedure shape | source-located |
-| Hoggit / Reddit / Discord-derived discussions | Triage conflicts and common pilot failure modes | source-located |
-| YouTube tutorials and training clips | Visual cue validation and cockpit locator references | source-located |
+## Verified Sources
+
+| Source | URL | Coverage | Reliability | Confidence |
+|---|---|---|---|---|
+| FLIGHT Checklist - MiG-15bis Emergency | https://flightchecklist.app/dcs/mig-15bis/emergency | Sim-use sequences for the shared airframe: engine fire, engine failure, forced landing, bailout/ejection. | Cross-check (community sim-use, readable) | Medium-high for airframe logic; FC simplifies switchology. |
+| Chuck's Guide - DCS MiG-15bis | https://chucksguides.com/aircraft/dcs/mig-15bis/ | Engine fire and relight procedures for the full-fidelity airframe. Topics verified; text in page images. | Secondary | Medium; full-fidelity switch detail exceeds FC needs. |
+
+## Blocked / Located-Not-Read
+
+- No FC-specific emergency documentation found; the full-fidelity MiG-15bis sources cover the shared airframe.
+- No verified source for flight-control-damage handling or emergency gear extension specific to this airframe this pass.
 
 ## Conflict Policy
 
-When sources conflict, prefer current official module documentation, then current developer statements, then tested DCS behavior, then high-quality community guides. Record unresolved conflicts in [AUDIT.md](./AUDIT.md).
+Prefer official ED documentation, then developer statements, then tested DCS behavior, then community guides. For FC, use the shared-airframe logic and ignore full-fidelity switch steps the FC cockpit does not model. Record conflicts in [AUDIT.md](./AUDIT.md).

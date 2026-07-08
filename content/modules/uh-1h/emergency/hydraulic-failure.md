@@ -31,7 +31,7 @@ For DCS/simulation use only. Not for real-world aviation.
 - Is the failure contained, spreading, or ambiguous?
 - Is a restart or system reset worth the altitude and workload cost?
 - Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Is abandonment after autorotation (the aircraft has no ejection seat) preferable to continued recovery attempts?
 
 ## Procedure Cards
 
@@ -51,12 +51,15 @@ Use the shared family flow map until a module-specific cockpit diagram is added:
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Chuck's Guide - DCS UH-1H Huey | Part 8 Engine & Ancillary Systems -> "Hydraulic System" | Located primary for UH-1H hydraulic (cyclic/collective boost) behavior and controls. | source-located |
+| DCS UH-1H Flight Manual (Eagle Dynamics) | Hydraulic system / emergency section | Located primary; step text not yet extracted. | source-located |
+| Research handoff | `C:\Users\jelbe\Downloads\emergproc.md` | Original starter basis. | retained |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Source located (Chuck's Guide Part 8 Hydraulic System) but the exact step sequence and switchology (e.g. HYD CONTROL switch behavior, running-landing technique) are not yet transcribed from the image-based guide/manual. Left at `source-located` until the steps can be quoted or sim-tested. GAP.
 
 ## Review Log
 

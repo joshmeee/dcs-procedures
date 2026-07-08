@@ -31,7 +31,7 @@ For DCS/simulation use only. Not for real-world aviation.
 - Is the failure contained, spreading, or ambiguous?
 - Is a restart or system reset worth the altitude and workload cost?
 - Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Is bailout (over-the-side; the aircraft has no ejection seat) safer than continued recovery attempts?
 
 ## Procedure Cards
 
@@ -51,12 +51,14 @@ Use the shared family flow map until a module-specific cockpit diagram is added:
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
 - Module source queue: [sources.md](../sources.md)
+- Official DCS DH Mosquito FB VI Flight Manual (ED) - covers engine limits, coolant/radiator system, and emergencies. Verified to exist (PDF, 7.3 MB) but scanned/image-based; exact temperature limits and step text not extractable this pass. https://www.digitalcombatsimulator.com/en/downloads/documentation/dcs-mosquito_early_access_manual_en/
+- Chuck's Guide DH.98 Mosquito - engine operation & limits plus "Part 13 - Emergency Procedures" confirmed to exist; image-based, exact steps not extractable. https://chucksguides.com/aircraft/dcs/dh98/
+- General verified fact (web grounding): coolant temperature is regulated by a thermostat and a pilot-controllable movable radiator air duct flap. Not yet tied to an exact manual locator.
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- GAP: exact coolant/oil temperature limits and the overheat power-reduction sequence require primary-source locators. ED manual and Chuck's Guide are image/scanned and not machine-readable this pass. Left `source-located`; do not author numeric limits until a source is captured or sim-tested.
 
 ## Review Log
 

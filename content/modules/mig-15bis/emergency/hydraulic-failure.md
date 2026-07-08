@@ -51,12 +51,12 @@ Use the shared family flow map until a module-specific cockpit diagram is added:
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+- Module source registry: [sources.md](../sources.md)
+- No verified MiG-15bis hydraulic-failure checklist located (2026-07-07 research pass). FLIGHT Checklist's MiG-15bis emergency page lists an Electrical Failure card, not a hydraulic one, and Chuck's Guide does not list a hydraulic-failure procedure.
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+Status held at `source-located`: no aircraft-specific source supports paraphrased hydraulic-failure steps yet. The MiG-15bis uses hydraulics mainly for gear/flaps/airbrakes with largely manual/boosted primary controls; a real source is needed before authoring steps. Do not paraphrase from generic logic.
 
 ## Review Log
 

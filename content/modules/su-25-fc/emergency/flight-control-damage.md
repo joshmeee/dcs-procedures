@@ -1,62 +1,64 @@
 ---
 module: su-25-fc
 title: Flight Control Damage
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Flight Control Damage
 
-For DCS/simulation use only. Not for real-world aviation.
-
-## Quick Checklist
-
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Keep aircraft controlled and away from terrain. | Memory item |
-| 2 | Jettison stores if needed for controllability or landing weight. | Immediate |
-| 3 | Use FC keybinds for restart, gear, flaps, airbrake, and ejection as applicable. | Short |
-| 4 | Recover to nearest suitable field or eject if control is lost. | Managed |
-
-## Recognition Cues
-
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
-
-## Decision Points
-
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| Su-25 FC - Flight Control Damage - Control | First action? | Fly the aircraft and preserve controllability. |
-| Su-25 FC - Flight Control Damage - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Su-25 FC - Flight Control Damage - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+> For DCS/simulation use only. Not for real-world aviation.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - Su-25A Emergency | https://flightchecklist.app/dcs/su-25a/emergency - "Hydraulic Failure" and "Battle Damage / Uncontrolled Fire" cards | Control-force management, damage assessment, and the eject-decision timeline. | paraphrased |
+
+## Recognition Cues
+
+- Sluggish, heavy, or asymmetric control response after damage or hydraulic loss.
+- Hydraulic pressure low/zero, or visible battle damage to wings/tail.
+- Uncommanded roll/yaw, or controls that no longer track inputs.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Keep the aircraft controlled and clear of terrain. | FLIGHT Checklist, Battle Damage / Uncontrolled Fire | paraphrased |
+| 2 | Check the hydraulic pressure gauges and expect increased control resistance. | FLIGHT Checklist, Hydraulic Failure | paraphrased |
+| 3 | Use smooth, cautious control inputs; avoid abrupt or large deflections. | FLIGHT Checklist, Hydraulic Failure | paraphrased |
+| 4 | Assess the damage: check whether the flight controls still respond usefully. | FLIGHT Checklist, Battle Damage / Uncontrolled Fire | paraphrased |
+| 5 | If controllable, climb to a safe altitude and set up a gentle recovery. | FLIGHT Checklist, Battle Damage / Uncontrolled Fire | paraphrased |
+| 6 | If control is lost or a fire keeps spreading, eject. | FLIGHT Checklist, Battle Damage / Uncontrolled Fire | paraphrased |
+
+## Decision Points
+
+- Controllable with heavier forces: fly a wide, gentle pattern and land with extra speed margin.
+- Partial control only: trade a precise landing for altitude and ejection options.
+- Loss of control or spreading fire: eject without delay ([ejection](./ejection.md)).
+
+## DCS Notes
+
+- FC-level module: hydraulic loss shows mainly as heavier control response and degraded gear/flap/brake function.
+- The Su-25 tolerates significant damage; test control authority at altitude before committing to an approach.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Control damage / hydraulic loss | Fly it; check hyd pressure; smooth inputs only; test control authority high; land gentle or eject if uncontrollable. | FLIGHT Checklist, Hydraulic Failure / Battle Damage | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- No conflicts found. Modeled control degradation vs hydraulic state not yet DCS sim-tested for this page.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first with paraphrased steps from the verified FLIGHT Checklist Su-25A Hydraulic Failure and Battle Damage cards. | paraphrased |

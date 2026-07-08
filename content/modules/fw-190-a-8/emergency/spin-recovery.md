@@ -1,63 +1,49 @@
 ---
 module: fw-190-a-8
 title: Spin Recovery
+category: Emergency
 status: source-located
+severity: critical
+source_level: needs-source
 last_reviewed: 2026-07-07
+reviewers: ["Research pass"]
 ---
 
 # Spin Recovery
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Status
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the airplane and preserve energy. | Memory item |
-| 2 | Reduce stress on the engine if temperature, oil, or power cues are abnormal. | Immediate |
-| 3 | Set mixture, prop, throttle, radiators, and fuel per the module-specific source pass. | Short |
-| 4 | Pick a landing option before altitude is spent. | Short |
-| 5 | Commit to forced landing if engine response does not stabilize. | Managed |
+- Status: `source-located` (not upgraded to `paraphrased`).
+- The official DCS Fw 190 A-8 Flight Manual's Emergency Procedures section does not contain a dedicated stall/spin recovery procedure, and no authoritative A-8-specific spin-recovery source has been verified in this pass. Recovery steps are therefore NOT authored here to avoid fabricating an unsourced procedure.
 
-## Recognition Cues
+## What is documented (adjacent, not a spin procedure)
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Engine-failure handling emphasizes lowering the nose to keep speed above stall and prevent a departure (Official Fw 190 A-8 Flight Manual, Engine Failure in Flight, p.113). This is stall avoidance, not spin recovery.
 
-## Decision Points
+## Recognition Cues (general, pending a cited source)
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Approach to stall at low speed / high angle of attack, especially in hard maneuvering or a botched climb-out.
+- Wing drop / departure into autorotation.
 
-## Procedure Cards
+## Gap / What is needed before upgrade
 
-| Card | Front | Back |
-|---|---|---|
-| Fw 190 A-8 - Spin Recovery - Control | First action? | Fly the aircraft and preserve controllability. |
-| Fw 190 A-8 - Spin Recovery - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Fw 190 A-8 - Spin Recovery - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- A verified A-8-specific spin-recovery source: an official ED flight-characteristics/limitations passage covering spin behavior, a developer statement, or a reputable community guide (note: the "Chuck's FW190A-8" PDF currently served from assets.chucksguides.com actually contains D-9 Dora content and cannot be used for the A-8).
+- DCS test notes documenting the A-8's modeled stall/spin entry and the control inputs that recover it.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Official DCS Fw 190 A-8 Flight Manual (Eagle Dynamics) | Engine Failure in Flight (p.113) - stall-avoidance only | Confirms nose-down stall avoidance; does NOT provide a spin-recovery procedure. | source-located |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- No verified spin-recovery procedure source located for the A-8. Do not author recovery steps until one is found and cited.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Research pass | Investigated official A-8 manual; no spin-recovery procedure present. Recorded gap; kept source-located rather than fabricate. | source-located |

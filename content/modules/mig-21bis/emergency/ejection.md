@@ -1,63 +1,63 @@
 ---
 module: mig-21bis
 title: Ejection
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: single-source
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Ejection
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
+
+Compact sim-use checklist for abandoning the MiG-21bis on its KM-1 ejection seat. Paraphrased from a DCS-specific sim-use source; not primary-source-checked.
 
 ## Quick Checklist
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+| Step | Action | Source |
+|---:|---|---|
+| 1 | Commit to ejection and pull the KM-1 seat handle. | FLIGHT Checklist, MiG-21bis Emergency (Ejection) |
+| 2 | Respect the seat envelope: roughly 100 m altitude at 200 km/h as a usable minimum. | FLIGHT Checklist, MiG-21bis Emergency (Ejection) |
+| 3 | If time permits, orient into wind with wings level before firing. | FLIGHT Checklist, MiG-21bis Emergency (Ejection) |
+| 4 | If time permits, make a MAYDAY call. | FLIGHT Checklist, MiG-21bis Emergency (Ejection) |
+| 5 | If uncontrolled below roughly 2,000 m, eject immediately - do not troubleshoot. | FLIGHT Checklist, MiG-21bis Emergency (Ejection) |
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Loss of control, unrecoverable departure, a fire that will not clear, or an unavoidable impact.
+- Altitude decaying toward the seat envelope limit.
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Controllable enough to set up the ejection (into wind, wings level) vs. eject now.
+- The dominant rule: uncontrolled and low means immediate ejection over any further attempt.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| MiG-21bis - Ejection - Control | First action? | Fly the aircraft and preserve controllability. |
-| MiG-21bis - Ejection - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| MiG-21bis - Ejection - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- The KM-1 is not a modern zero-zero seat; the ~100 m / 200 km/h floor and ~2,000 m immediate-ejection cue reflect that limited envelope.
+- Bind the ejection command clearly; the KM-1 sequence takes time to work through the envelope.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - MiG-21bis Emergency | https://flightchecklist.app/dcs/mig-21bis/emergency - Ejection card | Sim-use ejection envelope and sequence. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Exact KM-1 modeled envelope needs primary-source/sim-test confirmation.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Decision to eject | Pull KM-1 handle; if time, into wind + wings level + MAYDAY; if uncontrolled below ~2,000 m, eject immediately. | FLIGHT Checklist, MiG-21bis Emergency | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first from verified FLIGHT Checklist sim-use source. | paraphrased |

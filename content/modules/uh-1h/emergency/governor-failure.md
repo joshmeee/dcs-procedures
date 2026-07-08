@@ -1,7 +1,7 @@
 ---
 module: uh-1h
 title: Governor Failure
-status: source-located
+status: paraphrased
 last_reviewed: 2026-07-07
 ---
 
@@ -11,53 +11,50 @@ For DCS/simulation use only. Not for real-world aviation.
 
 ## Quick Checklist
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Lower collective / preserve rotor RPM. | Memory item |
-| 2 | Establish safe attitude and airspeed for recovery. | Immediate |
-| 3 | Confirm engine, rotor, warning, and control cues. | Immediate |
-| 4 | Decide: restart, autorotate, land immediately, or RTB. | Short |
-| 5 | Communicate intentions and prepare landing area. | Managed |
+| Step | Action | Source |
+|---:|---|---|
+| 1 | Fly the aircraft and keep rotor RPM in the green; guard against overspeed or droop. | Chuck's Guide, Part 8 RPM Governor & Droop Compensator |
+| 2 | Set the GOV (governor) switch to EMERGENCY. | Chuck's Guide (autorotation technique; GOV -> EMERGENCY) |
+| 3 | In EMERGENCY governing, control rotor/engine RPM manually with the throttle; make small, smooth twist inputs. | Chuck's Guide, Part 8 RPM Governor & Droop Compensator |
+| 4 | Coordinate throttle with collective: as you raise collective, add throttle; as you lower it, reduce throttle, to hold RPM. | Chuck's Guide, Part 8 |
+| 5 | Reduce workload and land as soon as practical while manually managing RPM. | Chuck's Guide, Part 8 |
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Rotor/engine RPM wandering, overspeeding, or drooping without a matching collective change.
+- RPM not holding steady when it normally would under the automatic governor.
+- Low/high rotor RPM audio or warning.
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Restore governing via GOV EMERGENCY, or is manual throttle control needed for the rest of the flight?
+- Continue to a prepared landing area versus land immediately if RPM control is marginal.
+- If RPM cannot be maintained and power is effectively lost, transition to autorotation.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| UH-1H Huey - Governor Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| UH-1H Huey - Governor Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| UH-1H Huey - Governor Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- The UH-1H GOV switch has an EMERGENCY position that hands rotor/engine RPM control to the pilot's throttle. Chuck's guide uses exactly this (GOV -> EMERGENCY) when practicing engine-out/autorotation.
+- Manual throttle governing is twitchy: small inputs, and always cross-check RPM against collective movement.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Chuck's Guide - DCS UH-1H Huey | Part 8 Powerplant -> "RPM Governor & Droop Compensator"; autorotation technique (set GOV switch to EMERGENCY) | Governor function, EMERGENCY position, and manual throttle governing. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Exact nominal rotor-RPM band and any placard limits from the official manual text are not yet transcribed (image-based PDF); sim test recommended to confirm target RPM.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Governor failure | GOV switch to EMERGENCY; govern RPM manually with throttle; coordinate throttle with collective; land as soon as practical. | Chuck's Guide, Part 8 | paraphrased |
+| RPM uncontrollable | If RPM cannot be held and power is lost, lower collective and autorotate. | See Engine Failure and Autorotation | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+- 2026-07-07: Upgraded from starter template to `paraphrased`. GOV EMERGENCY and manual throttle governing grounded in Chuck's Guide (Part 8 RPM Governor & Droop Compensator; autorotation technique).

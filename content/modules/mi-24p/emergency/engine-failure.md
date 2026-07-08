@@ -1,63 +1,73 @@
 ---
 module: mi-24p
 title: Engine Failure
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Engine Failure
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+![Rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Lower collective / preserve rotor RPM. | Memory item |
-| 2 | Establish safe attitude and airspeed for recovery. | Immediate |
-| 3 | Confirm engine, rotor, warning, and control cues. | Immediate |
-| 4 | Decide: restart, autorotate, land immediately, or RTB. | Short |
-| 5 | Communicate intentions and prepare landing area. | Managed |
+## Purpose
+
+Loss of one engine in the twin-engine Mi-24P Hind. With one engine running, the aim is to fly away and land under control rather than autorotate. Total (dual) power loss is handled as [Autorotation](./autorotation.md).
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- One engine's parameters (RPM, temperature, torque) roll back or drop to zero.
+- Yaw/torque change and a step drop in available power.
+- NR may dip momentarily before the remaining engine picks up load.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Lower collective as needed to protect main rotor RPM (NR) during the transient. | FLIGHT Checklist, Mi-24P (autorotation NR-preservation logic) | paraphrased |
+| 2 | Identify the failed engine and close its fuel cock if it will not recover. | FLIGHT Checklist, Mi-24P Engine Fire (affected-engine isolation) | paraphrased |
+| 3 | Apply maximum available power on the remaining engine. | FLIGHT Checklist, Mi-24P Engine Fire (single-engine handling) | paraphrased |
+| 4 | Maintain single-engine airspeed at or above ETL. | FLIGHT Checklist, Mi-24P Engine Fire (single-engine handling) | paraphrased |
+| 5 | Declare an emergency and plan a shallow, running landing. | FLIGHT Checklist, Mi-24P Forced Landing | paraphrased |
+| 6 | If the second engine also fails, transition immediately to autorotation. | FLIGHT Checklist, Mi-24P Engine Failure / Autorotation | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Recoverable rollback vs. failed engine: only isolate (fuel cock) an engine you have confirmed failed.
+- Can single-engine performance sustain level flight at current weight/altitude? If not, reduce weight (jettison) or descend to a landing.
+- Running landing vs. zero-speed set-down: the Hind favors a running landing when one engine is out.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| Mi-24P Hind - Engine Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| Mi-24P Hind - Engine Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Mi-24P Hind - Engine Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Single-engine operation on the Hind depends heavily on weight and density altitude; do not expect a single-engine hover.
+- The dedicated single-engine-failure step values are inferred from the Engine Fire (single-engine handling) and Forced Landing cards; the FLIGHT emergency page presents total power loss as the "Engine Failure / Autorotation" card.
+- Community sim-use sequence; not DCS-version tested on this page.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - Mi-24P Hind Emergency | "Engine Fire", "Engine Failure / Autorotation", "Forced Landing" cards | Primary paraphrase source for single-engine handling and the dual-failure branch. | paraphrased |
+| Chuck's Guide - DCS Mi-24P | Part 8 - Engine Protection Systems | Secondary cross-check for engine-out systems behavior. | source-checked (topic) |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- FLIGHT Checklist does not publish a separate single-engine-failure card; this page composes single-engine handling from adjacent cards. Confirm against the ED manual before promotion beyond `paraphrased`.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| One engine fails | Protect NR; confirm/isolate failed engine; max power good engine; hold ETL; declare; running landing. | FLIGHT Checklist, Mi-24P | paraphrased |
+| Second engine fails | Collective DOWN; enter autorotation now. | FLIGHT Checklist, Mi-24P Autorotation | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first; single-engine handling composed from verified FLIGHT cards, dual-failure branch cited to autorotation card. | paraphrased |

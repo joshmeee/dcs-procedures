@@ -1,63 +1,69 @@
 ---
 module: fw-190-a-8
 title: Engine Failure Forced Landing
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Research pass"]
 ---
 
 # Engine Failure Forced Landing
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the airplane and preserve energy. | Memory item |
-| 2 | Reduce stress on the engine if temperature, oil, or power cues are abnormal. | Immediate |
-| 3 | Set mixture, prop, throttle, radiators, and fuel per the module-specific source pass. | Short |
-| 4 | Pick a landing option before altitude is spent. | Short |
-| 5 | Commit to forced landing if engine response does not stabilize. | Managed |
+Handle a BMW 801 engine failure in flight on the Fw 190 A-8 and fly a forced / belly landing.
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Sudden failure (combat damage, ignition failure, fuel exhaustion) or a gradual one signaled by engine roughness, dropping oil/boost pressure, and unstable RPM.
+- Power loss with insufficient thrust to sustain level flight.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Immediately lower the nose to hold speed above stall and prevent a departure. | Official Fw 190 A-8 Flight Manual, Engine Failure in Flight (p.113) | paraphrased |
+| 2 | Jettison all external load, ideally over sparsely populated areas. | Official Fw 190 A-8 Flight Manual, Engine Failure in Flight (p.113) | paraphrased |
+| 3 | Set the fuel shutoff lever to "Zu" (closed) and switch the ignition to "0" (off). | Official Fw 190 A-8 Flight Manual, Engine Failure in Flight (p.113) / Emergency Landing in case of Engine Failure (p.118) | paraphrased |
+| 4 | Choose a landing site (prefer airfield/bare field/grassland; avoid forest/hills/rough water) and turn into wind. Maintain ~220-230 km/h with the engine dead (200-210 km/h if it is still running). | Official Fw 190 A-8 Flight Manual, Emergency Landing (p.117) | paraphrased |
+| 5 | Deploy landing gear ONLY with a long runway and enough time/altitude for a proper approach; otherwise keep the gear up for a belly landing. Below ~1000 m, a belly landing is generally recommended. | Official Fw 190 A-8 Flight Manual, Engine Failure in Flight (p.113) / Emergency Landing (p.117) | paraphrased |
+| 6 | Lower flaps 20 degrees on the glide path, then full flaps once the landing is assured; open/jettison the canopy before touchdown. | Official Fw 190 A-8 Flight Manual, Engine Failure in Flight (p.113) / Engine Failure after Liftoff (p.113) | paraphrased |
+| 7 | Switch the aircraft's electrical systems off before touchdown; after landing, exit and get clear immediately. | Official Fw 190 A-8 Flight Manual, Emergency Landing in case of Engine Failure (p.118) | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Gear down (only with a long runway + time/altitude) vs. belly landing (default, especially below ~1000 m or unfavorable terrain).
+- Emergency landing vs. parachute: with doubt about a successful landing and sufficient altitude, parachuting is an option.
+- Engine failure after liftoff: glide 260-270 km/h, prop to low RPM, jettison load/canopy, land straight ahead; belly land if low.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| Fw 190 A-8 - Engine Failure Forced Landing - Control | First action? | Fly the aircraft and preserve controllability. |
-| Fw 190 A-8 - Engine Failure Forced Landing - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Fw 190 A-8 - Engine Failure Forced Landing - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Speeds are in km/h (A-8 instruments). Belly-landing slide is roughly 150-200 m; if space allows, do not extend flaps for a belly landing (protects the propeller).
+- Fuel lever "Zu" = closed, "Auf" = open; ignition "0" = off.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Official DCS Fw 190 A-8 Flight Manual (Eagle Dynamics) | Engine Failure in Flight (p.113); Engine Failure after Liftoff (p.113); Emergency Landing (p.117); Emergency Landing in case of Engine Failure (p.118) | Primary forced-landing procedure, speeds, and site selection. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- None. Single primary source (official ED A-8 manual).
+
+## Procedure Cards
+
+| Trigger | Card | Citation | Status |
+|---|---|---|---|
+| Engine failure in flight | Nose down (above stall); jettison load; fuel "Zu"; ignition "0"; pick site into wind ~220-230 km/h; belly land (gear down only for long runway); flaps 20 then full; electrics off. | Official A-8 Manual p.113, p.117 | paraphrased |
+| Failure after liftoff | Glide 260-270 km/h; prop low RPM; jettison load + canopy; land straight ahead; belly land if low. | Official A-8 Manual p.113 | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Research pass | Rewrote from official ED Fw 190 A-8 manual Emergency Procedures (engine failure + emergency landing) with page locators. | paraphrased |

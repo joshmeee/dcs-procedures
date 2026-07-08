@@ -1,63 +1,65 @@
 ---
 module: f-5e
 title: Ejection
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Research pass"]
 ---
 
 # Ejection
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+Decision criteria for abandoning the F-5E and use of the ejection seat. The official manual documents ejection primarily as a decision threshold within other emergencies rather than a long switch sequence.
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Loss of control or an unrecoverable situation (confirmed fire, both hydraulic systems failed, structural/control loss).
+- Deteriorating aircraft state where continued recovery is more dangerous than leaving the aircraft.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Decide early: eject while still within seat envelope rather than pressing a losing recovery. | Official F-5E Flight Manual, Emergency Procedures | paraphrased |
+| 2 | Confirmed engine fire that cannot be controlled: EJECT. | Official F-5E Flight Manual, Engine Fire (p.259) | paraphrased |
+| 3 | Both hydraulic systems failed (flight control impossible): EJECT. | Official F-5E Flight Manual, Hydraulic Systems Failure (p.268) | paraphrased |
+| 4 | If time allows, trade for a safe attitude/altitude and wings-level before pulling. | Official F-5E Flight Manual, Emergency Procedures | paraphrased |
+| 5 | Pull the ejection seat handle (F-5E is fitted with the SIII S-3 seat). | Official F-5E Flight Manual, cockpit (ejection seat) | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Is the aircraft controllable right now? If not, and no recovery is available, eject.
+- Fire confirmed / dual hydraulic failure are explicit manual eject triggers.
+- Altitude and attitude: eject without delay if low or out of control; otherwise clean up attitude first.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| F-5E Tiger II - Ejection - Control | First action? | Fly the aircraft and preserve controllability. |
-| F-5E Tiger II - Ejection - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| F-5E Tiger II - Ejection - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- The manual gives ejection as a decision threshold inside the fire and hydraulic-failure procedures rather than a detailed switch flow; exact seat sequencing/keybind still needs a DCS test note before promotion beyond paraphrased.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Official DCS F-5E-3 Flight Manual (Eagle Dynamics) | Engine Fire p.259 ("If fire is confirmed - EJECT"); Hydraulic Systems Failure p.268 ("both systems fail... Eject"); cockpit ejection-seat (SIII S-3) | Primary eject decision criteria and seat identification. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Manual documents eject criteria, not a step-by-step handle/sequence; DCS seat behavior and keybind still need a test note.
+
+## Procedure Cards
+
+| Trigger | Card | Citation | Status |
+|---|---|---|---|
+| Unrecoverable / confirmed fire / dual hydraulic loss | Wings-level if time allows; pull ejection handle; do not delay if low or out of control. | Official F-5E Manual p.259, p.268 | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Research pass | Rewrote as eject decision criteria from official DCS F-5E manual (fire + dual hydraulic triggers, SIII S-3 seat). | paraphrased |

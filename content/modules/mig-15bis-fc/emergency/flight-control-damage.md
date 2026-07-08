@@ -50,12 +50,12 @@ Use the shared family flow map until a module-specific cockpit diagram is added:
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+- Module source registry: [sources.md](../sources.md)
+- No verified aircraft-specific source for flight-control-damage handling located (2026-07-07 research pass). The FLIGHT Checklist MiG-15bis emergency page and Chuck's Guide do not include a battle-damage / control-damage procedure; general damaged-control technique is covered by the shared [Generic In-Flight Emergency](../../../shared/generic-inflight-emergency.md).
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+Status held at `source-located`: no aircraft-specific source supports paraphrased flight-control-damage steps. Fall back to shared generic-emergency logic (fly the aircraft, reduce speed, test controllability, land or eject) until a real source is found. Do not paraphrase specific steps from generic logic.
 
 ## Review Log
 

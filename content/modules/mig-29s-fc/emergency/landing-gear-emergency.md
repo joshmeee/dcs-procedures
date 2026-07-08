@@ -50,12 +50,12 @@ Use the shared family flow map until a module-specific cockpit diagram is added:
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
 - Module source queue: [sources.md](../sources.md)
+- No verified DCS-specific source with a dedicated MiG-29 emergency landing-gear (alternate/emergency extension) sequence was located. FLIGHT Checklist's MiG-29S emergency page does not carry a gear-emergency card. The official ED manual PDF is not machine-readable this pass.
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- GAP: no verified source for emergency/alternate gear extension steps. Left `source-located` pending an ED manual locator or a sim-tested pass. Do not paraphrase steps until a source is confirmed.
 
 ## Review Log
 

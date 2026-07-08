@@ -1,63 +1,76 @@
 ---
 module: ch-47f
 title: Tail Rotor / Control Failure
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Sourcing"]
 ---
 
 # Tail Rotor / Control Failure
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Lower collective / preserve rotor RPM. | Memory item |
-| 2 | Establish safe attitude and airspeed for recovery. | Immediate |
-| 3 | Confirm engine, rotor, warning, and control cues. | Immediate |
-| 4 | Decide: restart, autorotate, land immediately, or RTB. | Short |
-| 5 | Communicate intentions and prepare landing area. | Managed |
+Provide a compact simulator checklist for drive-system stress (overtorque) and control-failure handling on the CH-47F, plus a forced landing when the aircraft cannot reach a prepared site.
 
-## Recognition Cues
+## Status
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
-
-## Decision Points
-
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| CH-47F - Tail Rotor / Control Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| CH-47F - Tail Rotor / Control Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| CH-47F - Tail Rotor / Control Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Status: `paraphrased`
+- Source level: `cross-check`
+- DCS tested: no
+- Operational export: not ready; exact source locators and DCS test required
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - CH-47F Chinook Emergency | "Overtorque / Drive System" checklist | Sim-use overtorque/drive-system response. | paraphrased |
+| FLIGHT Checklist - CH-47F Chinook Emergency | "Forced Landing" checklist | Forced-landing sequence when a prepared site is unreachable. | paraphrased |
+| ED CH-47F Early Access Guide (official) | drive-system/flight-control section | Authoritative confirmation; exact locators to be added. | official; body unread |
 
-## Conflicts / Open Questions
+## Recognition Cues
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Torque exceedance indication; abnormal transmission/drive noise or vibration.
+- Degraded or unusual control response after damage; developing control difficulty.
+- Note: the CH-47F is tandem-rotor with no tail rotor, so there is no anti-torque (tail-rotor) failure case; the relevant failures are drive-system and flight-control.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Overtorque: reduce thrust (collective) to lower torque. | FLIGHT Checklist, Overtorque / Drive System | paraphrased |
+| 2 | Confirm torque is below 100%. | FLIGHT Checklist, Overtorque / Drive System | paraphrased |
+| 3 | Monitor transmission oil; note any abnormal noise or vibration. | FLIGHT Checklist, Overtorque / Drive System | paraphrased |
+| 4 | Land as soon as possible and record the exceedance. | FLIGHT Checklist, Overtorque / Drive System | paraphrased |
+| 5 | If a prepared site is unreachable: establish and hold airspeed/Nr, select a landing area into wind, transmit MAYDAY, plan the approach. | FLIGHT Checklist, Forced Landing | paraphrased |
+| 6 | Brief and secure crew/passengers; after touchdown move ENG COND levers to STOP. | FLIGHT Checklist, Forced Landing | paraphrased |
+
+## Decision Points
+
+- Torque recoverable below limit versus continued exceedance / drive-system distress (land immediately).
+- Prepared site reachable versus forced landing at the best available area.
+- Controllability retained versus degrading control (commit to the nearest safe touchdown).
+
+## Notes / Cautions
+
+- The 100% torque reference is a community sim-use figure; confirm the modeled transmission/torque limits against the ED Early Access Guide and DCS testing before export.
+- There is no tail-rotor procedure for this aircraft; retitle-worthy but retained as the module's control-failure page.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Citation | Status |
+|---|---|---|---|
+| Overtorque / drive system | Reduce thrust; confirm torque <100%; monitor transmission oil; note noise/vibration; land as soon as possible; record exceedance. | FLIGHT Checklist, Overtorque / Drive System | paraphrased |
+| Forced landing | Hold airspeed/Nr; pick area into wind; MAYDAY; plan approach; brief/secure crew; ENG COND levers STOP after touchdown. | FLIGHT Checklist, Forced Landing | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Sourcing | Rewrote checklist-first; paraphrased from verified FLIGHT Checklist CH-47F overtorque/drive-system and forced-landing sequences; noted no tail rotor. | paraphrased |

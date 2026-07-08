@@ -1,63 +1,64 @@
 ---
 module: mirage-f1
 title: Ejection
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: single-source
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Ejection
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
+
+Compact sim-use checklist for abandoning the Mirage F1. Paraphrased from a DCS-specific sim-use source; not primary-source-checked.
 
 ## Quick Checklist
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+| Step | Action | Source |
+|---:|---|---|
+| 1 | If able, reduce speed and altitude toward a survivable ejection state. | FLIGHT Checklist, Mirage F1CE Emergency (Ejection) |
+| 2 | Assume an upright body position: head back, feet on the rests. | FLIGHT Checklist, Mirage F1CE Emergency (Ejection) |
+| 3 | Pull the ejection handle. | FLIGHT Checklist, Mirage F1CE Emergency (Ejection) |
+| 4 | Hold a firm position through seat firing. | FLIGHT Checklist, Mirage F1CE Emergency (Ejection) |
+| 5 | After chute deployment, steer clear of the wreckage. | FLIGHT Checklist, Mirage F1CE Emergency (Ejection) |
+| 6 | Prepare harness releases and survival kit before landing. | FLIGHT Checklist, Mirage F1CE Emergency (Ejection) |
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Loss of control, unrecoverable departure, fire that will not clear, or an unavoidable impact.
+- Altitude/energy decaying toward the seat envelope limit.
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Controllable enough to slow and set posture vs. eject now.
+- Time to make a MAYDAY call and set up vs. immediate ejection when uncontrolled and low.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| Mirage F1 - Ejection - Control | First action? | Fly the aircraft and preserve controllability. |
-| Mirage F1 - Ejection - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Mirage F1 - Ejection - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Set body posture before pulling the handle to reduce injury in the modeled sequence.
+- Bind the ejection command clearly and know the two-stage handle behavior for your build.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - Mirage F1CE Emergency | https://flightchecklist.app/dcs/mirage-f1ce/emergency - Ejection card | Sim-use ejection posture and sequence. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Exact modeled seat envelope (minimum altitude/speed) needs primary-source/sim-test confirmation.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Decision to eject | If able, slow/descend; head back, feet on rests; pull handle; hold firm; after chute, steer clear + prep releases. | FLIGHT Checklist, Mirage F1CE Emergency | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first from verified FLIGHT Checklist sim-use source. | paraphrased |

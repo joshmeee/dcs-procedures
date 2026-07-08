@@ -1,63 +1,66 @@
 ---
 module: spitfire-lf-mk-ix
 title: Engine Failure Forced Landing
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Engine Failure Forced Landing
 
-For DCS/simulation use only. Not for real-world aviation.
-
-## Quick Checklist
-
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the airplane and preserve energy. | Memory item |
-| 2 | Reduce stress on the engine if temperature, oil, or power cues are abnormal. | Immediate |
-| 3 | Set mixture, prop, throttle, radiators, and fuel per the module-specific source pass. | Short |
-| 4 | Pick a landing option before altitude is spent. | Short |
-| 5 | Commit to forced landing if engine response does not stabilize. | Managed |
-
-## Recognition Cues
-
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
-
-## Decision Points
-
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| Spitfire LF Mk IX - Engine Failure Forced Landing - Control | First action? | Fly the aircraft and preserve controllability. |
-| Spitfire LF Mk IX - Engine Failure Forced Landing - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Spitfire LF Mk IX - Engine Failure Forced Landing - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+> For DCS/simulation use only. Not for real-world aviation.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - Spitfire LF Mk IX Emergency | https://flightchecklist.app/dcs/spitfire-mk-ix/emergency - "Engine Failure" and "Forced Landing" cards | Best-glide ~150 MPH, restart flow, flap/approach speeds, tail-low touchdown. | paraphrased |
+| Chuck's Guide - Spitfire LF Mk IX | https://chucksguides.com/aircraft/dcs/spitfire-lf-mk-ix/ - Landing / Taming Taildraggers | Taildragger touchdown handling context. | secondary |
+
+## Recognition Cues
+
+- Loss of power, severe roughness, rising coolant/oil temperature, or a failed restart.
+- Falling boost/RPM with no throttle response.
+- Fire or mechanical failure making continued running unsafe.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Set best glide, around 150 MPH, and trim. | FLIGHT Checklist, Engine Failure | paraphrased |
+| 2 | Attempt a restart: switch fuel tanks, mixture rich, check carburetor air, confirm the primer is locked, check magnetos. | FLIGHT Checklist, Engine Failure | paraphrased |
+| 3 | If the restart fails, declare MAYDAY and select a suitable field into wind. | FLIGHT Checklist, Engine Failure / Forced Landing | paraphrased |
+| 4 | Lower the landing gear when the field is assured. | FLIGHT Checklist, Forced Landing | paraphrased |
+| 5 | Apply full flaps below 140 MPH and approach at 90-95 MPH. | FLIGHT Checklist, Forced Landing | paraphrased |
+| 6 | Touch down tail-low at minimum safe speed. | FLIGHT Checklist, Forced Landing | paraphrased |
+
+## Decision Points
+
+- Gear down only when the field is assured; short or rough ground favors a gear-up landing.
+- Do not stretch the glide; a reachable field beats a distant runway.
+- If fire accompanies the failure, secure fuel/magnetos before touchdown.
+
+## DCS Notes
+
+- ~150 MPH glide and 90-95 MPH flapped approach match the FLIGHT Checklist Spitfire cards.
+- Narrow-track taildragger: expect a swing tendency and limited forward view on rollout; keep it straight with rudder.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Engine failure | Best glide ~150 MPH; restart (tanks/mixture/carb air/primer/mags); field if none. | FLIGHT Checklist, Engine Failure | paraphrased |
+| Committed forced landing | MAYDAY; into wind; gear when field assured; full flaps <140 MPH; approach 90-95; tail-low. | FLIGHT Checklist, Forced Landing | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- No conflicts found. Approach-speed values not yet DCS sim-tested for this page.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first with paraphrased steps from the verified FLIGHT Checklist Spitfire emergency page. | paraphrased |

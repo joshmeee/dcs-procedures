@@ -1,63 +1,64 @@
 ---
 module: p-47d
 title: Cooling Management
-status: source-located
+category: Emergency
+status: paraphrased
+severity: high
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Cooling Management
 
-For DCS/simulation use only. Not for real-world aviation.
-
-## Quick Checklist
-
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the airplane and preserve energy. | Memory item |
-| 2 | Reduce stress on the engine if temperature, oil, or power cues are abnormal. | Immediate |
-| 3 | Set mixture, prop, throttle, radiators, and fuel per the module-specific source pass. | Short |
-| 4 | Pick a landing option before altitude is spent. | Short |
-| 5 | Commit to forced landing if engine response does not stabilize. | Managed |
-
-## Recognition Cues
-
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
-
-## Decision Points
-
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| P-47D Thunderbolt - Cooling Management - Control | First action? | Fly the aircraft and preserve controllability. |
-| P-47D Thunderbolt - Cooling Management - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| P-47D Thunderbolt - Cooling Management - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+> For DCS/simulation use only. Not for real-world aviation.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - P-47D Emergency | https://flightchecklist.app/dcs/p-47d-thunderbolt/emergency - "Engine Overheating (CHT / Oil High)" card | Cowl-flap, mixture, and airspeed cooling actions. | paraphrased |
+| Chuck's Guide - P-47D | https://chucksguides.com/aircraft/dcs/p-47d/ - Engine & Fuel Management (Engine Controls, Engine Limits & Parameters) | Cowl flap / turbo / mixture systems context. | secondary |
+
+## Recognition Cues
+
+- CHT or oil temperature drifting toward the top of the normal range.
+- Sustained high power at low airspeed, especially in a climb.
+- Temperatures that continue to rise after power is set.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Open the cowl flaps to increase cooling airflow. | FLIGHT Checklist, Engine Overheating | paraphrased |
+| 2 | Reduce power to lower heat generation. | FLIGHT Checklist, Engine Overheating | paraphrased |
+| 3 | Enrich the mixture for additional internal cooling. | FLIGHT Checklist, Engine Overheating | paraphrased |
+| 4 | Increase airspeed and stop climbing to improve cooling. | FLIGHT Checklist, Engine Overheating | paraphrased |
+| 5 | Monitor temperatures; if they will not come down, plan to land. | FLIGHT Checklist, Engine Overheating | paraphrased |
+
+## Decision Points
+
+- Cowl flaps open adds drag; balance cooling against performance for the phase of flight.
+- If cooling actions do not arrest the rise, treat it as developing overheat/power loss.
+- Manage cooling proactively before combat maneuvering that demands sustained power.
+
+## DCS Notes
+
+- Air-cooled radial: there is no liquid radiator; cowl flaps + airspeed + mixture are the cooling levers.
+- Leaving cowl flaps open in cruise costs speed; close them once temps are controlled.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Temps rising | Cowl flaps open; reduce power; mixture rich; speed up; stop climb; monitor. | FLIGHT Checklist, Engine Overheating | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- No conflicts found. Cruise cowl-flap drag trade-off not yet sim-tested for this page.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first with paraphrased cooling actions from the verified FLIGHT Checklist P-47D emergency page. | paraphrased |

@@ -1,62 +1,63 @@
 ---
 module: mig-29a
 title: Ejection
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: single-source
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Ejection
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
+
+Compact sim-use checklist for abandoning the MiG-29 on its K-36DM ejection seat. Paraphrased from a DCS-specific sim-use source; not primary-source-checked. Applies across the DCS MiG-29 Fulcrum family (full-fidelity MiG-29A and Flaming Cliffs MiG-29S); the source page is FLIGHT Checklist's MiG-29S emergency card.
 
 ## Quick Checklist
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Keep aircraft controlled and away from terrain. | Memory item |
-| 2 | Jettison stores if needed for controllability or landing weight. | Immediate |
-| 3 | Use FC keybinds for restart, gear, flaps, airbrake, and ejection as applicable. | Short |
-| 4 | Recover to nearest suitable field or eject if control is lost. | Managed |
+| Step | Action | Source |
+|---:|---|---|
+| 1 | Commit to ejection and pull the handle on the K-36DM seat. | FLIGHT Checklist, MiG-29S Emergency (Ejection) |
+| 2 | The K-36DM functions at zero altitude and zero speed (zero-zero capable). | FLIGHT Checklist, MiG-29S Emergency (Ejection) |
+| 3 | Both the overhead and lower handles are available. | FLIGHT Checklist, MiG-29S Emergency (Ejection) |
+| 4 | If time allows, orient into wind with wings level. | FLIGHT Checklist, MiG-29S Emergency (Ejection) |
+| 5 | If uncontrolled below roughly 6,000 ft, eject immediately. | FLIGHT Checklist, MiG-29S Emergency (Ejection) |
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Loss of control, unrecoverable departure, a fire that will not clear, or an unavoidable impact.
+- Altitude decaying while control is in doubt.
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Controllable enough to set up the ejection (into wind, wings level) vs. eject now.
+- The dominant rule: uncontrolled and below ~6,000 ft means immediate ejection over any further attempt.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| MiG-29A / MiG-29 family - Ejection - Control | First action? | Fly the aircraft and preserve controllability. |
-| MiG-29A / MiG-29 family - Ejection - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| MiG-29A / MiG-29 family - Ejection - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- The K-36DM is a modern zero-zero seat, so a ground/low-speed ejection is survivable, unlike the older seats in the single-engine modules.
+- Either handle fires the seat; bind the ejection command clearly.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - MiG-29S Emergency | https://flightchecklist.app/dcs/mig-29s/emergency - Ejection card | Sim-use ejection sequence and K-36DM envelope. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Exact modeled K-36DM behavior/limits need primary-source/sim-test confirmation.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Decision to eject | Pull K-36DM handle (zero-zero capable); if time, into wind + wings level; if uncontrolled below ~6,000 ft, eject immediately. | FLIGHT Checklist, MiG-29S Emergency | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first from verified FLIGHT Checklist MiG-29S sim-use source. | paraphrased |

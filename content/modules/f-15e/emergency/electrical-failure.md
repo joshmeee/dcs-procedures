@@ -1,63 +1,59 @@
 ---
 module: f-15e
 title: Electrical Failure
+category: Emergency
 status: source-located
+severity: high
+source_level: located
 last_reviewed: 2026-07-07
+reviewers: ["Research"]
 ---
 
 # Electrical Failure
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+Status is intentionally held at `source-located`. This pass found no readable, F-15E-specific
+emergency-procedure source for electrical failure: the FLIGHT Checklist F-15E emergency page
+does not include an electrical procedure, Chuck's Guide has no dedicated electrical-failure
+section, and the ED forum (403) and a Hoggit F-15E wiki page (does not exist) were not
+usable. Switchology leads exist but were not verified against a directly readable source, so
+no checklist steps are promoted to `paraphrased`.
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+## What is known (leads, not verified steps)
 
-## Recognition Cues
+- The F-15E has left/right generators driven off the engines; a "L GEN" (and by symmetry "R GEN") caution reports a generator failure. (Reported in community/module descriptions; not directly verified this pass.)
+- An Emergency Generator switch is described with positions FWD (AUTOMATIC), MIDDLE (MANUAL), and AFT (ISOLATE), where ISOLATE restricts the emergency generator to a limited essential load set (emergency fuel boost pump, arresting hook, and 28V DC essential bus items such as the emergency air-refuel/slipway control). (Reported via search of module/manual-derived material; source not directly fetched/verified.)
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+## Recognition Cues (general airmanship, uncited)
 
-## Decision Points
+- Generator caution(s), electrical bus/warning annunciations, or loss of powered displays/subsystems.
+- Symptoms consistent with a degraded bus: dropped avionics, lighting, or fuel-pump indications.
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+## Decision Points (general airmanship, uncited)
 
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| F-15E Strike Eagle - Electrical Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| F-15E Strike Eagle - Electrical Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| F-15E Strike Eagle - Electrical Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Is this a single-generator loss (other generator still carrying the load) or a broader bus/emergency-generator scenario?
+- Does load-shedding or selecting the emergency generator restore essential systems?
+- Recover and land while essential power is available, rather than troubleshooting indefinitely.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Eagle Dynamics - DCS F-15E Flight Manual (official) | DCS_F-15E_Flight_Manual_EN.pdf, v24 Feb 2024 | Expected authoritative source for the electrical-failure procedure; internal pages not read this pass. | source-located |
+| FLIGHT Checklist - DCS F-15E Strike Eagle, Emergency | Emergency section (checked) | Confirms electrical failure is NOT covered there. | not-applicable |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Need a readable primary source (official manual pages, or an in-sim test) before any electrical-failure steps can be paraphrased.
+- Emergency Generator switch positions and the exact essential-bus load list are unverified leads.
+
+## Procedure Cards
+
+None promoted. Do not build execution cards until a verified source supports the steps.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Research | Investigated; no readable F-15E electrical-failure source found. Held at source-located; recorded leads and gap. | source-located |

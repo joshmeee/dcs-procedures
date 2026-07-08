@@ -2,25 +2,33 @@
 module: a-10a-fc
 title: A-10A FC Audit
 status: source-located
-last_reviewed: 2026-07-07
+last_reviewed: 2026-07-08
 ---
 
 # A-10A FC Audit
 
-## Current Coverage
+For DCS/simulation use only. Not for real-world aviation.
 
-- Engine Fire / Failure: starter procedure created from research handoff
-- Flight Control Damage: starter procedure created from research handoff
-- Landing Gear Emergency: starter procedure created from research handoff
-- Ejection: starter procedure created from research handoff
+## Procedure Matrix
+
+| Procedure | Status | Source basis | Blockers to source-checked |
+|---|---|---|---|
+| Engine Fire / Failure | paraphrased | Same-airframe cross-check to Chuck's A-10C Guide; FC3-level fly-the-jet steps only. | No A-10A/FC3-specific source; needs DCS test of what FC3 models + a module-specific source. |
+| Flight Control Damage | source-located | No verified FC3-level source; A-10A does not fully model manual-reversion switchology. | Needs a verified FC3-appropriate source + DCS test. |
+| Landing Gear Emergency | source-located | No verified FC3-level source located. | Needs a verified FC3-appropriate source + DCS test. |
+| Ejection | source-located | No verified FC3-level source located. | Needs a verified FC3-appropriate source + DCS test. |
+
+## Source Coverage
+
+- Chuck's Guide - DCS A-10C (same airframe): verified page; cross-check only. There is no dedicated Chuck's A-10A guide.
+- flightchecklist.app A-10 pages: BLOCKED - domain did not resolve (DNS failure) from this environment.
 
 ## Known Conflicts
 
-None recorded from the current research handoff.
+- The A-10A here is the simplified Flaming Cliffs (FC3) model; A-10C switch-level procedures do not map one-to-one. Only general handling is cross-checked.
 
-## Open Review Tasks
+## Required Before source-checked
 
-- Attach exact source links and page or timestamp references.
-- Add cockpit locator visuals for controls that are not obvious under stress.
-- Add sim test notes for recognition cues and recovery outcomes.
-- Convert any long prose into checklist-first procedure cards.
+1. Locate an A-10A/FC3-specific emergency source (or confirm which procedures the FC3 model actually simulates).
+2. In-sim testing to confirm modeled engine-fire/single-engine behavior in FC3.
+3. Only then consider upgrading Flight Control Damage, Landing Gear Emergency, and Ejection past source-located.

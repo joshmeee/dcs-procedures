@@ -1,62 +1,78 @@
 ---
 module: f-15c-fc
 title: Flight Control Damage
+category: Emergency
 status: source-located
+severity: critical
+source_level: systems-only
 last_reviewed: 2026-07-07
+reviewers: ["Research"]
 ---
 
 # Flight Control Damage
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
+
+The F-15C is a Flaming Cliffs (simplified-avionics) module. **The official DCS F-15C and Flaming Cliffs 3 manuals contain no flight-control-damage emergency procedure.** They do document stall and tailslide/departure recovery techniques and note the flight control system's built-in redundancy. The closest verifiable content is departure/out-of-control recovery, included below; battle-damage handling itself is not module-sourced, so this page stays `source-located`.
 
 ## Quick Checklist
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Keep aircraft controlled and away from terrain. | Memory item |
-| 2 | Jettison stores if needed for controllability or landing weight. | Immediate |
-| 3 | Use FC keybinds for restart, gear, flaps, airbrake, and ejection as applicable. | Short |
-| 4 | Recover to nearest suitable field or eject if control is lost. | Managed |
+### Departure / Out-of-Control Recovery (verified)
+
+| Step | Action | Source |
+|---:|---|---|
+| 1 | Stall: move the stick forward to break the stall; stop unwanted roll/yaw with opposite rudder. | DCS F-15C Flight Manual, "Recovery from a stall" (aerodynamics section) |
+| 2 | Tailslide: initially hold controls neutral; apply ~1-2 inches aft stick to minimize unload. | DCS F-15C Flight Manual, "Tailslide" (aerodynamics section) |
+| 3 | Keep lateral stick and rudder neutral until airspeed rebuilds; ailerons/rudder are ineffective at very low speed. | DCS F-15C Flight Manual, "Tailslide" |
+| 4 | At roughly 70-100 KCAS, use rudder to damp yaw and lateral oscillations; add lateral stick as speed increases. | DCS F-15C Flight Manual, "Tailslide" |
+
+### Battle Damage to Controls (general airmanship - not module-sourced)
+
+| Step | Action | Source |
+|---:|---|---|
+| 1 | Reduce speed and load; find the gentlest attitude the aircraft will still hold. | General airmanship (unsourced) |
+| 2 | If the aircraft will not hold controlled flight, eject. | General airmanship (unsourced) |
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Uncommanded roll/yaw/pitch or a control input that no longer produces the expected response.
+- Radio/warning callout "Hydraulics failure" indicates the flight control system hydraulics are not functional. (DCS F-15C Flight Manual, radio/warning messages)
+- Very low-energy, high-AOA states (stall, tailslide) that feel like control loss but are recoverable with the techniques above.
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Recoverable departure (stall/tailslide) vs. genuine structural/control damage.
+- Controllable at reduced speed vs. uncontrollable: the latter is an eject decision.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| F-15C FC - Flight Control Damage - Control | First action? | Fly the aircraft and preserve controllability. |
-| F-15C FC - Flight Control Damage - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| F-15C FC - Flight Control Damage - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- The FC flight control system is described as adaptive, redistributing input to available surfaces to keep the aircraft flyable after a single system failure "if at all possible." This is a design description, not a pilot drill. (DCS F-15C Flight Manual, development/history section)
+- A "Hydraulics failure" is surfaced as a radio/warning message rather than a checklist item in the FC model. (DCS F-15C Flight Manual, warning messages)
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| DCS F-15C Eagle Flight Manual (Eagle Dynamics / Belsimtek) | Aerodynamics: "Recovery from a stall", "Tailslide"; radio/warning messages ("Hydraulics failure"); development/history section | Verified stall/tailslide recovery and hydraulics-failure indication. Does NOT contain a flight-control-damage procedure. | source-located |
+| DCS: Flaming Cliffs 3 Flight Manual (Eagle Dynamics) | Full manual | Cross-checked for an emergency-procedures chapter; none present for the F-15C. | source-located |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Primary gap: no official flight-control-damage procedure for the FC F-15C. The stall/tailslide recovery content is verified but addresses aerodynamic departure, not combat damage.
+- Not yet sim-tested against the current DCS build.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Stall | Stick forward to unstall; opposite rudder to stop roll/yaw. | DCS F-15C Manual (aerodynamics) | source-located |
+| Tailslide | Neutral controls, slight aft stick; rebuild airspeed; rudder to damp at 70-100 KCAS. | DCS F-15C Manual (aerodynamics) | source-located |
+| Control damage | Slow down, unload, find a holdable attitude; eject if uncontrollable. | General airmanship (unsourced) | source-located |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Research | Verified manuals; added sourced stall/tailslide recovery, flagged battle-damage steps as unsourced airmanship; kept status source-located. | source-located |

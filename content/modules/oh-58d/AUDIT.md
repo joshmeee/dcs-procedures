@@ -1,7 +1,7 @@
 ---
 module: oh-58d
 title: OH-58D Kiowa Warrior Audit
-status: source-located
+status: paraphrased
 last_reviewed: 2026-07-07
 ---
 
@@ -9,18 +9,29 @@ last_reviewed: 2026-07-07
 
 ## Current Coverage
 
-- Engine Failure Autorotation: starter procedure created from research handoff
-- Tail Rotor / Control Failure: starter procedure created from research handoff
-- Hydraulic / SAS Failure: starter procedure created from research handoff
-- Fire: starter procedure created from research handoff
+| Procedure | Status | Primary Source |
+|---|---|---|
+| Engine Failure Autorotation | paraphrased | FLIGHT Checklist OH-58D emergency page + shared rotorcraft flow |
+| Fire | paraphrased | FLIGHT Checklist OH-58D emergency page |
+| Hydraulic / SAS Failure | paraphrased | FLIGHT Checklist OH-58D emergency page (SCAS/boost loss card) |
+| Tail Rotor / Control Failure | paraphrased | FLIGHT Checklist OH-58D emergency page |
+
+## Verified Sources
+
+- FLIGHT Checklist OH-58D Kiowa emergency page (https://flightchecklist.app/dcs/oh-58d-kiowa/emergency) - live, DCS-specific, six emergency cards. Cross-check reliability.
+
+## Blockers / Gaps
+
+- No official ED OH-58D emergency-procedure text was fetch-verifiable (early-release manual lives behind a forum thread; the ED PDF is not exposed as fetchable emergency content).
+- No dedicated Chuck's Guide for the OH-58D found at review time.
+- All four procedures rest on a single verified source (FLIGHT Checklist). A second independent source or a DCS sim-test would strengthen them beyond `paraphrased`.
 
 ## Known Conflicts
 
-None recorded from the current research handoff.
+- None recorded.
 
 ## Open Review Tasks
 
-- Attach exact source links and page or timestamp references.
-- Add cockpit locator visuals for controls that are not obvious under stress.
-- Add sim test notes for recognition cues and recovery outcomes.
-- Convert any long prose into checklist-first procedure cards.
+- Add a second independent source (ED manual locator or Chuck's Guide if published) per procedure.
+- DCS sim-test recognition cues, NR values, ETL airspeed, and flare heights before any promotion to `sim-tested`.
+- Add module-specific cockpit locator visuals.

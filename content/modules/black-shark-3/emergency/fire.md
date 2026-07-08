@@ -1,63 +1,75 @@
 ---
 module: black-shark-3
 title: Fire
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Sourcing"]
 ---
 
 # Fire
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Lower collective / preserve rotor RPM. | Memory item |
-| 2 | Establish safe attitude and airspeed for recovery. | Immediate |
-| 3 | Confirm engine, rotor, warning, and control cues. | Immediate |
-| 4 | Decide: restart, autorotate, land immediately, or RTB. | Short |
-| 5 | Communicate intentions and prepare landing area. | Managed |
+Provide a compact simulator checklist for a suspected or confirmed engine fire on the Ka-50.
 
-## Recognition Cues
+## Status
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
-
-## Decision Points
-
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| Black Shark 3 - Fire - Control | First action? | Fly the aircraft and preserve controllability. |
-| Black Shark 3 - Fire - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Black Shark 3 - Fire - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Status: `paraphrased`
+- Source level: `cross-check`
+- DCS tested: no
+- Operational export: not ready; exact source locators and DCS test required
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - Ka-50 Emergency | "Engine Fire - Single Engine" checklist | Sim-use fire response sequence. | paraphrased |
+| Chuck's Guide - DCS Ka-50 | Part 8 (Engines & Ancillary Systems) Section 7 - Fire Protection | Fire-protection system description and cockpit controls. | section locator verified; body not extracted |
 
-## Conflicts / Open Questions
+## Recognition Cues
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Fire warning/indication for a specific engine, possibly with abnormal engine parameters.
+- Visible flame, smoke, or rising temperature associated with the affected engine bay.
+- Confirm which engine is affected before any engine-specific shutoff action.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Move the affected engine throttle to OFF / shutoff. | FLIGHT Checklist, Engine Fire - Single Engine | paraphrased |
+| 2 | Shut off fuel to the affected engine. | FLIGHT Checklist, Engine Fire - Single Engine | paraphrased |
+| 3 | Activate the fire-suppression / extinguisher system for the affected side. | FLIGHT Checklist, Engine Fire - Single Engine | paraphrased |
+| 4 | Confirm the fire is out; if flames persist, prepare for ejection. | FLIGHT Checklist, Engine Fire - Single Engine | paraphrased |
+| 5 | Recover on the remaining engine and land as soon as possible. | FLIGHT Checklist, Engine Fire - Single Engine | paraphrased |
+
+## Decision Points
+
+- Fire confirmed versus a suspected false indication before committing to shutoff.
+- Fire clears after suppression, versus persists (drives the ejection decision).
+- Land on the remaining engine, versus abandon-aircraft criteria if fire spreads or control is lost.
+
+## Notes / Cautions
+
+- Do not attempt to restart or crank the affected engine while treating the fire.
+- Locate the exact fire-suppression control names against Chuck's Fire Protection section (Part 8 §7) and the module manual before export.
+- Confirm all steps against DCS testing; suppression modeling may differ from the community checklist.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Citation | Status |
+|---|---|---|---|
+| Engine fire | Affected throttle OFF; fuel OFF (affected); fire suppression DISCHARGE; confirm out; if flames persist prepare ejection; land on remaining engine. | FLIGHT Checklist, Engine Fire - Single Engine | paraphrased |
+| Fire persists | Treat as critical; continue single-engine recovery or transition to ejection if control is lost. | FLIGHT Checklist, Ka-50 Emergency | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Sourcing | Rewrote checklist-first; paraphrased from verified FLIGHT Checklist Ka-50 engine-fire sequence; added Chuck's Fire Protection section as locator. | paraphrased |

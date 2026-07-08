@@ -1,63 +1,70 @@
 ---
 module: mig-15bis
 title: Ejection
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Ejection
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+![Generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+## Purpose
+
+Abandon the MiG-15bis when the aircraft is unrecoverable (persistent fire, no relight, loss of control). The early ejection seat has limited performance, so altitude and timing matter.
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Fire that will not go out, or a failed relight with no landing option.
+- Loss of control or structural failure.
+- Approaching the minimum safe ejection altitude with the situation unresolved.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Declare a MAYDAY before leaving the aircraft, if time permits. | FLIGHT Checklist, MiG-15bis Bailout / Ejection | paraphrased |
+| 2 | Jettison the canopy (pull the canopy jettison handle). | FLIGHT Checklist, MiG-15bis Bailout / Ejection | paraphrased |
+| 3 | Eject; minimum altitude about 200 m AGL. | FLIGHT Checklist, MiG-15bis Bailout / Ejection | paraphrased |
+| 4 | If the seat is unavailable, release the harness and bail out manually. | FLIGHT Checklist, MiG-15bis Bailout / Ejection | paraphrased |
+| 5 | After separating from the aircraft, pull the parachute ripcord. | FLIGHT Checklist, MiG-15bis Bailout / Ejection | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Eject vs. keep trying: below the ~200 m floor with the situation unresolved, ejecting late is worse than ejecting now.
+- Seat available vs. manual bailout: a failed seat means release harness and go over the side.
+- Wings-level, controlled ejection is preferable to ejecting mid-departure if control still exists.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| MiG-15bis - Ejection - Control | First action? | Fly the aircraft and preserve controllability. |
-| MiG-15bis - Ejection - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| MiG-15bis - Ejection - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- The ~200 m AGL minimum is a community sim-use value; the historic seat had no zero-zero capability, so low/inverted ejections are unreliable.
+- Not DCS-version tested on this page.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - MiG-15bis Emergency | "Bailout / Ejection" card | Primary paraphrase source for the sequence and the ~200 m floor. | paraphrased |
+| Shared - Emergency Radio Calls | MAYDAY format | Distress-call structure. | source-checked |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Confirm the modeled minimum ejection altitude/attitude in the current DCS MiG-15bis before promotion beyond `paraphrased`.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Abandon aircraft | MAYDAY (if time); jettison canopy; eject (>~200 m AGL); manual bailout if seat fails; ripcord after clear. | FLIGHT Checklist, MiG-15bis Bailout / Ejection | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first from verified FLIGHT Checklist sequence. | paraphrased |

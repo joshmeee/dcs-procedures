@@ -30,4 +30,4 @@ For DCS/simulation use only. Not for real-world aviation.
 
 ## Review State
 
-This module has a starter procedure set generated from the research handoff. Tier 1 procedures should be expanded first with module manual citations, community cross-checks, and DCS sim test notes.
+Four of five procedures (engine fire/failure, compressor stall, hydraulic failure, carrier recovery abnormal) are now `paraphrased` from the Heatblur F-14 developer manual with cited locators; see [sources.md](./sources.md) and [AUDIT.md](./AUDIT.md). Crew coordination emergency stays `source-located` (no discrete sourced procedure). Next step for all: DCS sim-test notes before any promotion beyond `paraphrased`.

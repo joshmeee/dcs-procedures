@@ -1,62 +1,68 @@
 ---
 module: f-86f-fc
 title: Engine Fire / Failure
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Research pass"]
 ---
 
 # Engine Fire / Failure
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Keep aircraft controlled and away from terrain. | Memory item |
-| 2 | Jettison stores if needed for controllability or landing weight. | Immediate |
-| 3 | Use FC keybinds for restart, gear, flaps, airbrake, and ejection as applicable. | Short |
-| 4 | Recover to nearest suitable field or eject if control is lost. | Managed |
+Handle a fire warning, compressor stall, or engine failure on the F-86F Sabre (Flaming Cliffs / simplified-systems variant, same J47 airframe). The Sabre has no fire-extinguishing system.
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Forward fire warning light (forward compressor/gearbox section) or aft fire warning light (overheat/possible fire in combustion/tailpipe section).
+- Compressor stall: sudden RPM loss/hang and RPM unresponsive to throttle, often from moving the throttle too quickly (the J47 responds slowly).
+- Fire cues: wingman report, abnormal instruments, loss of control response, unusual noise/vibration, fumes, heat, cockpit smoke, or trailing smoke in a turn.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Compressor stall: pull throttle to IDLE, wait for normal temperature/RPM, then advance the throttle smoothly. | Chuck's Guide (F-86F), Engine Compressor Stall (p.79) | paraphrased |
+| 2 | Fire warning while airborne: jettison external stores. | Chuck's Guide (F-86F), Fire Detection & Emergency (p.81-82) | paraphrased |
+| 3 | If clearly ON fire: EJECT. There is no extinguisher. | Chuck's Guide (F-86F), Fire Detection & Emergency (p.82) | paraphrased |
+| 4 | Fire warning not confirmed on fire: set throttle to IDLE, maintain a safe ejection altitude, seek wingman confirmation, and land as soon as possible at minimum practical power. | Chuck's Guide (F-86F), Fire Detection & Emergency (p.82) | paraphrased |
+| 5 | Flameout with a free-spinning engine: attempt a relight (increase speed, use the emergency ignition/fuel path). | Chuck's Guide (F-86F), Engine Relight (Air Start) (p.80) | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Compressor stall (recoverable with throttle discipline) vs. flameout vs. confirmed fire.
+- Confirmed fire = eject; unconfirmed = hold ejection altitude, confirm, land ASAP.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| F-86F FC - Engine Fire / Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| F-86F FC - Engine Fire / Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| F-86F FC - Engine Fire / Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- FC (Flaming Cliffs) simplifies Sabre systems; some switch-level relight steps in the full-fidelity guide may be automated or absent in the FC module. Verify against the FC module's controls.
+- Full-fidelity keybinds: throttle OFF = END twice; throttle IDLE = HOME twice.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Chuck's Guide - DCS F-86F Sabre (Series 35) | Part 7: Compressor Stall (p.79), Engine Relight/Air Start (p.80), Fire Detection & Emergency (p.81-82) | Same-airframe primary paraphrase source; FC systems simplified. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- FC-specific systems modeling may differ from the full-fidelity F-86F; needs an FC-module test note.
+
+## Procedure Cards
+
+| Trigger | Card | Citation | Status |
+|---|---|---|---|
+| Compressor stall | Throttle IDLE; wait for normal temp/RPM; advance smoothly. | Chuck's Guide p.79 | paraphrased |
+| Fire confirmed | Jettison stores; EJECT (no extinguisher). | Chuck's Guide p.82 | paraphrased |
+| Fire unconfirmed | Throttle IDLE; hold ejection altitude; confirm; land ASAP. | Chuck's Guide p.82 | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Research pass | Rewrote checklist-first from Chuck's F-86F Guide (same airframe) with FC-simplification caveat and page locators. | paraphrased |

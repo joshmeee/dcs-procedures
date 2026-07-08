@@ -1,62 +1,55 @@
 ---
 module: j-11-fc
 title: Engine Fire / Failure
+category: Emergency
 status: source-located
+severity: critical
+source_level: gap
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Engine Fire / Failure
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Keep aircraft controlled and away from terrain. | Memory item |
-| 2 | Jettison stores if needed for controllability or landing weight. | Immediate |
-| 3 | Use FC keybinds for restart, gear, flaps, airbrake, and ejection as applicable. | Short |
-| 4 | Recover to nearest suitable field or eject if control is lost. | Managed |
+Placeholder for a J-11A engine fire/failure procedure. Recognition is sourced; a step-by-step procedure is not yet supported.
 
-## Recognition Cues
+## Status
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Status: `source-located` (gap)
+- Source level: `gap` - the shared Su-27 FC manual documents indications but not a numbered engine-fire/failure procedure
+- DCS tested: no
 
-## Decision Points
+## Recognition Cues (sourced)
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Interstage (exhaust gas) turbine temperature indicators reading high or asymmetric between the two engines.
+- Tachometer (percent RPM) showing an engine spooling down relative to throttle.
+- Fire warning, smoke, or visible flame; asymmetric thrust/yaw on a twin-engine airframe.
 
-## Procedure Cards
+## Source Gap
 
-| Card | Front | Back |
-|---|---|---|
-| J-11 FC - Engine Fire / Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| J-11 FC - Engine Fire / Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| J-11 FC - Engine Fire / Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
+- The verified source (Su-27 Flaming Cliffs manual) is a simplified combat-systems manual: it shows the turbine-temperature and RPM instruments but does not print an engine-fire or single-engine-failure checklist.
+- General twin-engine practice (secure the affected engine, continue on the good engine, land as soon as practical) is not written here as a numbered procedure because it is not sourced for this module (no-fabrication rule).
 
-## Visuals
+## What Is Needed Before Authoring
 
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- A dedicated J-11A/FC engine-emergency source, or verified sim testing of the modeled engine-fire/failure behavior and any available shutdown/restart controls.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| DCS: Su-27 Flaming Cliffs Flight Manual (official) | Cockpit Instruments - Interstage turbine temperature indicators; Tachometer | Recognition cues only | source-located (gap) |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- No numbered engine-fire/failure procedure exists in the verified source; page left as a gap.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Added sourced recognition cues from Su-27 FC manual; recorded procedure gap; left source-located. | source-located |

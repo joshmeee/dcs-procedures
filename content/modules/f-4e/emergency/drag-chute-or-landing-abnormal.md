@@ -1,63 +1,67 @@
 ---
 module: f-4e
 title: Drag Chute / Landing Abnormal
-status: source-located
+category: Emergency
+status: paraphrased
+severity: warning
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Research"]
 ---
 
 # Drag Chute / Landing Abnormal
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
-
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+Compact simulator checklist for an abnormal F-4E landing: single-engine approach, drag-chute use/failure, and gear/brake fallbacks.
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Single-engine, hydraulic, or gear/brake problem changing the safe approach speed and rollout plan.
+- Drag chute failed to deploy or streamed abnormally.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Fly a stabilized 2-3 degree approach; hold the minimum maneuvering speed for your config (about 230 kt flaps up, 200 kt slats/flaps out, 250 kt single-engine). | Heatblur F-4E, Landing, emergency pattern | paraphrased |
+| 2 | Single-engine landing: reduce gross weight to minimum practical, confirm the good engine inlet ramp fully retracted, turn off non-essential electrical loads, and fly a fully configured 17-unit AoA approach. | Heatblur F-4E, Landing, "Single-Engine Landing" | paraphrased |
+| 3 | Extend the air-refuel switch before landing as directed. | Heatblur F-4E, Landing | paraphrased |
+| 4 | Deploy the drag chute only at or below 200 KIAS by rotating the front-cockpit handle. | Heatblur F-4E, Gear & Ground Handling, drag chute | paraphrased |
+| 5 | If the chute fails, plan on brakes alone - the reserve accumulator gives roughly 10 brake applications, so brake deliberately and consider the departure-end arresting gear if available. | Heatblur F-4E, Gear & Ground Handling, drag chute/brakes | paraphrased |
+| 6 | If Utility hydraulics are lost, extend the gear with the compressed-air emergency system before the approach. | Heatblur F-4E, Gear & Ground Handling, emergency extension | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Chute available -> deploy at/below 200 KIAS to shorten rollout.
+- Chute failed -> ration ~10 brake applications; favor a long runway or arresting gear.
+- Single-engine and heavy -> keep speed up until configured; avoid abrupt turns and large power changes.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| F-4E Phantom II - Drag Chute / Landing Abnormal - Control | First action? | Fly the aircraft and preserve controllability. |
-| F-4E Phantom II - Drag Chute / Landing Abnormal - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| F-4E Phantom II - Drag Chute / Landing Abnormal - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- The drag chute draws hydraulic pressure from a reserve accumulator; overspeed deployment above 200 KIAS risks losing it.
+- Emergency gear extension is a compressed-air blow-down usable from either cockpit (front gear handle aft, or rear EMERG LDG GEAR handle).
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Heatblur F-4E Manual | Emergency Procedures > Landing: "Single-Engine Landing", emergency pattern speeds (230/200/250 kt, 17-unit AoA) | Approach speeds and single-engine configuration. | paraphrased |
+| Heatblur F-4E Manual | Systems > Gear & Ground Handling: drag chute (200 KIAS max, ~10 brake apps, reserve accumulator), compressed-air emergency gear | Drag-chute limits, braking budget, and gear fallback. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Blown-tire and barrier/arresting-gear engagement specifics are not fully covered by the sourced pages and remain a gap. Needs a DCS sim-test.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Single-engine landing | Min weight; good-engine ramp retracted; non-essential elec OFF; probe EXTEND; fully configured 17-unit AoA, ~250 kt until slowing. | Heatblur F-4E, Landing | paraphrased |
+| Drag chute | Deploy at/<=200 KIAS via front handle; if it fails, ~10 accumulator brake apps only - brake deliberately. | Heatblur F-4E, Gear & Ground Handling | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+- 2026-07-07: Rewrote from starter template to checklist-first, paraphrased from the Heatblur F-4E manual (Landing, Gear & Ground Handling). Status paraphrased; DCS sim-test pending.

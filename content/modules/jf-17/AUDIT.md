@@ -1,27 +1,36 @@
 ---
 module: jf-17
 title: JF-17 Thunder Audit
-status: source-located
+status: paraphrased
 last_reviewed: 2026-07-07
 ---
 
 # JF-17 Thunder Audit
 
-## Current Coverage
+For DCS/simulation use only. Not for real-world aviation.
 
-- Engine Fire / Failure: starter procedure created from research handoff
-- Air Restart: starter procedure created from research handoff
-- Hydraulic Failure: starter procedure created from research handoff
-- Landing Gear Emergency: starter procedure created from research handoff
-- Ejection: starter procedure created from research handoff
+## Procedure Matrix
+
+| Procedure | Status | Source basis | Blockers |
+|---|---|---|---|
+| Air Restart / Aerial Parking | paraphrased | Official manual sec. 3.1.23 (auto/manual air start) + 3.1.24 (forced landing), exact steps | Needs DCS test of air-start range and N2/T4 gates |
+| Engine Fire / Failure | paraphrased | Official manual sec. 3.1.14/3.1.17/3.1.18 + 1.17 alarm levels + 3.1.24, exact steps | Needs DCS test of fire/surge indications |
+| Hydraulic Failure | paraphrased | Official manual sec. 1.4 + 3.1.3/3.1.4, exact steps and landing consequences | Needs DCS test of pressure thresholds |
+| Landing Gear Emergency | paraphrased | Official manual sec. 1.6.3 (EMG LANDING GEAR) + 3.1.3, exact steps | Needs DCS test of emergency release |
+| Ejection | paraphrased | Official manual sec. 1.1/1.14/1.15.4/1.17/2.3.6, systems-level (no printed handle list) | Needs DCS test of handle/keybind |
+
+## Source Coverage
+
+| Source | Role | Confidence |
+|---|---|---|
+| DCS: JF-17 Thunder Flight Manual (official EN, flyandwire mirror) | Primary and only source | High; directly supports engine/hydraulic/gear procedures with exact steps |
 
 ## Known Conflicts
 
-None recorded from the current research handoff.
+- None. Single authoritative source; no second source cross-checked yet.
 
-## Open Review Tasks
+## Required Before Further Promotion
 
-- Attach exact source links and page or timestamp references.
-- Add cockpit locator visuals for controls that are not obvious under stress.
-- Add sim test notes for recognition cues and recovery outcomes.
-- Convert any long prose into checklist-first procedure cards.
+1. Fly/test each procedure in current DCS JF-17 and record version + observed behavior.
+2. Add an independent cross-check (kneeboard/checklist) where available.
+3. Contributor review by an experienced JF-17 sim pilot.

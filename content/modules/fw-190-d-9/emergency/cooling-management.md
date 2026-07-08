@@ -1,63 +1,73 @@
 ---
 module: fw-190-d-9
 title: Cooling Management
-status: source-located
+category: Emergency
+status: paraphrased
+severity: major
+source_level: single-source
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Cooling Management
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the airplane and preserve energy. | Memory item |
-| 2 | Reduce stress on the engine if temperature, oil, or power cues are abnormal. | Immediate |
-| 3 | Set mixture, prop, throttle, radiators, and fuel per the module-specific source pass. | Short |
-| 4 | Pick a landing option before altitude is spent. | Short |
-| 5 | Commit to forced landing if engine response does not stabilize. | Managed |
+Compact sim checklist to keep the Jumo 213 within coolant/oil limits on the Fw 190 D-9 using the radiator cowl flaps.
+
+## Status
+
+- Status: `paraphrased`
+- Source level: `single-source` (Chuck's Guide, DCS-derived)
+- DCS tested: no
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Coolant temperature trending toward or above 120 deg C, or oil temperature above 130 deg C.
+- Oil temperature above ~120 deg C is the cue to open the radiator flaps; below ~70 deg C is the cue to close them (overcooling).
+
+## Quick Checklist
+
+| Step | Action | Source | Verification |
+|---:|---|---|---|
+| 1 | Scan coolant and oil temperatures about every 30 seconds; keep them in the safe band. | Chuck's Guide, Part 7 Engine Operation & Limits | paraphrased |
+| 2 | Radiator flaps (Kuehlerklappen) live in Automatic when the control wheel is set half-way between fully open (AUF) and fully closed (ZU). | Chuck's Guide, Part 7 Engine Controls | paraphrased |
+| 3 | If temperatures climb, rotate the flap control toward AUF (open, clockwise) to increase cooling. | Chuck's Guide, Part 7 Engine Controls | paraphrased |
+| 4 | If temperatures fall (oil below ~70 deg C), rotate toward ZU (closed) to prevent overcooling. | Chuck's Guide, Part 7 Engine Operation & Limits | paraphrased |
+| 5 | Keep within limits: coolant 70-120 deg C, oil 110-130 deg C, oil pressure 3-13 kg/cm2. | Chuck's Guide, Part 7 Engine Limits | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Automatic flap mode adequate vs. manual override needed for a temperature excursion.
+- Overheat (open flaps, reduce load) vs. overcool (close flaps).
+- Continue vs. reduce power / descend if limits cannot be held (see [engine-overheat-and-power-loss.md](./engine-overheat-and-power-loss.md)).
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| Fw 190 D-9 - Cooling Management - Control | First action? | Fly the aircraft and preserve controllability. |
-| Fw 190 D-9 - Cooling Management - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Fw 190 D-9 - Cooling Management - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Manual radiator control: clockwise/AUF = open, counter-clockwise/ZU = closed; half-way = Automatic.
+- The D-9's oil is cooled via the coolant heat exchanger (no separate oil-air cooler), so oil and coolant temperatures move together.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Chuck's Guide - DCS Fw 190 D-9 Dora | Part 7, Engine Controls (radiator flaps) and Engine Operation & Limits (temperature/pressure limits) | Flap operation and cooling limits | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- No conflict found. Needs DCS test of automatic vs. manual flap behavior.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Temps rising | Open radiator flaps toward AUF; hold coolant <120, oil <130; scan every ~30 s. | Chuck's Guide Part 7 | paraphrased |
+| Temps low | Close flaps toward ZU below ~70 deg C oil to avoid overcooling. | Chuck's Guide Part 7 | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first from Chuck's Guide Part 7 cooling/limits; promoted to paraphrased. | paraphrased |

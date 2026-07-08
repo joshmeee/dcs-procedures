@@ -1,63 +1,65 @@
 ---
 module: mirage-f1
 title: Hydraulic Failure
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: single-source
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Hydraulic Failure
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
+
+Compact sim-use checklist for a hydraulic system failure in the Mirage F1. Paraphrased from a DCS-specific sim-use source; not primary-source-checked.
 
 ## Quick Checklist
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+| Step | Action | Source |
+|---:|---|---|
+| 1 | Identify the affected system from the warning panel. | FLIGHT Checklist, Mirage F1CE Emergency (Hydraulic Failure) |
+| 2 | Reduce airspeed. | FLIGHT Checklist, Mirage F1CE Emergency (Hydraulic Failure) |
+| 3 | Confirm the standby/emergency hydraulics are activated. | FLIGHT Checklist, Mirage F1CE Emergency (Hydraulic Failure) |
+| 4 | Use emergency gear extension if the normal system is unavailable. | FLIGHT Checklist, Mirage F1CE Emergency (Hydraulic Failure) |
+| 5 | Avoid high-G and abrupt control inputs. | FLIGHT Checklist, Mirage F1CE Emergency (Hydraulic Failure) |
+| 6 | Plan a straight-in approach and expect a longer landing roll. | FLIGHT Checklist, Mirage F1CE Emergency (Hydraulic Failure) |
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Hydraulic warning on the panel, pressure gauge decay, or degraded/heavier control response.
+- Possible loss of normal gear, flaps, or wheel braking depending on the affected system.
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Which system is lost, and is standby/emergency hydraulic power available?
+- Normal gear extension vs. emergency (gravity/backup) extension.
+- Straight-in recovery vs. eject if control degrades further.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| Mirage F1 - Hydraulic Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| Mirage F1 - Hydraulic Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Mirage F1 - Hydraulic Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Expect a longer landing roll if braking/anti-skid is degraded; plan the runway accordingly.
+- Emergency gear extension is referenced here; a dedicated gear-emergency procedure is not separately sourced yet (see [Landing Gear Emergency](./landing-gear-emergency.md)).
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - Mirage F1CE Emergency | https://flightchecklist.app/dcs/mirage-f1ce/emergency - Hydraulic Failure card | Sim-use hydraulic-failure sequence including emergency gear extension. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Which flight controls/services are lost per system, and the emergency-extension mechanism, need primary-source/sim-test confirmation.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Hydraulic failure | Identify system on warning panel; reduce speed; confirm standby/emergency hydraulics; emergency gear if needed; no high-G; straight-in, long roll. | FLIGHT Checklist, Mirage F1CE Emergency | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first from verified FLIGHT Checklist sim-use source. | paraphrased |

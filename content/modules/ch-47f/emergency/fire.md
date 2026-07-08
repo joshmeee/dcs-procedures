@@ -1,63 +1,73 @@
 ---
 module: ch-47f
 title: Fire
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Sourcing"]
 ---
 
 # Fire
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Lower collective / preserve rotor RPM. | Memory item |
-| 2 | Establish safe attitude and airspeed for recovery. | Immediate |
-| 3 | Confirm engine, rotor, warning, and control cues. | Immediate |
-| 4 | Decide: restart, autorotate, land immediately, or RTB. | Short |
-| 5 | Communicate intentions and prepare landing area. | Managed |
+Provide a compact simulator checklist for a CH-47F engine fire.
 
-## Recognition Cues
+## Status
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
-
-## Decision Points
-
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| CH-47F - Fire - Control | First action? | Fly the aircraft and preserve controllability. |
-| CH-47F - Fire - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| CH-47F - Fire - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Status: `paraphrased`
+- Source level: `cross-check`
+- DCS tested: no
+- Operational export: not ready; exact source locators and DCS test required
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - CH-47F Chinook Emergency | "Engine Fire" checklist | Sim-use engine-fire securing and suppression sequence. | paraphrased |
+| ED CH-47F Early Access Guide (official) | fire/emergency procedures section | Authoritative confirmation; exact locators to be added. | official; body unread |
 
-## Conflicts / Open Questions
+## Recognition Cues
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Engine fire warning/indication with abnormal engine parameters.
+- Visible flame, smoke, or rising temperature associated with an engine.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Move the affected engine ENG COND lever to STOP. | FLIGHT Checklist, Engine Fire | paraphrased |
+| 2 | Pull the affected engine FIRE PULL handle. | FLIGHT Checklist, Engine Fire | paraphrased |
+| 3 | Discharge the fire extinguisher. | FLIGHT Checklist, Engine Fire | paraphrased |
+| 4 | Confirm the fire is out. | FLIGHT Checklist, Engine Fire | paraphrased |
+| 5 | Land as soon as possible. | FLIGHT Checklist, Engine Fire | paraphrased |
+| 6 | Brief crew/passengers for a possible evacuation. | FLIGHT Checklist, Engine Fire | paraphrased |
+
+## Decision Points
+
+- Fire confirmed versus a suspected false indication before securing the engine.
+- Fire out after suppression versus persisting (land immediately / prepare evacuation).
+- Continue single-engine flight versus immediate landing at the nearest site.
+
+## Notes / Cautions
+
+- Do not restart the affected engine while treating the fire.
+- Confirm the FIRE PULL handle and extinguisher control names/bottles against the ED Early Access Guide and DCS testing before export.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Citation | Status |
+|---|---|---|---|
+| Engine fire | Affected ENG COND lever STOP; FIRE PULL handle PULL; extinguisher DISCHARGE; confirm out; land as soon as possible; brief for evacuation. | FLIGHT Checklist, Engine Fire | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Sourcing | Rewrote checklist-first; paraphrased from verified FLIGHT Checklist CH-47F engine-fire sequence. | paraphrased |

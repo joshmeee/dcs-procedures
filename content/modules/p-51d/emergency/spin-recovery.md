@@ -1,63 +1,42 @@
 ---
 module: p-51d
 title: Spin Recovery
+category: Emergency
 status: source-located
+severity: critical
+source_level: single
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Spin Recovery
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Status
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the airplane and preserve energy. | Memory item |
-| 2 | Reduce stress on the engine if temperature, oil, or power cues are abnormal. | Immediate |
-| 3 | Set mixture, prop, throttle, radiators, and fuel per the module-specific source pass. | Short |
-| 4 | Pick a landing option before altitude is spent. | Short |
-| 5 | Commit to forced landing if engine response does not stabilize. | Managed |
+- Status: `source-located` (not upgraded to `paraphrased`).
+- Reason: no fetch-verifiable source with P-51D-specific spin-recovery steps was found. The FLIGHT Checklist P-51D emergency page has no spin card, and Chuck's Guide P-51D ToC shows "Taming Taildraggers" and "Aircraft Limitations" but its step content is in a PDF that exceeds the WebFetch limit. Per the no-fabrication rule, no paraphrased steps are recorded here yet.
+
+## Located Sources (step content not yet verified)
+
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Chuck's Guide - P-51D | https://chucksguides.com/aircraft/dcs/p-51d/ - "Aircraft Limitations", "Taming Taildraggers" | Intended source for DCS stall/spin behavior and recovery inputs. ToC verified; step text not fetch-verifiable. | source-located |
+| ED official P-51D flight manual PDF | https://www.digitalcombatsimulator.com/upload/iblock/aa2/DCS-P-51D_Flight_Manual_EN.pdf | Primary manual; PDF exceeds WebFetch limit. | blocked |
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Departure from controlled flight with autorotative yaw/roll (nose drops, aircraft rotates).
+- Stabilized rotation with high sink and low, stalled airspeed.
 
-## Decision Points
+## Open Review Tasks
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| P-51D Mustang - Spin Recovery - Control | First action? | Fly the aircraft and preserve controllability. |
-| P-51D Mustang - Spin Recovery - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| P-51D Mustang - Spin Recovery - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
-
-## Sources
-
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
-
-## Conflicts / Open Questions
-
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Obtain a readable copy of Chuck's Guide P-51D limitations/spin section (or the ED manual) and paraphrase exact control inputs and altitude loss.
+- DCS sim-test spin entry/recovery to confirm modeled behavior before recording steps.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Replaced generic placeholder with an honest source-located record: named the Chuck's Guide / ED manual leads, noted the PDF fetch block, and left status source-located (no fabricated steps). | source-located |

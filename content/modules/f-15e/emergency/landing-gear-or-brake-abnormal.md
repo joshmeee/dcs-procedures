@@ -1,63 +1,60 @@
 ---
 module: f-15e
 title: Landing Gear / Brake Abnormal
+category: Emergency
 status: source-located
+severity: high
+source_level: located
 last_reviewed: 2026-07-07
+reviewers: ["Research"]
 ---
 
 # Landing Gear / Brake Abnormal
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+Status is intentionally held at `source-located`. This pass found no readable, F-15E-specific
+emergency-procedure source for landing-gear or brake malfunctions: the FLIGHT Checklist F-15E
+emergency page does not include a gear or brake procedure, Chuck's Guide has no dedicated
+gear/brake emergency section, and the ED forum (403) and a Hoggit F-15E wiki page (does not
+exist) were not usable. Switchology leads exist but were not verified against a directly
+readable source, so no checklist steps are promoted to `paraphrased`.
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+## What is known (leads, not verified steps)
 
-## Recognition Cues
+- An Emergency Landing Gear handle lowers the gear by bypassing the normal hydraulic/electrical controls; it is reset in the front cockpit by rotating the handle ~45 degrees clockwise and pushing it forward. (Reported via search of module/manual-derived material; source not directly fetched/verified.)
+- Gear position lights are labeled NOSE, LEFT, RIGHT and indicate down-and-locked; an UNSAFE indication shows whenever a gear is not locked in the commanded position. (Same caveat.)
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+## Recognition Cues (general airmanship, uncited)
 
-## Decision Points
+- Gear handle disagrees with position lights; an UNSAFE indication after gear command.
+- Nose/left/right light fails to show down-and-locked, or a gear caution/warning.
+- Brake/anti-skid symptoms on rollout: pull to one side, no deceleration, or hot-brake risk.
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+## Decision Points (general airmanship, uncited)
 
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| F-15E Strike Eagle - Landing Gear / Brake Abnormal - Control | First action? | Fly the aircraft and preserve controllability. |
-| F-15E Strike Eagle - Landing Gear / Brake Abnormal - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| F-15E Strike Eagle - Landing Gear / Brake Abnormal - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Normal gear extension failed: attempt emergency gear extension via the emergency handle before committing to land.
+- Is the gear down-and-locked (three good indications) or unsafe/partial?
+- If braking is degraded, plan for aerodynamic braking, hook/arrestment if available, and a long/into-wind runway.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Eagle Dynamics - DCS F-15E Flight Manual (official) | DCS_F-15E_Flight_Manual_EN.pdf, v24 Feb 2024 | Expected authoritative source for gear/brake abnormal procedures; internal pages not read this pass. | source-located |
+| FLIGHT Checklist - DCS F-15E Strike Eagle, Emergency | Emergency section (checked) | Confirms gear/brake abnormal is NOT covered there. | not-applicable |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Need a readable primary source (official manual pages, or an in-sim test) before any gear/brake steps can be paraphrased.
+- Emergency gear-extension procedure, anti-skid/hot-brake behavior, and arresting-hook use are unverified leads.
+
+## Procedure Cards
+
+None promoted. Do not build execution cards until a verified source supports the steps.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Research | Investigated; no readable F-15E gear/brake source found. Held at source-located; recorded leads and gap. | source-located |

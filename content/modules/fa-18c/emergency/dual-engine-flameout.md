@@ -31,7 +31,9 @@ Build a simulator decision aid for dual engine flameout, restart assessment, rec
 | Source | Locator | Use | Status |
 |---|---|---|---|
 | FLIGHT Checklist F/A-18C Emergency page | Dual Engine Flameout | Sim-use sequence cross-check. | paraphrased |
+| Chuck's Guide - DCS F/A-18C Hornet | Part 7 Engine & Fuel Management: "Engine Relight Procedure" (section verified in TOC) | Airstart/relight sequence and restart-envelope cross-check. | cross-check (section located; exact page pending) |
 | NapaPilot81 Combat Fundamentals Guide | engine failure / emergency principles sections to locate | Topic coverage and emergency-training context. | pending exact locator |
+| VBF-12 "Emergency of the Day" thread | flameout / restart scenarios | Training emphasis and common failure cases. | cross-check |
 | Authorized primary source | dual flameout / airstart section | Restart envelope, exact actions, and ejection criteria. | needed |
 
 ## Recognition Cues

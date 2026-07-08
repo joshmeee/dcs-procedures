@@ -1,63 +1,68 @@
 ---
 module: fw-190-a-8
 title: Cooling Management
-status: source-located
+category: Emergency
+status: paraphrased
+severity: caution
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Research pass"]
 ---
 
 # Cooling Management
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the airplane and preserve energy. | Memory item |
-| 2 | Reduce stress on the engine if temperature, oil, or power cues are abnormal. | Immediate |
-| 3 | Set mixture, prop, throttle, radiators, and fuel per the module-specific source pass. | Short |
-| 4 | Pick a landing option before altitude is spent. | Short |
-| 5 | Commit to forced landing if engine response does not stabilize. | Managed |
+Manage BMW 801 cooling on the Fw 190 A-8 to avoid overheat, using the engine cooling cowls and by monitoring oil temperature/pressure.
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Rising oil temperature toward or past the top of the gauge's normal band.
+- High-power/low-speed flight (climbs), prolonged ground running, or damage driving temperature up.
+- Oil pressure behavior: it is automatically regulated once oil is warm; a falling pressure with rising temperature suggests a leak.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Monitor the oil temperature gauge and keep it within the normal operating band. | Official Fw 190 A-8 Flight Manual, Oil Temperature Gauge / oil system (p.30-31) | paraphrased |
+| 2 | To increase cooling, move the engine ventilation flap lever to "Auf" to open the cooling cowls; to reduce cooling (e.g., overcooling), move it toward "Zu". | Official Fw 190 A-8 Flight Manual, Engine Ventilation Flap Manual Control Lever (p.52) | paraphrased |
+| 3 | If overheating in a climb: level off, reduce power, and increase speed to restore airflow/cooling. | Official Fw 190 A-8 Flight Manual, Engine Overheat (p.112) | paraphrased |
+| 4 | On the ground, avoid prolonged running and be careful not to overheat while taxiing. | Official Fw 190 A-8 Flight Manual, taxi/normal procedures | paraphrased |
+| 5 | If temperature stays high with cowls fully open (oil leak / damage): treat as an engine emergency - reduce to minimum power/speed and land as soon as possible. | Official Fw 190 A-8 Flight Manual, Engine Overheat (p.112) | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Overcooling (close cowls) vs. overheating (open cowls, reduce power, increase speed).
+- Manageable temperature vs. a leak/damage that will not respond - transition to forced-landing planning.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| Fw 190 A-8 - Cooling Management - Control | First action? | Fly the aircraft and preserve controllability. |
-| Fw 190 A-8 - Cooling Management - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Fw 190 A-8 - Cooling Management - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- The A-8 (BMW 801) is air-cooled with a 12-blade cooling fan and a thermostat-controlled oil cooler; the oil cooler regulates automatically, while the engine ventilation flap lever gives manual cowl-flap control ("Auf" open / "Zu" close) with a position indicator on the dashboard.
+- Oil pressure is automatically reduced by the temperature regulator once oil temperature rises above roughly 40-45 C.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Official DCS Fw 190 A-8 Flight Manual (Eagle Dynamics) | Oil system (p.30-31); Engine Ventilation Flap Manual Control Lever (p.52); engine warm-up/oil notes (p.51-52); Engine Overheat (p.112) | Primary cooling-control operation and overheat mitigation. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- None. Single primary source (official ED A-8 manual). Exact numeric temperature limits should be confirmed against the installed module's gauge markings.
+
+## Procedure Cards
+
+| Trigger | Card | Citation | Status |
+|---|---|---|---|
+| Rising oil temp | Cowls "Auf" (open); if climbing, level off + reduce power + increase speed. | Official A-8 Manual p.52, p.112 | paraphrased |
+| Overcooling | Move cowls toward "Zu" (close). | Official A-8 Manual p.52 | paraphrased |
+| Temp high with cowls open | Oil leak/damage - min power/speed; land ASAP. | Official A-8 Manual p.112 | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Research pass | Rewrote from official ED Fw 190 A-8 manual (oil system, engine ventilation flap lever, engine overheat) with page locators. | paraphrased |

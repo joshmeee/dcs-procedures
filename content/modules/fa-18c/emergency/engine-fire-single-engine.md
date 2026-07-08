@@ -31,7 +31,9 @@ Provide a compact simulator checklist for a suspected or confirmed fire on one F
 | Source | Locator | Use | Status |
 |---|---|---|---|
 | FLIGHT Checklist F/A-18C Emergency page | Engine Fire - Single Engine | Sim-use sequence cross-check. | paraphrased |
-| Chuck's F/A-18C Guide | fire detection/suppression and engine systems sections to locate | Systems terminology and DCS cockpit context. | pending exact locator |
+| Chuck's Guide - DCS F/A-18C Hornet | Part 7 Engine & Fuel Management: "Fire Detection & Suppression System" (section verified in TOC) | Systems terminology, fire-handle/extinguisher context, DCS cockpit flow. | cross-check (section located; exact page pending) |
+| ED DCS F/A-18C Early Access Guide | fire detection / engine emergency section | Official cockpit/systems context. | secondary |
+| VBF-12 "Emergency of the Day" thread | single-engine fire scenarios | Training emphasis and common failure cases. | cross-check |
 | Authorized primary source | engine fire emergency procedure | Final immediate-action wording and branch criteria. | needed |
 
 ## Recognition Cues

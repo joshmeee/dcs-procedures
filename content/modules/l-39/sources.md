@@ -1,26 +1,30 @@
 ---
 module: l-39
-title: L-39 Albatros Sources
+title: L-39 Albatros Source Registry
 status: source-located
 last_reviewed: 2026-07-07
 ---
 
-# L-39 Albatros Sources
+# L-39 Albatros Source Registry
 
 For DCS/simulation use only. Not for real-world aviation.
 
-## Source Queue
+This registry tracks verified sources for L-39ZA procedure work. Paraphrase only, with locators.
 
-| Source type | Use | Status |
-|---|---|---|
-| Official DCS module manual / guide | Primary switchology and modeled limits | source-located |
-| Chuck's Guide, if available | Cross-check for DCS-specific cockpit flow | source-located |
-| Eagle Dynamics forum posts | Clarify modeled behavior, patches, and known limitations | source-located |
-| Developer documentation / forum posts | Module-specific implementation detail | source-located |
-| DCS user files and community checklists | Cross-check kneeboard-friendly procedure shape | source-located |
-| Hoggit / Reddit / Discord-derived discussions | Triage conflicts and common pilot failure modes | source-located |
-| YouTube tutorials and training clips | Visual cue validation and cockpit locator references | source-located |
+## Verified Sources
+
+| Name | URL | Coverage | Reliability | Confidence |
+|---|---|---|---|---|
+| Chuck's Guide - DCS L-39ZA Albatros (PDF) | https://assets.chucksguides.com/pdf/DCS%20L-39ZA%20Albatros%20Guide.pdf | Part 7 Engine & Fuel: Engine Relight (windmilling + APU-assisted), Fire Detection & Suppression, Engine Fire; Part 3 cockpit: emergency landing-gear/flaps hydraulic levers, main+emergency hydraulic interconnect, RAT, ejection seat handles | community guide, primary for DCS switchology | high |
+| Chuck's Guide - DCS L-39ZA (HTML index) | https://chucksguides.com/aircraft/dcs/l-39za/ | Table of contents / anchors for the above | community guide | medium (TOC only in HTML) |
+| FLIGHT Checklist - L-39 Albatros emergency page | https://flightchecklist.app/dcs/l-39-albatros/emergency | Sim-use sequences for engine fire, flameout airstart, hydraulic failure, forced landing, ejection | checklist website | cross-check (verified live 2026-07-07) |
+
+## Coverage Notes
+
+- Engine relight (windmilling if N1 > 15%; APU-assisted if N1 < 15%) and engine fire are strongly and explicitly covered by Chuck's Guide Part 7 with exact steps and airspeeds.
+- Emergency landing-gear extension uses the Emergency Landing Gear Hydraulic Control Lever (with main+emergency hydraulic interconnect and a RAT); Chuck's documents the controls but not a numbered step list, so that page is paraphrased conservatively and cross-checked against FLIGHT Checklist.
+- Note a source conflict on emergency gear extension: FLIGHT Checklist describes an "emergency pneumatic" extension while Chuck's Guide documents an emergency *hydraulic* landing-gear lever. Chuck's (primary) is followed; conflict recorded.
 
 ## Conflict Policy
 
-When sources conflict, prefer current official module documentation, then current developer statements, then tested DCS behavior, then high-quality community guides. Record unresolved conflicts in [AUDIT.md](./AUDIT.md).
+Prefer Chuck's Guide (DCS switchology) over FLIGHT Checklist where they differ; record conflicts in [AUDIT.md](./AUDIT.md).

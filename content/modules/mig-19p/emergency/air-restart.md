@@ -1,63 +1,70 @@
 ---
 module: mig-19p
 title: Air Restart
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Air Restart
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+![Generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+## Purpose
+
+Relight a flamed-out engine on the MiG-19P in flight. With the aircraft's poor glide ratio, manage altitude carefully and restart one engine at a time.
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- One or both engines rolled back to windmill RPM with no fire indication.
+- Loss of thrust with throttles advanced; fuel available.
+- No fire warning (a fire means secure that engine, do not relight it).
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Establish best glide, about 400 km/h. | FLIGHT Checklist, MiG-19P Dual Engine Failure | paraphrased |
+| 2 | Move the affected throttle(s) OFF, then to IDLE to set up the restart. | FLIGHT Checklist, MiG-19P Dual Engine Failure | paraphrased |
+| 3 | Attempt the restart one engine at a time. | FLIGHT Checklist, MiG-19P Dual Engine Failure | paraphrased |
+| 4 | Declare a MAYDAY and squawk 7700. | FLIGHT Checklist, MiG-19P Dual Engine Failure | paraphrased |
+| 5 | If no relight below about 2,000 m AGL, EJECT. | FLIGHT Checklist, MiG-19P Dual Engine Failure | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- One engine still running vs. both out: with one running, restart the other while flying the aircraft; with both out, the altitude budget is critical.
+- Relight succeeds vs. fails: a failed relight nearing ~2,000 m forces the eject decision.
+- Glide ratio: the MiG-19 sinks fast; do not spend the ejection floor on repeated relight attempts.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| MiG-19P - Air Restart - Control | First action? | Fly the aircraft and preserve controllability. |
-| MiG-19P - Air Restart - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| MiG-19P - Air Restart - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Chuck's Guide documents an "In-Air Engine Restart Procedure" for the module; use it for exact switch positions once read offline.
+- ~400 km/h glide and the ~2,000 m floor are community sim-use values; not DCS-version tested here.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| FLIGHT Checklist - MiG-19P Emergency | "Dual Engine Failure" card (restart-one-at-a-time logic) | Primary paraphrase source for the sequence and values. | paraphrased |
+| Chuck's Guide - DCS MiG-19P | In-Air Engine Restart Procedure (Part 8) | Secondary cross-check for the airstart switch flow. | source-checked (topic) |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Confirm the relight airspeed/altitude envelope and ignition switchology against Chuck's restart section and the official manual before promotion beyond `paraphrased`.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| In-air restart | Glide ~400 km/h; throttle OFF then IDLE; restart one at a time; MAYDAY 7700; eject if no relight below ~2,000 m. | FLIGHT Checklist, MiG-19P Dual Engine Failure | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first from verified FLIGHT Checklist sequence; cross-checked Chuck's restart section. | paraphrased |

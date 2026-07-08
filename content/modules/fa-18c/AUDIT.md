@@ -33,7 +33,7 @@ This audit records what is actually confirmed, what is only cross-checked, and w
 |---|---|---|
 | ED F/A-18C Early Access Guide | Official module/cockpit context | Medium for systems terminology; low for emergency procedures. |
 | DCS User Files F/A-18C Kneeboard Suite | Kneeboard and recovery/stores cross-check | Medium for formatting and normal/combat context. |
-| Chuck's F/A-18C Guide | Systems explanation | Medium as secondary source. |
+| Chuck's F/A-18C Guide | Systems explanation; emergency sections located (Fire Detection & Suppression System, Engine Relight Procedure, Selective Ordnance Jettison) | Medium as secondary; section locators added 2026-07-07, exact page numbers still pending. |
 | FLIGHT Checklist emergency page | Topic discovery and sequence cross-check | Low-to-medium; not used as final source text. |
 | NapaPilot81 Combat Fundamentals Guide | Emergency topic coverage and training concepts | Low-to-medium; license unclear, use as cross-check only. |
 

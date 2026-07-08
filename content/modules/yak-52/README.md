@@ -20,7 +20,7 @@ For DCS/simulation use only. Not for real-world aviation.
 - [Engine Fire / Failure](./emergency/engine-fire-or-failure.md)
 - [Air Restart](./emergency/air-restart.md)
 - [Landing Gear Emergency](./emergency/landing-gear-emergency.md)
-- [Ejection](./emergency/ejection.md)
+- [Bailout](./emergency/bailout.md)
 
 ## Visuals
 

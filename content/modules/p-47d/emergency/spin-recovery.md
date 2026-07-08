@@ -1,63 +1,42 @@
 ---
 module: p-47d
 title: Spin Recovery
+category: Emergency
 status: source-located
+severity: critical
+source_level: single
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Spin Recovery
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Status
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the airplane and preserve energy. | Memory item |
-| 2 | Reduce stress on the engine if temperature, oil, or power cues are abnormal. | Immediate |
-| 3 | Set mixture, prop, throttle, radiators, and fuel per the module-specific source pass. | Short |
-| 4 | Pick a landing option before altitude is spent. | Short |
-| 5 | Commit to forced landing if engine response does not stabilize. | Managed |
+- Status: `source-located` (not upgraded to `paraphrased`).
+- Reason: the only located source with spin content, Chuck's Guide P-47D, lists a "Spins" and "Prohibited Maneuvers" subsection in its verified table of contents, but the step-by-step text sits in a PDF that exceeds the WebFetch content limit and could not be fetch-verified. The FLIGHT Checklist P-47D emergency page has no spin-recovery card. Per the no-fabrication rule, no paraphrased steps are recorded here yet.
+
+## Located Sources (content not yet verified)
+
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Chuck's Guide - P-47D | https://chucksguides.com/aircraft/dcs/p-47d/ - Aerodynamics & Limitations: "Stalls", "Spins", "Prohibited Maneuvers" | Intended source for DCS-specific spin behavior and recovery. ToC verified; step content not fetch-verifiable (PDF too large). | source-located |
+| ED official P-47D flight manual PDF | https://www.digitalcombatsimulator.com/upload/iblock/ea1/DCS_P-47D_Flight_Manual_EN.pdf | Primary manual; PDF exceeds WebFetch limit. | blocked |
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Departure from controlled flight with autorotative yaw/roll (nose drops, aircraft rotates).
+- Rapid, stabilized rotation with high sink and low, stalled airspeed.
 
-## Decision Points
+## Open Review Tasks
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| P-47D Thunderbolt - Spin Recovery - Control | First action? | Fly the aircraft and preserve controllability. |
-| P-47D Thunderbolt - Spin Recovery - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| P-47D Thunderbolt - Spin Recovery - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
-
-## Sources
-
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
-
-## Conflicts / Open Questions
-
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Obtain a readable copy of Chuck's Guide P-47D "Spins" section (or the ED manual spin section) and paraphrase exact control inputs and altitude loss.
+- DCS sim-test spin entry and recovery to confirm the modeled behavior before recording steps.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Replaced generic placeholder with an honest source-located record: named the Chuck's Guide "Spins" lead, noted PDF fetch block, and left status source-located (no fabricated steps). | source-located |

@@ -1,63 +1,73 @@
 ---
 module: ah-64d
 title: Autorotation
-status: source-located
-last_reviewed: 2026-07-07
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
+last_reviewed: 2026-07-08
+reviewers: ["Research pass"]
 ---
 
 # Autorotation
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
+
+## Purpose
+
+Compact simulator checklist for entering and completing an autorotation in the AH-64D after a total loss of powered lift (dual engine failure, drive-train loss, or complete power loss).
 
 ## Quick Checklist
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Lower collective / preserve rotor RPM. | Memory item |
-| 2 | Establish safe attitude and airspeed for recovery. | Immediate |
-| 3 | Confirm engine, rotor, warning, and control cues. | Immediate |
-| 4 | Decide: restart, autorotate, land immediately, or RTB. | Short |
-| 5 | Communicate intentions and prepare landing area. | Managed |
+| Step | Action | Source |
+|---:|---|---|
+| 1 | Lower the collective without delay to keep rotor RPM (NR) inside the autorotative band. | Chuck's AH-64D Guide, Autorotation |
+| 2 | Trade altitude for airspeed and settle around 70-80 KIAS for the descent. | Chuck's AH-64D Guide, Autorotation |
+| 3 | Move both power levers toward idle/off if the engines are failed or on fire; do not chase a restart low to the ground. | AH-64D official docs, engines/power levers |
+| 4 | Pick a landing area into wind and steer toward it with cyclic; hold heading with pedals. | Chuck's AH-64D Guide, Autorotation |
+| 5 | Begin the flare at roughly 100 ft to bleed airspeed and reduce sink rate. | Chuck's AH-64D Guide, Autorotation |
+| 6 | Level the aircraft and cushion touchdown with the last of the collective; land with minimal forward speed. | Chuck's AH-64D Guide, Autorotation |
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Loss of both engines or drive train: rapid NR decay, ENGINE OUT indications, yaw change, and sinking.
+- Rotor RPM (NR) drifting below the normal governed range on the rotor gauge.
+- If only one engine fails, the aircraft may sustain single-engine (OEI) flight at reduced weight; that is not an autorotation.
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Single engine failed vs both engines failed: OEI continued flight vs committed autorotation.
+- Altitude and airspeed available for a flare vs an immediate cushioned landing (low/slow entry is the worst case).
+- Suitable landing area reachable now vs continuing to search and losing usable rotor energy.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| AH-64D Apache - Autorotation - Control | First action? | Fly the aircraft and preserve controllability. |
-| AH-64D Apache - Autorotation - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| AH-64D Apache - Autorotation - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- George AI does not fly autorotations; the human pilot must handle NR and the flare.
+- A smooth collective axis (not a stepped keybind) makes NR management and the touchdown cushion far easier.
+- Watch the rotor RPM gauge, not just engine gauges, once collective is down.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Chuck's Guide - DCS AH-64D | Part 10 - Autorotation | Autorotation entry, descent airspeed, flare, and cushion technique. | paraphrased |
+| DCS AH-64D official documentation (ED HTML mirror) | Engines / power-lever section | Twin T700 behavior and power-lever handling during power loss. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Exact NR band and flare-height figures vary between community sources; treat the numbers here as sim-use targets pending exact manual locators and DCS testing.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Both engines lost | Collective down now; 70-80 KIAS; steer to a landing spot; flare ~100 ft; cushion and land straight. | Chuck's AH-64D Guide, Autorotation | paraphrased |
+| One engine lost | Do not enter autorotation; manage power/weight and land as a single-engine emergency. | AH-64D official docs | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-08 | Research pass | Rewrote stub into paraphrased checklist grounded in Chuck's AH-64D Guide and ED documentation. | paraphrased |

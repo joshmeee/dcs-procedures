@@ -1,63 +1,68 @@
 ---
 module: f-5e
 title: Hydraulic Failure
-status: source-located
+category: Emergency
+status: paraphrased
+severity: critical
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Research pass"]
 ---
 
 # Hydraulic Failure
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+Recognize and handle F-5E utility / flight-control hydraulic malfunctions, and know the dual-failure ejection threshold.
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Hydraulic caution light for a system, or hydraulic pressure indicator reading outside 1500-3200 psi.
+- Overtemperature indication: caution light on while the pressure gauge still reads normal.
+- Degraded/heavier control response or loss of hydraulically actuated services.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Fly the aircraft; confirm which system is affected (utility vs. flight control) and whether it is low pressure, high pressure, or overheat. | Official F-5E Flight Manual, Hydraulic Systems Failure (p.268) | paraphrased |
+| 2 | Single flight-control-hydraulic failure: control is still possible because both utility and flight-control systems power the control surfaces. Continue and recover. | Official F-5E Flight Manual, Hydraulic Systems Failure (p.268) | paraphrased |
+| 3 | High pressure + high temperature: retard the affected engine throttle until pressure returns below 3200 psi / caution light clears. | Official F-5E Flight Manual, Hydraulic Systems Failure (p.268) | paraphrased |
+| 4 | Expect loss of normal gear extension, nosewheel steering, smooth braking, airbrakes, and roll/pitch dampers; plan an alternate gear extension. | Official F-5E Flight Manual, Hydraulic Systems Failure (p.268) | paraphrased |
+| 5 | Both hydraulic systems failed: flight control becomes impossible. EJECT. | Official F-5E Flight Manual, Hydraulic Systems Failure (p.268) | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- One system vs. both systems failed (both = eject).
+- High-pressure/overtemp case: is retarding the affected throttle restoring normal pressure?
+- Landing with degraded services: use alternate gear extension and plan for no nosewheel steering / no smooth braking.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| F-5E Tiger II - Hydraulic Failure - Control | First action? | Fly the aircraft and preserve controllability. |
-| F-5E Tiger II - Hydraulic Failure - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| F-5E Tiger II - Hydraulic Failure - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- The high-pressure case is detectable only by the instrument; failing to retard the affected throttle can destroy a hydraulic line and lose the system.
+- Related failure: an airframe gearbox failure shows both the generator and hydraulic caution lights for the same engine.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Official DCS F-5E-3 Flight Manual (Eagle Dynamics) | Hydraulic Systems Failure p.268 | Primary malfunction types, inoperative-equipment list, and dual-failure eject criterion. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- None. Single procedure source (official manual). Cross-check against a community checklist still welcome.
+
+## Procedure Cards
+
+| Trigger | Card | Citation | Status |
+|---|---|---|---|
+| One hydraulic system fails | Controls still available (both systems feed surfaces); if high-pressure/overtemp, retard affected throttle; use alternate gear extension. | Official F-5E Manual p.268 | paraphrased |
+| Both hydraulic systems fail | Flight control impossible - EJECT. | Official F-5E Manual p.268 | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Research pass | Rewrote from official DCS F-5E manual Hydraulic Systems Failure section with page locator. | paraphrased |

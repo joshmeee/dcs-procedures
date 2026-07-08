@@ -31,7 +31,7 @@ For DCS/simulation use only. Not for real-world aviation.
 - Is the failure contained, spreading, or ambiguous?
 - Is a restart or system reset worth the altitude and workload cost?
 - Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Is bailout (over-the-side; the aircraft has no ejection seat) safer than continued recovery attempts?
 
 ## Procedure Cards
 
@@ -51,12 +51,14 @@ Use the shared family flow map until a module-specific cockpit diagram is added:
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
 - Module source queue: [sources.md](../sources.md)
+- Official DCS DH Mosquito FB VI Flight Manual (ED) - covers engine handling, propeller feathering, and emergencies. Verified to exist (PDF, 7.3 MB) but scanned/image-based, so exact forced-landing and feathering step text could not be extracted this pass. https://www.digitalcombatsimulator.com/en/downloads/documentation/dcs-mosquito_early_access_manual_en/
+- Chuck's Guide DH.98 Mosquito - "Part 13 - Emergency Procedures" and "Part 7 - Propeller Feathering/Unfeathering System" confirmed to exist; image-based guide, exact steps not extractable. https://chucksguides.com/aircraft/dcs/dh98/
+- General verified fact (web grounding): engine-failure feathering drives each propeller to full coarse pitch to reduce drag and improve single-engine performance. Not yet tied to an exact manual locator.
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- GAP: exact forced-landing speeds, feathering button sequence, and single-engine safety speed require primary-source locators. Both the ED manual and Chuck's Guide are image/scanned and not machine-readable this pass; ED forum threads (single-engine performance, feathering) returned 403 to automated fetch. Left `source-located`; do not author step numbers until a source is captured or sim-tested.
 
 ## Review Log
 

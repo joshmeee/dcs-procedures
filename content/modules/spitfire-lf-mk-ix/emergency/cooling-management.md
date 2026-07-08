@@ -1,63 +1,42 @@
 ---
 module: spitfire-lf-mk-ix
 title: Cooling Management
+category: Emergency
 status: source-located
+severity: high
+source_level: single
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Cooling Management
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Status
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the airplane and preserve energy. | Memory item |
-| 2 | Reduce stress on the engine if temperature, oil, or power cues are abnormal. | Immediate |
-| 3 | Set mixture, prop, throttle, radiators, and fuel per the module-specific source pass. | Short |
-| 4 | Pick a landing option before altitude is spent. | Short |
-| 5 | Commit to forced landing if engine response does not stabilize. | Managed |
+- Status: `source-located` (not upgraded to `paraphrased`).
+- Reason: the FLIGHT Checklist Spitfire page has no dedicated cooling/overheat card, and Chuck's Guide's "Engine Operation & Limits" coolant-flap/temperature step wording could not be fetch-verified (PDF exceeds the WebFetch limit). Per the no-fabrication rule, no Spitfire-specific coolant-flap numbers are recorded here. The reactive overheat path is covered in [engine overheat and power loss](./engine-overheat-and-power-loss.md), where the cooling steps are drawn from the family-level shared warbird flow.
+
+## Located Sources (Spitfire-specific step content not yet verified)
+
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Chuck's Guide - Spitfire LF Mk IX | https://chucksguides.com/aircraft/dcs/spitfire-lf-mk-ix/ - Engine & Fuel Management: "Engine Operation & Limits", "Engine Indications" | Intended source for Merlin coolant/oil limits and radiator-flap management. ToC verified; step text not fetch-verifiable. | source-located |
+| Shared - Warbird Engine Overheat | [../../../shared/warbird-engine-overheat.md](../../../shared/warbird-engine-overheat.md) | Family-level warbird overheat flow (not Spitfire-specific). | cross-check |
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Coolant (glycol) or oil temperature drifting toward the top of the normal range.
+- Prolonged ground running or a sustained low-speed climb (classic Spitfire overheat triggers).
 
-## Decision Points
+## Open Review Tasks
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
-
-## Procedure Cards
-
-| Card | Front | Back |
-|---|---|---|
-| Spitfire LF Mk IX - Cooling Management - Control | First action? | Fly the aircraft and preserve controllability. |
-| Spitfire LF Mk IX - Cooling Management - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| Spitfire LF Mk IX - Cooling Management - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
-
-## Sources
-
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
-
-## Conflicts / Open Questions
-
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- Read Chuck's Guide "Engine Operation & Limits" (or the ED manual) to paraphrase exact Spitfire coolant/radiator settings and temperature limits.
+- DCS sim-test radiator behavior and ground-overheat timing; record modeled numbers.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Replaced generic placeholder with an honest source-located record: named the Chuck's Guide lead, noted the PDF fetch block, left status source-located (no fabricated Spitfire-specific steps). | source-located |

@@ -1,63 +1,72 @@
 ---
 module: i-16
 title: Cooling Management
-status: source-located
+category: Emergency
+status: paraphrased
+severity: major
+source_level: single-source
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Cooling Management
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the airplane and preserve energy. | Memory item |
-| 2 | Reduce stress on the engine if temperature, oil, or power cues are abnormal. | Immediate |
-| 3 | Set mixture, prop, throttle, radiators, and fuel per the module-specific source pass. | Short |
-| 4 | Pick a landing option before altitude is spent. | Short |
-| 5 | Commit to forced landing if engine response does not stabilize. | Managed |
+Compact sim checklist to keep the Shvetsov M-63 radial within limits on the I-16 using the cowl louvres and oil radiator flaps.
+
+## Status
+
+- Status: `paraphrased`
+- Source level: `single-source` (Chuck's Guide, DCS-derived)
+- DCS tested: no
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Oil temperature drifting outside the 60-75 deg C normal band (approaching/exceeding 85 deg C).
+- Cylinder Head Temperature (CHT) trending toward the 235 deg C ceiling, or dropping below the 120 deg C minimum (overcooling).
+
+## Quick Checklist
+
+| Step | Action | Source | Verification |
+|---:|---|---|---|
+| 1 | Scan engine temperatures about every 30 seconds. | Chuck's Guide, Part 7 Engine Operation & Limits | paraphrased |
+| 2 | If running hot, open the engine cowl louvres (control lever forward) and open the oil radiator flaps. | Chuck's Guide, Part 7 Engine Controls / overheat remedies | paraphrased |
+| 3 | If running cold (before landing or in a descent), close the cowl louvres and oil radiator flaps (aft) to prevent overcooling. | Chuck's Guide, Part 6 Landing (louvres/flaps closed) | paraphrased |
+| 4 | Hold the limits: oil 60-75 deg C normal (keep below 85, max ~3 min at 85); CHT keep above 120 deg C and do not exceed 235 deg C for more than ~5 min. | Chuck's Guide, Part 7 Engine Limitations | paraphrased |
+| 5 | Do not use Boost Augmentation (WEP) for more than 5 minutes. | Chuck's Guide, Part 7 (Boost Augmentation) | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Overheat (open louvres/flaps, reduce load) vs. overcool (close them).
+- Temperatures controllable vs. escalating (see [engine-overheat-and-power-loss.md](./engine-overheat-and-power-loss.md)).
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| I-16 - Cooling Management - Control | First action? | Fly the aircraft and preserve controllability. |
-| I-16 - Cooling Management - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| I-16 - Cooling Management - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Cowl louvres control lever: forward = open, aft = closed. Keep them closed on the ground and during landing to avoid overcooling.
+- The M-63 is air-cooled; airflow (airspeed) plus louvre/flap position is the primary temperature lever.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Chuck's Guide - DCS I-16 Ishak Series 24 | Part 7, Engine Controls / Engine Operation & Limitations (cowl louvres, oil radiator flaps, temperature limits, boost limit); Part 6 Landing | Cooling controls and limits | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- No conflict found. Needs DCS test of thermal response.
+
+## Procedure Cards
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Running hot | Open cowl louvres + oil radiator flaps; oil <85 C, CHT <235 C; reduce load. | Chuck's Guide Part 7 | paraphrased |
+| Running cold | Close louvres/flaps; keep CHT >120 C. | Chuck's Guide Part 6/7 | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Rewrote checklist-first from Chuck's Guide Part 7 cooling/limits; promoted to paraphrased. | paraphrased |

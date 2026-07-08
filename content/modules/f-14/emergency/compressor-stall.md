@@ -1,63 +1,66 @@
 ---
 module: f-14
 title: Compressor Stall
-status: source-located
+category: Emergency
+status: paraphrased
+severity: warning
+source_level: cross-check
 last_reviewed: 2026-07-07
+reviewers: ["Research"]
 ---
 
 # Compressor Stall
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
-
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Fly the aircraft: attitude, altitude, airspeed. | Memory item |
-| 2 | Throttle / fuel / fire handle / emergency control as applicable to the failure. | Immediate |
-| 3 | Confirm warnings, engine indications, hydraulics, electrical, and flight controls. | Immediate |
-| 4 | Choose restart, single-engine recovery, emergency landing, or ejection. | Short |
-| 5 | Clean up configuration and declare emergency. | Managed |
+Compact simulator checklist for a compressor stall on one F-14 engine. Goal is to unload the affected engine, clear the stall, and re-establish stable operation before it progresses to a stagnation or flameout.
 
 ## Recognition Cues
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Audible bangs/surging, RPM/EGT fluctuation, or thrust hesitation on one engine (Heatblur mirror, In-Flight Emergencies, "Compressor Stall").
+- Often triggered by rapid throttle movement, high AoA, or disturbed inlet flow.
+
+## Quick Checklist
+
+| Step | Action | Citation | Verification |
+|---:|---|---|---|
+| 1 | Reduce the affected throttle to IDLE. | Heatblur mirror, "Compressor Stall" | paraphrased |
+| 2 | If the stall does not clear, take the affected generator OFF and the throttle OFF. | Heatblur mirror, "Compressor Stall" | paraphrased |
+| 3 | Confirm the inlet ramps on the affected side are fully retracted. | Heatblur mirror, "Compressor Stall" | paraphrased |
+| 4 | Hold the ignition button pressed and return the throttle to IDLE to relight/stabilize. | Heatblur mirror, "Compressor Stall" | paraphrased |
+| 5 | Monitor RPM, EGT, oil pressure, and fuel flow, then restore the generator once stable. | Heatblur mirror, "Compressor Stall" | paraphrased |
 
 ## Decision Points
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Stall clears at IDLE -> re-advance the throttle slowly and continue.
+- Stall persists or the engine will not stabilize -> treat as an engine failure and follow the air-start / single-engine path.
+- Repeated stalls near the boundary -> reduce AoA and avoid abrupt throttle inputs.
 
-## Procedure Cards
+## DCS Notes
 
-| Card | Front | Back |
-|---|---|---|
-| F-14 Tomcat - Compressor Stall - Control | First action? | Fly the aircraft and preserve controllability. |
-| F-14 Tomcat - Compressor Stall - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| F-14 Tomcat - Compressor Stall - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
-
-## Visuals
-
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Inlet-ramp scheduling and ENG MODE SELECT (PRI/SEC) affect stall susceptibility and recovery in the modeled F110-GE-400.
+- A stall that will not clear feeds directly into the [Engine Fire / Failure](./engine-fire-or-failure.md) air-start methods.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| Heatblur F-14 Manual (mirror) | In-Flight Emergencies: "Compressor Stall" | Ordered recovery steps and inlet-ramp/ignition handling. | paraphrased |
+| Heatblur F-14 Manual | Emergency Procedures: Engine Air-start | Fallback path if the stall progresses to a failure. | paraphrased |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- None found. Needs a DCS sim-test pass to confirm inlet-ramp and ignition switchology in the current version.
+
+## Procedure Cards
+
+These are compact execution cards, not study flashcards.
+
+| Trigger | Card | Source | Status |
+|---|---|---|---|
+| Compressor stall | Affected throttle IDLE; if uncleared gen OFF, throttle OFF, ramps retracted, hold ignition, throttle IDLE, monitor, gen ON. | Heatblur mirror, "Compressor Stall" | paraphrased |
+| Will not clear | Treat as engine failure; use air-start method by state or single-engine recovery. | Heatblur air-start | paraphrased |
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+- 2026-07-07: Rewrote from starter template to checklist-first, paraphrased from the Heatblur F-14 manual (mirror, In-Flight Emergencies). Status paraphrased; DCS sim-test pending.

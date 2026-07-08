@@ -1,62 +1,54 @@
 ---
 module: j-11-fc
 title: Landing Gear Emergency
+category: Emergency
 status: source-located
+severity: major
+source_level: gap
 last_reviewed: 2026-07-07
+reviewers: ["Claude"]
 ---
 
 # Landing Gear Emergency
 
-For DCS/simulation use only. Not for real-world aviation.
+> For DCS/simulation use only. Not for real-world aviation.
 
-## Quick Checklist
+## Purpose
 
-| Step | Action | Timing |
-|---|---|---|
-| 1 | Keep aircraft controlled and away from terrain. | Memory item |
-| 2 | Jettison stores if needed for controllability or landing weight. | Immediate |
-| 3 | Use FC keybinds for restart, gear, flaps, airbrake, and ejection as applicable. | Short |
-| 4 | Recover to nearest suitable field or eject if control is lost. | Managed |
+Placeholder for a J-11A landing-gear emergency procedure. Recognition is sourced; an emergency-extension procedure is not yet supported.
 
-## Recognition Cues
+## Status
 
-- Warning lights, caution panel, master caution, audio cues, or degraded control response.
-- Engine, hydraulic, electrical, rotor, or flight-control indications inconsistent with the current phase of flight.
-- Uncommanded yaw, roll, sink, vibration, smoke, flame, or abnormal temperature/pressure readings.
+- Status: `source-located` (gap)
+- Source level: `gap` - the shared Su-27 FC manual shows the gear controls/warnings but not an emergency-extension procedure
+- DCS tested: no
 
-## Decision Points
+## Recognition Cues (sourced)
 
-- Is the aircraft controllable right now?
-- Is the failure contained, spreading, or ambiguous?
-- Is a restart or system reset worth the altitude and workload cost?
-- Is the nearest suitable landing option better than continuing the mission?
-- Is ejection or abandonment safer than continued recovery attempts?
+- Landing-gear warning: a red lamp in the mechanical-devices indicator when the gear is not fully extended or retracted.
+- Gear position not confirmed down-and-locked after normal selection.
 
-## Procedure Cards
+## Source Gap
 
-| Card | Front | Back |
-|---|---|---|
-| J-11 FC - Landing Gear Emergency - Control | First action? | Fly the aircraft and preserve controllability. |
-| J-11 FC - Landing Gear Emergency - Decide | Continue, recover, or leave? | Use altitude, control state, fire/smoke, and landing options to decide. |
-| J-11 FC - Landing Gear Emergency - Comms | What call? | MAYDAY, callsign, aircraft, nature, position, altitude, fuel, souls, intentions. |
+- The verified source (Su-27 Flaming Cliffs manual) documents the landing-gear control valve, the gear/flap/airbrake mechanical-devices indicator, and the gear warning lamp, but it does not publish an emergency (alternate/blowdown) gear-extension procedure.
+- Flaming-Cliffs-level modules generally do not model a separate emergency-extension system, so no procedure is fabricated here.
 
-## Visuals
+## What Is Needed Before Authoring
 
-Use the shared family flow map until a module-specific cockpit diagram is added:
-
-- Modern jets: [generic inflight emergency flow](../../../shared/images/generic-inflight-emergency-flow.svg)
-- Helicopters: [rotorcraft power loss flow](../../../shared/images/rotorcraft-power-loss-flow.svg)
-- Warbirds: [warbird engine management flow](../../../shared/images/warbird-engine-management-flow.svg)
+- Confirmation (dedicated source or sim testing) of whether the DCS J-11A models any emergency/alternate gear extension, and the exact control if so.
 
 ## Sources
 
-- Research handoff: `C:\Users\jelbe\Downloads\emergproc.md`
-- Module source queue: [sources.md](../sources.md)
+| Source | Locator | Use | Status |
+|---|---|---|---|
+| DCS: Su-27 Flaming Cliffs Flight Manual (official) | Cockpit - landing gear control valve; mechanical-devices (gear/flap/airbrake) indicator and gear warning lamp | Recognition cues only | source-located (gap) |
 
 ## Conflicts / Open Questions
 
-No conflict recorded in the current research handoff. This page still needs exact module manual references and sim test notes before promotion to `sim-tested`.
+- No emergency-extension procedure exists in the verified source (and the FC model may not simulate one); page left as a gap.
 
 ## Review Log
 
-- 2026-07-07: Starter procedure generated from research handoff for contribution workflow.
+| Date | Reviewer | Change | Status |
+|---|---|---|---|
+| 2026-07-07 | Claude | Added sourced gear-warning recognition cues; recorded procedure gap; left source-located. | source-located |
