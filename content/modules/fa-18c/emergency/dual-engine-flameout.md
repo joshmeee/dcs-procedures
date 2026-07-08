@@ -2,10 +2,10 @@
 module: fa-18c
 title: Dual Engine Flameout
 category: Emergency
-status: source-checked
+status: paraphrased
 severity: critical
 source_level: cross-check
-last_reviewed: 2026-07-07
+last_reviewed: 2026-07-08
 reviewers: ["Codex"]
 ---
 
@@ -21,10 +21,10 @@ Build a simulator decision aid for dual engine flameout, restart assessment, rec
 
 ## Status
 
-- Status: `source-checked`
+- Status: `paraphrased`
 - Source level: `cross-check`
 - DCS tested: no
-- Operational export: ready for sim-use export; DCS test still recommended
+- Operational export: not ready; exact source locators and DCS test required
 
 ## Sources
 
@@ -44,12 +44,12 @@ Build a simulator decision aid for dual engine flameout, restart assessment, rec
 
 | Step | Action | Citation | Verification |
 |---:|---|---|---|
-| 1 | Establish and hold approximately 250 KIAS while assessing restart options. | FLIGHT Checklist, Dual Engine Flameout | source-checked |
-| 2 | Confirm altitude is below the windmill-start limit before relying on that path. | FLIGHT Checklist, Dual Engine Flameout | source-checked |
-| 3 | Cycle the throttles from off/cutoff back to idle as the restart attempt requires. | FLIGHT Checklist, Dual Engine Flameout | source-checked |
-| 4 | Monitor engine spool-up and wait for a usable N2/RPM rise before assuming relight. | FLIGHT Checklist, Dual Engine Flameout | source-checked |
-| 5 | If windmill relight does not occur, transition to the APU-assisted start path. | FLIGHT Checklist, Dual Engine Flameout | source-checked |
-| 6 | If the aircraft is low and uncontrolled, prepare to abandon the aircraft. | FLIGHT Checklist, Dual Engine Flameout | source-checked |
+| 1 | Establish and hold approximately 250 KIAS while assessing restart options. | FLIGHT Checklist, Dual Engine Flameout | paraphrased |
+| 2 | Confirm altitude is below the windmill-start limit before relying on that path. | FLIGHT Checklist, Dual Engine Flameout | paraphrased |
+| 3 | Cycle the throttles from off/cutoff back to idle as the restart attempt requires. | FLIGHT Checklist, Dual Engine Flameout | paraphrased |
+| 4 | Monitor engine spool-up and wait for a usable N2/RPM rise before assuming relight. | FLIGHT Checklist, Dual Engine Flameout | paraphrased |
+| 5 | If windmill relight does not occur, transition to the APU-assisted start path. | FLIGHT Checklist, Dual Engine Flameout | paraphrased |
+| 6 | If the aircraft is low and uncontrolled, prepare to abandon the aircraft. | FLIGHT Checklist, Dual Engine Flameout | paraphrased |
 
 ## Decision Points
 
@@ -69,11 +69,11 @@ These are compact execution cards, not study flashcards.
 
 | Trigger | Card | Citation | Status |
 |---|---|---|---|
-| Dual engine flameout | Hold 250 KIAS; confirm windmill-start altitude window; throttle off then idle; monitor N2/RPM; use APU start if no relight. | FLIGHT Checklist, Dual Engine Flameout | source-checked |
-| Low and uncontrolled | Prepare for ejection. | FLIGHT Checklist, Dual Engine Flameout | source-checked |
+| Dual engine flameout | Hold 250 KIAS; confirm windmill-start altitude window; throttle off then idle; monitor N2/RPM; use APU start if no relight. | FLIGHT Checklist, Dual Engine Flameout | paraphrased |
+| Low and uncontrolled | Prepare for ejection. | FLIGHT Checklist, Dual Engine Flameout | paraphrased |
 
 ## Review Log
 
 | Date | Reviewer | Change | Status |
 |---|---|---|---|
-| 2026-07-07 | Codex | Promoted FLIGHT-derived sim-use sequence per Josh trust-by-default instruction. | source-checked |
+| 2026-07-08 | Codex | Downgraded status because restart logic lacks primary-source locator and DCS test notes. | paraphrased |

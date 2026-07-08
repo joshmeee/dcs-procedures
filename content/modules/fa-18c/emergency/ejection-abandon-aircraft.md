@@ -2,10 +2,10 @@
 module: fa-18c
 title: Ejection / Abandon Aircraft
 category: Emergency
-status: source-checked
+status: paraphrased
 severity: critical
 source_level: cross-check
-last_reviewed: 2026-07-07
+last_reviewed: 2026-07-08
 reviewers: ["Codex"]
 ---
 
@@ -21,10 +21,10 @@ Create a compact decision aid for when a DCS F/A-18C emergency should transition
 
 ## Status
 
-- Status: `source-checked`
+- Status: `paraphrased`
 - Source level: `cross-check`
 - DCS tested: no
-- Operational export: ready for sim-use export; DCS test still recommended
+- Operational export: not ready; exact source locators and DCS test required
 
 ## Sources
 
@@ -44,11 +44,11 @@ Create a compact decision aid for when a DCS F/A-18C emergency should transition
 
 | Step | Action | Citation | Verification |
 |---:|---|---|---|
-| 1 | If time permits, lower/secure visor before ejection. | FLIGHT Checklist, Ejection | source-checked |
-| 2 | Assume a braced ejection posture with head and spine aligned. | FLIGHT Checklist, Ejection | source-checked |
-| 3 | Pull the ejection handle when abandon-aircraft criteria are met. | FLIGHT Checklist, Ejection | source-checked |
-| 4 | Treat the DCS seat as zero-zero capable for sim-use planning. | FLIGHT Checklist, Ejection | source-checked |
-| 5 | If time and control permit before ejection, transmit distress / emergency transponder information. | FLIGHT Checklist, Ejection | source-checked |
+| 1 | If time permits, lower/secure visor before ejection. | FLIGHT Checklist, Ejection | paraphrased |
+| 2 | Assume a braced ejection posture with head and spine aligned. | FLIGHT Checklist, Ejection | paraphrased |
+| 3 | Pull the ejection handle when abandon-aircraft criteria are met. | FLIGHT Checklist, Ejection | paraphrased |
+| 4 | Treat the DCS seat as zero-zero capable for sim-use planning. | FLIGHT Checklist, Ejection | paraphrased |
+| 5 | If time and control permit before ejection, transmit distress / emergency transponder information. | FLIGHT Checklist, Ejection | paraphrased |
 
 ## Decision Points
 
@@ -67,11 +67,11 @@ These are compact execution cards, not study flashcards.
 
 | Trigger | Card | Citation | Status |
 |---|---|---|---|
-| Ejection is required | Visor down if time permits; head/spine aligned; pull ejection handle. | FLIGHT Checklist, Ejection | source-checked |
-| Low/no control margin | Stop troubleshooting and execute the ejection card. | `AUDIT.md` | source-checked |
+| Ejection is required | Visor down if time permits; head/spine aligned; pull ejection handle. | FLIGHT Checklist, Ejection | paraphrased |
+| Low/no control margin | Stop troubleshooting and execute the ejection card. | `AUDIT.md` | paraphrased |
 
 ## Review Log
 
 | Date | Reviewer | Change | Status |
 |---|---|---|---|
-| 2026-07-07 | Codex | Promoted FLIGHT-derived sim-use sequence per Josh trust-by-default instruction. | source-checked |
+| 2026-07-08 | Codex | Downgraded status because abandon-aircraft criteria lack primary-source locator and DCS test notes. | paraphrased |

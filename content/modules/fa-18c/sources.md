@@ -19,6 +19,7 @@ This registry tracks sources for F/A-18C procedure work. It is not a license to 
 | `flightchecklist-fa18c-emergency` | F/A-18C Hornet Emergency Procedures | checklist website | cross-check | Topic discovery and demand signal for six emergency procedures | Use topic coverage only. Do not import checklist text. |
 | `napapilot-fa18c-combat-fundamentals` | F/A-18C Hornet Combat Fundamentals Guide | ED forum / community guide | cross-check | Emergency topic coverage and training context | No clear reuse license found in initial research. Use for coverage comparison only. |
 | `dcs-man-sim-fa18c-cockpit` | F/A-18C Cockpit documentation mirror | DCS cockpit reference | secondary | Cockpit control names and broad control function, especially jettison controls | Unofficial mirror/reference. Use as secondary; verify against installed/official docs when possible. |
+| `vbf12-fa18c-emergency-day` | VBF-12 DCS F-18 Emergency of the Day | squadron forum | cross-check | Practical scenario framing and common failure-training emphasis | User-provided lead. Use as discovery/cross-check only; do not copy forum text. |
 
 ## Source Links
 
@@ -28,9 +29,11 @@ This registry tracks sources for F/A-18C procedure work. It is not a license to 
 - FLIGHT Checklist emergency topic page: https://flightchecklist.app/dcs/fa-18c-hornet/emergency
 - NapaPilot81 forum topic: https://forum.dcs.world/topic/374403-fa-18c-hornet-combat-fundamentals-guide/
 - F/A-18C cockpit reference: https://dcs.man-sim.org/en/fa18c/03.cockpit/
+- VBF-12 F/A-18C emergency thread: https://vbf12.proboards.com/thread/2703/dcs-18-emergency-day
 
 ## Gaps
 
 - Need an authorized primary source for emergency procedure wording.
 - Need DCS version-specific testing notes.
 - Need contribution review from experienced Hornet pilots/sim pilots.
+- Need exact locators for all checklist rows before any procedure can be promoted back to `source-checked`.

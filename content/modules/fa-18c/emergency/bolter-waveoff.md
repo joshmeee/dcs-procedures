@@ -2,10 +2,10 @@
 module: fa-18c
 title: Bolter / Wave-Off
 category: Carrier Recovery
-status: source-checked
+status: paraphrased
 severity: urgent
 source_level: cross-check
-last_reviewed: 2026-07-07
+last_reviewed: 2026-07-08
 reviewers: ["Codex"]
 ---
 
@@ -21,10 +21,10 @@ Build a carrier-recovery abnormal procedure for DCS F/A-18C bolter and wave-off 
 
 ## Status
 
-- Status: `source-checked`
+- Status: `paraphrased`
 - Source level: `cross-check`
 - DCS tested: no
-- Operational export: ready for sim-use export; DCS test still recommended
+- Operational export: not ready; exact source locators and DCS test required
 
 ## Sources
 
@@ -45,11 +45,11 @@ Build a carrier-recovery abnormal procedure for DCS F/A-18C bolter and wave-off 
 
 | Step | Action | Citation | Verification |
 |---:|---|---|---|
-| 1 | Advance power to military or afterburner as needed for climb-away. | FLIGHT Checklist, Bolter / Wave-Off | source-checked |
-| 2 | Set a positive climb attitude near the published sim-use pitch target. | FLIGHT Checklist, Bolter / Wave-Off | source-checked |
-| 3 | Maintain landing gear and flap configuration during the initial bolter/wave-off. | FLIGHT Checklist, Bolter / Wave-Off | source-checked |
-| 4 | Climb back to the carrier pattern altitude used by the recovery case. | FLIGHT Checklist, Bolter / Wave-Off | source-checked |
-| 5 | Re-enter downwind/pattern per the applicable CASE procedure. | FLIGHT Checklist, Bolter / Wave-Off | source-checked |
+| 1 | Advance power to military or afterburner as needed for climb-away. | FLIGHT Checklist, Bolter / Wave-Off | paraphrased |
+| 2 | Set a positive climb attitude near the published sim-use pitch target. | FLIGHT Checklist, Bolter / Wave-Off | paraphrased |
+| 3 | Maintain landing gear and flap configuration during the initial bolter/wave-off. | FLIGHT Checklist, Bolter / Wave-Off | paraphrased |
+| 4 | Climb back to the carrier pattern altitude used by the recovery case. | FLIGHT Checklist, Bolter / Wave-Off | paraphrased |
+| 5 | Re-enter downwind/pattern per the applicable CASE procedure. | FLIGHT Checklist, Bolter / Wave-Off | paraphrased |
 
 ## Decision Points
 
@@ -69,11 +69,11 @@ These are compact execution cards, not study flashcards.
 
 | Trigger | Card | Citation | Status |
 |---|---|---|---|
-| Bolter or wave-off | MIL/AB as needed; pitch up; maintain gear/flaps; climb to pattern altitude; re-enter downwind. | FLIGHT Checklist, Bolter / Wave-Off | source-checked |
-| Carrier recovery abnormal | Keep separate from aircraft-system emergencies. | contributor-authored | source-checked |
+| Bolter or wave-off | MIL/AB as needed; pitch up; maintain gear/flaps; climb to pattern altitude; re-enter downwind. | FLIGHT Checklist, Bolter / Wave-Off | paraphrased |
+| Carrier recovery abnormal | Keep separate from aircraft-system emergencies. | contributor-authored | paraphrased |
 
 ## Review Log
 
 | Date | Reviewer | Change | Status |
 |---|---|---|---|
-| 2026-07-07 | Codex | Promoted FLIGHT-derived sim-use sequence per Josh trust-by-default instruction. | source-checked |
+| 2026-07-08 | Codex | Downgraded status because carrier procedure sequence lacks primary-source locator and DCS test notes. | paraphrased |

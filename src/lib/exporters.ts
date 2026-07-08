@@ -14,7 +14,7 @@ export const downloadText = (filename: string, text: string, type = "text/plain;
   URL.revokeObjectURL(url);
 };
 
-export const exportProcedureCards = (procedures: Procedure[]) => {
+export const exportProcedureCards = (procedures: Procedure[], filename?: string) => {
   const rows = procedures.flatMap((procedure) =>
     procedure.flashcards.map((card) => [
       escapeCell(`${procedure.title}: ${card.front}`),
@@ -24,7 +24,7 @@ export const exportProcedureCards = (procedures: Procedure[]) => {
     ]),
   );
   const tsv = rows.map((row) => row.join("\t")).join("\n");
-  downloadText("dcs-fa18c-procedure-cards.tsv", tsv, "text/tab-separated-values;charset=utf-8");
+  downloadText(filename ?? `dcs-${procedures[0]?.module ?? "procedures"}-procedure-cards.tsv`, tsv, "text/tab-separated-values;charset=utf-8");
 };
 
 export const printPdf = () => {
